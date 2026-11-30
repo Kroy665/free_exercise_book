@@ -1,0 +1,18 @@
+id: math.modalg.rings-fields
+title:
+  en: Rings, Integral Domains and Fields
+summary:
+  en: Rings and the unity convention, standard examples (Z, Zn, 2Z, M2(R), Z[i], rings of functions), elementary properties, zero divisors, units, nilpotent and idempotent elements with their counts in Zn, integral domains, fields, finite integral domains, sub-rings and sub-fields with their tests, and the characteristic of a ring.
+order: 7
+exams: [slst-0910, slst-1112]
+prerequisites: [math.modalg.groups]
+estimated_minutes: 70
+version: 0.1.0
+status: ai-generated
+reviewers: []
+sources:
+  - S. K. Mapa, Higher Algebra (Abstract and Linear), ch. on rings and fields
+  - "J. A. Gallian, Contemporary Abstract Algebra, ch. 12–13"
+  - "I. N. Herstein, Topics in Algebra, ch. 3"
+  - WBSSC 2nd SLST syllabus, Mathematics (GRAD) B.3 and (PG) B.3
+retired: []

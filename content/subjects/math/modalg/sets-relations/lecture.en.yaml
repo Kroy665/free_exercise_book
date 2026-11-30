@@ -1,0 +1,346 @@
+# Spoken lecture for "Sets and Relations".
+# Each step: the notes section it teaches, the exact notes text to highlight (focus),
+# and what the teacher says (plain spoken English, no symbols). See docs/CONTENT_STRUCTURE.md §6.3.
+segments:
+  - section: set-algebra
+    say: >
+      Welcome. Today we open modern algebra with its foundation: sets and relations. By the end
+      you should be able to prove a set identity in two lines, handle symmetric difference and
+      Cartesian products, test any relation for the four standard properties, and count
+      relations, equivalence relations and partial orders on small sets. Those counting
+      questions are classic exam items, so we will spend real time on them. Let's begin with the
+      algebra of sets.
+
+  - section: set-algebra
+    focus: 'This double inclusion is the standard way to prove any set identity.'
+    say: >
+      First, the one proof technique you need. Two sets are equal when each is a subset of the
+      other. So to prove an identity, take an element of the left side and show it lies in the
+      right side, then do the reverse. Notice also the power set: a set with n elements has two
+      to the n subsets, and n choose k of them have exactly k elements.
+
+  - section: set-algebra
+    focus: '| Distributive | $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ | $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ |'
+    say: >
+      The table lists the laws of set algebra in pairs. Most are obvious, but look at the
+      highlighted row. Unlike numbers, where only multiplication distributes over addition, here
+      each operation distributes over the other: union over intersection, and intersection over
+      union. Absorption is the other law people forget. A union with A intersection B gives back
+      A.
+
+  - section: set-algebra
+    focus: 'De Morgan''s laws:** $(A \cup B)'' = A'' \cap B''$'
+    say: >
+      Now De Morgan's laws. The complement of a union is the intersection of the complements,
+      and the complement of an intersection is the union of the complements. In short, taking
+      complements swaps union and intersection. The proof is a chain of equivalences: x is not
+      in A union B exactly when x is outside A and outside B. The same law holds for set
+      differences and for any family of sets.
+
+  - section: set-algebra
+    focus: 'Then $|A \cup B \cup C| = 120 - 37 + 5 = 88$.'
+    say: >
+      For finite sets we count with inclusion and exclusion. For three sets, add the three
+      sizes, subtract the three pairwise intersections, then add back the triple intersection.
+      In the example on the board, that gives 120 minus 37 plus 5, which is 88. The usual slip is
+      forgetting to add the triple intersection back.
+
+  - section: set-algebra
+    question: q0002
+    say: >
+      Try this one. A hundred students, three subjects, and you need the number who study none of
+      them.
+    answer: >
+      The union has 120 minus 37 plus 5 students, that is 88. So 100 minus 88 gives 12 students
+      who study none. If you chose 17, you forgot to add back the five who study all three
+      subjects.
+
+  - section: set-algebra
+    focus: 'with equality exactly when $A \subseteq B$ or $B \subseteq A$'
+    say: >
+      A quick point on power sets. The power set of an intersection is the intersection of the
+      power sets, always. But for unions you only get one inclusion. The power set of A union B
+      is bigger in general, because a set with one element from A and one from B lies in
+      neither power set. Equality holds exactly when one of the sets contains the other.
+
+  - section: symmetric-difference
+    focus: '$$A \,\Delta\, B = (A \setminus B) \cup (B \setminus A) = (A \cup B) \setminus (A \cap B).$$'
+    say: >
+      Now the symmetric difference, written with the Greek letter delta. It is the set of
+      elements lying in exactly one of the two sets: A minus B together with B minus A, or
+      equally, the union minus the intersection. A good mental picture: an element belongs to a
+      repeated symmetric difference exactly when it lies in an odd number of the sets. That one
+      idea proves associativity at once.
+
+  - section: symmetric-difference
+    focus: 'Apply $A \,\Delta$ to both sides and use associativity.'
+    say: >
+      The key properties are on the board. The empty set acts as an identity, and every set is
+      its own inverse, since A delta A is empty. So cancellation works: if A delta B equals A
+      delta C, then B equals C. Compare that with union, where A union B equal to A union C
+      tells you nothing about B and C. In fact the power set under symmetric difference is a
+      group, which you will meet again shortly.
+
+  - section: symmetric-difference
+    focus: '$$|A \,\Delta\, B| = |A| + |B| - 2|A \cap B|.$$'
+    say: >
+      For counting, notice the factor two. The common elements are counted once in A and once
+      in B, and both counts must go. So with sizes 10 and 15 and an overlap of 4, the symmetric
+      difference has 17 elements, while the union has 21. If an option shows the size of the
+      union, that is the trap.
+
+  - section: symmetric-difference
+    focus: 'The right side never contains elements of $A$.'
+    say: >
+      Here is the trap examiners like most. Intersection distributes over symmetric difference,
+      but union does not. Look at the reason on the board: in A union B delta A union C, every
+      element of A is in both sets, so it cancels out. The right side never contains any element
+      of A. A one element counterexample, A equal to the set containing one, with B and C empty,
+      settles it.
+
+  - section: symmetric-difference
+    question: q0006
+    say: >
+      Let's test that. Which of these four is not an identity for all sets?
+    answer: >
+      The false one is A union, B delta C, equals A union B, delta, A union C. Take A as the set
+      containing one, with B and C empty: the left side is the set containing one, and the
+      right side is empty. The intersection version, associativity, and A delta A complement
+      equal to the universal set are all genuine identities.
+
+  - section: cartesian-product
+    focus: '- Only an inclusion holds for unions: $(A \times B) \cup (C \times D) \subseteq (A \cup C) \times (B \cup D)$.'
+    say: >
+      Next, the Cartesian product: all ordered pairs with first entry from A and second from B.
+      Its size is m times n. The product distributes over union, intersection and difference in
+      each factor. But the highlighted line is only an inclusion. The product of the unions also
+      contains mixed pairs, such as a first entry from A with a second entry from D. Also
+      remember: for non-empty sets, A cross B equals B cross A only when A equals B.
+
+  - section: cartesian-product
+    focus: 'A **relation from $A$ to $B$** is any subset $R \subseteq A \times B$.'
+    say: >
+      A relation from A to B is simply a subset of A cross B. No conditions at all. The domain
+      is the set of first entries that actually occur, and the range is the set of second
+      entries. The inverse relation swaps each pair, so it swaps domain and range. And because a
+      relation is just a subset, there are two to the power m n relations from an m-set to an
+      n-set.
+
+  - section: cartesian-product
+    focus: '$$R \circ R = \{(1,3), (1,1), (2,1), (3,2), (3,3)\}.$$'
+    say: >
+      Composition chains two relations. A is related to c in the composite when you can go from
+      a to some b by the first relation, then from b to c by the second. In the worked example,
+      list every two-step path. Notice two to one appears in R composed with R but not in R.
+      That already tells you R is not transitive. A word on convention: books disagree on the
+      order of writing a composite, so read the question's definition first.
+
+  - section: relation-properties
+    focus: '| antisymmetric | $a\,R\,b$ and $b\,R\,a \Rightarrow a = b$ | $R \cap R^{-1} \subseteq \Delta_A$ |'
+    say: >
+      Now the four properties of a relation on one set. Reflexive: every element is related to
+      itself. Symmetric: the relation equals its inverse. Transitive: R composed with R lies
+      inside R. And the highlighted one, antisymmetric: if a is related to b and b to a, then a
+      equals b. In words, two different elements are never related in both directions.
+
+  - section: relation-properties
+    focus: 'reflexive and symmetric; **not transitive**'
+    say: >
+      Learn the standard examples. Less than or equal to is reflexive, antisymmetric and
+      transitive. Strictly less than is transitive but not reflexive. And the highlighted one,
+      the modulus of a minus b at most one, is the classic relation that is reflexive and
+      symmetric but not transitive. Zero is close to one, one is close to two, but zero is not
+      close to two. Closeness relations are rarely transitive.
+
+  - section: relation-properties
+    focus: '| reflexive | $2^{n(n-1)}$ | $64$ | $4096$ |'
+    say: >
+      Now counting. Picture a relation on an n-set as an n by n grid of yes or no entries. A
+      reflexive relation fixes the n diagonal cells, and the other n squared minus n cells are
+      free, giving two to the n times n minus one. For symmetry, the diagonal cells and the
+      unordered off-diagonal pairs are free, giving two to the n times n plus one over two. For
+      both, only the off-diagonal pairs remain free.
+
+  - section: relation-properties
+    question: q0012
+    say: >
+      Try one. How many reflexive relations are there on a set with four elements?
+    answer: >
+      The four diagonal pairs are forced in, and the remaining twelve ordered pairs are free. So
+      the count is two to the twelve, which is 4096. The option 65536 counts all relations, and
+      1024 counts the symmetric ones.
+
+  - section: relation-properties
+    focus: '**Why antisymmetric gives $3$:**'
+    say: >
+      Antisymmetric relations give a nice count. The diagonal cells are free, two choices each.
+      For each off-diagonal pair you have three choices: neither direction, the first direction
+      only, or the second only. Both directions together are forbidden. So the count is two to
+      the n times three to the power n times n minus one over two. On a 3-set that is 8 times 27,
+      which is 216.
+
+  - section: relation-properties
+    focus: '"Symmetric and transitive $\Rightarrow$ reflexive" is a **false** proof.'
+    say: >
+      Now a famous false proof. If a is related to b, symmetry gives b related to a, and
+      transitivity then gives a related to a. Where is the error? The argument assumes every a is
+      related to something. The empty relation on a one element set is symmetric and transitive,
+      yet not reflexive. Also notice the second caution: antisymmetric does not mean not
+      symmetric. The diagonal relation is both.
+
+  - section: equivalence
+    focus: 'any two classes are either equal or disjoint.'
+    say: >
+      An equivalence relation is reflexive, symmetric and transitive. The class of a is the set
+      of everything equivalent to a. The fundamental theorem says each element lies in its own
+      class, two classes are equal exactly when their representatives are related, and two
+      different classes never overlap. So the classes form a partition: non-empty, pairwise
+      disjoint blocks covering the set.
+
+  - section: equivalence
+    focus: 'So **equivalence relations on $A$ correspond one-to-one with partitions of $A$.**'
+    say: >
+      Conversely, any partition gives an equivalence relation: two elements are related when they
+      share a block. These constructions undo each other. So counting equivalence relations is
+      the same as counting partitions. That answer is the Bell number: 1, 2, 5, 15, 52, 203 for
+      sets of size one to six. Memorise up to 52. The number with exactly k blocks is the
+      Stirling number of the second kind.
+
+  - section: equivalence
+    focus: 'contains $n_1^2 + \cdots + n_k^2$ ordered pairs'
+    say: >
+      How many ordered pairs does an equivalence relation contain? Inside a class of size k,
+      every element is related to every other and to itself, which gives k squared pairs. So add
+      the squares of the class sizes. Classes of sizes three, two and one give 9 plus 4 plus 1,
+      that is 14 pairs.
+
+  - section: equivalence
+    focus: 'transitivity forces whole blocks'
+    say: >
+      To find the smallest equivalence relation containing some given pairs, do not just add
+      the reversed pairs and the diagonal. Join linked elements into blocks, because transitivity
+      forces whole blocks. If one is linked to two and two to three, then one, two and three
+      form a single block, and one must be related to three as well.
+
+  - section: equivalence
+    question: q0019
+    say: >
+      Here is that idea as a question. On a five element set, find the size of the smallest
+      equivalence relation containing one two and two three.
+    answer: >
+      The blocks are one, two, three together, then four alone and five alone. Adding squares
+      gives 9 plus 1 plus 1, which is 11. The tempting answer is 9, which is only the reflexive
+      and symmetric closure. It misses the pairs one three and three one, so it is not
+      transitive.
+
+  - section: equivalence
+    focus: '$S(n, 2) = 2^{n-1} - 1$: choose the block of a fixed element'
+    say: >
+      Two quick facts to finish equivalence. The intersection of two equivalence relations is
+      again one, but a union may fail transitivity. And for exactly two classes, the count is two
+      to the n minus one, minus one. Fix one element, decide for each other element whether it
+      joins it, and exclude the case where all join. On five elements that gives 15. Beware the
+      answer 30, which counts each partition twice.
+
+  - section: congruence
+    focus: '$$a \equiv b \pmod n \iff n \mid (a - b).$$'
+    say: >
+      Now congruence modulo n, the most important equivalence relation in algebra. A is
+      congruent to b mod n when n divides a minus b, or equally, when a and b leave the same
+      remainder on division by n. It is reflexive because n divides zero, symmetric because a
+      sign change keeps divisibility, and transitive because a minus c splits as a minus b plus
+      b minus c.
+
+  - section: congruence
+    focus: 'By the division algorithm there are exactly $n$ classes'
+    say: >
+      The class of a is a plus every multiple of n. By the division algorithm, there are exactly
+      n classes, the classes of zero, one, up to n minus one, and together they partition the
+      integers. This set of classes is called Z n. For a negative number, use the remainder
+      between zero and n minus one. Minus 23 is seven times minus four, plus five, so it lies in
+      the class of five.
+
+  - section: congruence
+    question: q0023
+    say: >
+      Try this. Modulo seven, which integer shares the class of minus 23?
+    answer: >
+      Minus 23 lies in the class of five, and 47 is 42 plus 5, so the answer is 47. Their
+      difference, 70, is a multiple of seven. The trap is 2: minus 23 is congruent to minus 2,
+      not to 2. Both 23 and 16 lie in the class of two.
+
+  - section: congruence
+    focus: '$$a \equiv b \pmod{\tfrac{n}{\gcd(c, n)}},$$'
+    say: >
+      Congruences can be added and multiplied, so addition and multiplication of classes do not
+      depend on the representatives. That is what makes Z n an algebraic system. But division is
+      different. If a c is congruent to b c mod n, you may only conclude a is congruent to b
+      modulo n over the gcd of c and n. So you can cancel c only when it is coprime to n.
+
+  - section: congruence
+    focus: '$2 \cdot 3 \equiv 2 \cdot 0 \pmod 6$, but $3 \not\equiv 0 \pmod 6$.'
+    say: >
+      Look at the counterexample. Two times three is congruent to two times zero mod six, since
+      both are multiples of six. Yet three is not congruent to zero. Two shares a factor with six,
+      so cancelling it is the classic wrong step.
+
+  - section: congruence
+    focus: 'A relation that looks new is often congruence in disguise.'
+    say: >
+      And a shortcut. A relation that looks new is often congruence in disguise. Take a related
+      to b when three divides a plus two b. Since a plus two b is a minus b plus three b, this is
+      just congruence mod three, with three classes. But three divides a plus b is a different
+      story: one plus one is two, so it is not even reflexive.
+
+  - section: partial-order
+    focus: 'A **partial order** on $A$ is a relation that is **reflexive, antisymmetric and transitive**.'
+    say: >
+      Last, partial orders. A partial order is reflexive, antisymmetric and transitive, so it
+      replaces symmetry with antisymmetry. Two elements are comparable if one is below the other.
+      When every pair is comparable, the order is total, or linear. Less than or equal to on the
+      reals is total. Divisibility on the natural numbers and inclusion of subsets are partial
+      but not total.
+
+  - section: partial-order
+    focus: 'Divisibility on $\Z$ (or on $\Z \setminus \{0\}$) is **not** a partial order.'
+    say: >
+      Watch the domain. Divisibility on the positive integers is a partial order. On all
+      integers, two divides minus two and minus two divides two, yet they are different. So
+      antisymmetry fails. The same relation can be a partial order on one set and not on
+      another.
+
+  - section: partial-order
+    focus: 'A poset can have several maximal elements and no greatest one.'
+    say: >
+      Now separate maximal from greatest. An element is maximal when nothing lies strictly above
+      it. It is greatest when everything lies below it. A greatest element is unique and is the
+      only maximal element, but a poset can have several maximal elements and no greatest one.
+      Every finite non-empty poset has at least one maximal and one minimal element.
+
+  - section: partial-order
+    question: q0029
+    say: >
+      Try this. The set two, three, four, six, eight, twelve under divisibility. Which statement
+      is true?
+    answer: >
+      Nothing in the set is a multiple of eight or twelve, so both are maximal. Eight does not
+      divide twelve, so twelve is not greatest, and there is no greatest element. The trap is
+      choosing twelve just because it is the largest number. Similarly, two and three are both
+      minimal, so there is no least element.
+
+  - section: partial-order
+    focus: 'Draw $b$ above $a$ with an edge when $a \prec b$ and nothing lies strictly between them'
+    say: >
+      We draw finite posets as Hasse diagrams. Put b above a, joined by an edge, when b covers a,
+      meaning nothing lies strictly between them. Loops and edges implied by transitivity are
+      left out. Finally, the small counts: a 2-set has three partial orders, and a 3-set has 19,
+      six of which are total orders.
+
+  - section: exam-tips
+    say: >
+      Let's recap. Complements swap union and intersection. Symmetric difference subtracts the
+      overlap twice, and union does not distribute over it. Relations on an n-set number two to
+      the n squared. Equivalence relations are partitions, counted by Bell numbers, and their
+      pairs are sums of squares of class sizes. Congruence mod n has n classes; multiply freely,
+      cancel only coprime factors. In a partial order, check antisymmetry and keep maximal apart
+      from greatest. Now try the practice questions.

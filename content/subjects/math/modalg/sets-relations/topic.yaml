@@ -1,0 +1,18 @@
+id: math.modalg.sets-relations
+title:
+  en: Sets and Relations
+summary:
+  en: Algebra of sets, De Morgan's laws, symmetric difference, Cartesian product, relations with their domain, range, inverse and composition, properties of relations and how to count them, equivalence relations and partitions, congruence modulo n and its classes, and partial orders.
+order: 1
+exams: [slst-0910, slst-1112]
+prerequisites: [math.algebra.number-theory]
+estimated_minutes: 60
+version: 0.1.0
+status: ai-generated
+reviewers: []
+sources:
+  - S. K. Mapa, Higher Algebra (Abstract and Linear), ch. on sets, relations and mappings
+  - P. R. Halmos, Naive Set Theory, sections on relations, functions and order
+  - "J. A. Gallian, Contemporary Abstract Algebra, ch. 0"
+  - WBSSC 2nd SLST syllabus, Mathematics (GRAD) I.B.1 and (PG) I.B.1
+retired: []

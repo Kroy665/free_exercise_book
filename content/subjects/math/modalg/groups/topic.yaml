@@ -1,0 +1,18 @@
+id: math.modalg.groups
+title:
+  en: Groups
+summary:
+  en: Binary operations and how many there are, groupoid, semigroup, monoid and group, standard examples (number systems, roots of unity, ℤₙ, ℤₙ*, matrix groups), elementary properties, Cayley tables, and the order of a group and of an element.
+order: 3
+exams: [slst-0910, slst-1112]
+prerequisites: [math.modalg.mappings]
+estimated_minutes: 60
+version: 0.1.0
+status: ai-generated
+reviewers: []
+sources:
+  - S. K. Mapa, Higher Algebra (Abstract and Linear), ch. on groups
+  - J. A. Gallian, Contemporary Abstract Algebra, ch. 2 and 3
+  - I. N. Herstein, Topics in Algebra, ch. 2
+  - WBSSC 2nd SLST syllabus, Mathematics (GRAD) and (PG), group theory items
+retired: []

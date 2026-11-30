@@ -1,0 +1,302 @@
+# Spoken lecture for "Mappings".
+# Each step: the notes section it teaches, the exact notes text to highlight (focus),
+# and what the teacher says (plain spoken English, no symbols). See docs/CONTENT_STRUCTURE.md §6.3.
+segments:
+  - section: definitions
+    say: >
+      Welcome. This lecture revises mappings, the language in which the whole of modern algebra
+      is written. By the end you should be able to decide in seconds whether a map is one-one,
+      onto or both, handle composition and inverses without order slips, and count injections,
+      surjections and bijections between finite sets, which is where the exam usually puts its
+      numerical questions. Let's start with the definition itself.
+
+  - section: definitions
+    focus: 'A **mapping** (map, function) $f : A \to B$ is a rule that assigns to **every** $a \in A$ **exactly one** $f(a) \in B$.'
+    say: >
+      Look at the highlighted line. A mapping from A to B assigns to every element of A exactly
+      one element of B. Two words carry the definition: every, and exactly one. Every element of
+      the domain must have an image, and no element may have two. As a relation, f is a subset
+      of A cross B in which each element of A appears as a first coordinate exactly once.
+
+  - section: definitions
+    focus: 'Two maps are **equal** when they have the same domain, the same codomain and $f(a) = g(a)$ for every $a$.'
+    say: >
+      Now the vocabulary. A is the domain, B is the codomain, and the range is the set of values
+      actually taken, which may be smaller than the codomain. Notice the definition of equality on
+      the board: two maps are equal only if the domain, the codomain and the rule all agree. So x
+      squared from the reals to the reals and x squared from the reals to the non-negative reals
+      are different maps. That is not pedantry; one is onto and the other is not.
+
+  - section: definitions
+    focus: 'The **pre-image** $f^{-1}(T)$ makes sense for every map; it does not need $f$ to have an inverse.'
+    say: >
+      For a subset S of the domain, f of S is the set of images. For a subset T of the codomain,
+      the pre-image of T is the set of points whose image lands in T. Notice the warning on the
+      board: the pre-image is defined for every map, even one with no inverse. The notation looks
+      like f inverse, but it is a set operation. For x squared on the reals, the pre-image of the
+      single point four is minus two and two, and the pre-image of minus one is empty.
+
+  - section: definitions
+    focus: '| $f^{-1}(T_1 \cap T_2) = f^{-1}(T_1) \cap f^{-1}(T_2)$ | $f(S_1 \cap S_2) \subseteq f(S_1) \cap f(S_2)$; equality for all $S_1, S_2$ iff $f$ is injective |'
+    say: >
+      The table compares the two operations. Pre-images behave perfectly: they respect unions,
+      intersections and complements. Images respect unions only. For intersections you get just
+      an inclusion: the image of an intersection sits inside the intersection of the images. The
+      caution box gives the example. With x squared, the sets containing minus one and plus one
+      are disjoint, yet both have image one. Equality for all sets holds exactly when f is one-one.
+
+  - section: definitions
+    question: q0008
+    say: >
+      Try this one. For x squared on the reals, find the pre-image of the closed interval from
+      four to nine.
+    answer: >
+      We need all x with x squared between four and nine, which means the modulus of x lies
+      between two and three. That gives two pieces: the closed interval from minus three to
+      minus two, together with the closed interval from two to three. The tempting slips are to
+      forget the negative piece, or to square the end points and give the image sixteen to
+      eighty one instead of the pre-image.
+
+  - section: injective-surjective
+    focus: '- **Bijective:** both. Every $b \in B$ has **exactly one** pre-image.'
+    say: >
+      Now the three properties. Injective, or one-one, means distinct points have distinct
+      images. Surjective, or onto, means the range is the whole codomain, so every element of B
+      has at least one pre-image. Bijective means both, so every element of B has exactly one
+      pre-image. Think of it as counting pre-images: at most one is injective, at least one is
+      surjective, exactly one is bijective.
+
+  - section: injective-surjective
+    focus: '- To prove surjectivity, take an arbitrary $b \in B$, solve $f(a) = b$ for $a$, and check that $a$ lies in $A$.'
+    say: >
+      How do you test these in practice? For injectivity, start from f of a one equals f of a
+      two and derive a one equals a two; to disprove it, produce two points with the same image.
+      For surjectivity, take an arbitrary b, solve for a, and then check that a lies in the
+      domain. That last check is where marks are lost. For real functions, a strictly monotone
+      function on an interval is injective, and the horizontal line test gives you both properties
+      at a glance.
+
+  - section: injective-surjective
+    focus: '| $n \mapsto 2n + 1$, $\Z \to \Z$ | yes | no (only odd values) |'
+    say: >
+      The table drives home one message: the properties belong to the map, meaning formula,
+      domain and codomain together. x squared is neither, onto, or bijective, depending only on
+      the sets. Look at the highlighted row and the one below it. Two n plus one on the integers
+      is one-one but not onto, since it takes only odd values. The same formula on the rationals
+      is a bijection, because y minus one over two is always rational.
+
+  - section: injective-surjective
+    question: q0003
+    say: >
+      A quick check. Which of these four maps from the reals to the reals is a bijection?
+    answer: >
+      The answer is x cubed plus one. It is strictly increasing, so one-one, and every real y
+      has the real cube root solution, so it is onto. E to the x is one-one but misses all
+      negative numbers. X squared plus one fails both tests. And x cubed minus x is the tempting
+      one: it is onto, but it vanishes at minus one, zero and one, so it is not one-one.
+
+  - section: injective-surjective
+    focus: 'In general $x \mapsto \dfrac{ax + b}{cx + d}$ with $c \ne 0$ and $ad - bc \ne 0$ is a bijection from $\R \setminus \{-d/c\}$ onto $\R \setminus \{a/c\}$.'
+    say: >
+      The worked example is a fractional linear map, two x plus three over x minus one. Cross
+      multiplying shows it is one-one. Solving y equals f of x gives x equals y plus three over y
+      minus two, which works for every y except two. So the range is the reals without two. The
+      general rule on the board is worth memorising: the excluded value of the domain is where
+      the denominator vanishes, and the excluded value of the range is a over c, the ratio of
+      leading coefficients.
+
+  - section: composition
+    focus: '$f$ acts **first**. The composite $g \circ f$ needs the range of $f$ to lie in the domain of $g$.'
+    say: >
+      Composition. For f from A to B and g from B to C, g composed with f sends a to g of f of a.
+      Read it right to left: f acts first. And the composite only makes sense when the values of
+      f lie in the domain of g. Composition is not commutative. With f of x equal to x plus one
+      and g of x equal to x squared, g after f gives x plus one, all squared, while f after g gives
+      x squared plus one. Often only one of the two is even defined.
+
+  - section: composition
+    focus: '$$h \circ (g \circ f) = (h \circ g) \circ f,$$'
+    say: >
+      But composition is associative, and the proof is one line: both sides have the same domain
+      and codomain, and both send a to h of g of f of a. That is why we can drop brackets and talk
+      about the n-th iterate of a self-map. The identity map on A sends each element to itself,
+      and it is neutral on both sides. Notice that when A and B differ, the identities on the two
+      sides are different maps.
+
+  - section: composition
+    focus: 'So $f^3 = I_A$, and $f^n$ depends only on $n \bmod 3$: $f^{2026} = f^{1} = f$, since $2026 = 3 \cdot 675 + 1$.'
+    say: >
+      Here is an exam favourite. On the reals without zero and one, take f of x equal to one over
+      one minus x. Composing twice gives x minus one over x, and composing three times gives back
+      x. So the third iterate is the identity, and any iterate depends only on the exponent mod
+      three. The exam tip says it: for such maps, compute the second and third iterates, find the
+      period, and reduce.
+
+  - section: composition
+    question: q0018
+    say: >
+      Use that idea now. Find the 2026-th iterate of one over one minus x.
+    answer: >
+      The period is three, and 2026 is three times 675 plus one. So the 2026-th iterate equals f
+      itself, one over one minus x. The tempting wrong answer is x minus one over x, which is the
+      second iterate, and comes from an off by one slip in the remainder.
+
+  - section: inverse
+    focus: '**Theorem.** $f$ has an inverse **if and only if** $f$ is bijective. The inverse is then unique and is written $f^{-1}$: $f^{-1}(b)$ is the unique pre-image of $b$.'
+    say: >
+      Inverses. A map g from B to A is an inverse of f if g after f is the identity on A and f
+      after g is the identity on B. The theorem on the board: f has an inverse if and only if f is
+      bijective, and then the inverse is unique. Why? If g is an inverse, applying g to f of a one
+      equals f of a two cancels f, so f is one-one; and every b equals f of g of b, so f is onto.
+      Uniqueness is associativity: g equals g after f after h, which equals h.
+
+  - section: inverse
+    focus: '- $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$ (reverse order: "socks and shoes").'
+    say: >
+      The rules. The inverse of the inverse is f. The inverse of a composite reverses the order:
+      g after f, inverted, is f inverse after g inverse. You put on socks, then shoes, and you
+      take off shoes first. An involution, meaning a map that composed with itself gives the
+      identity, is automatically a bijection and is its own inverse. Minus x, the complement map
+      on a power set, and x plus one over x minus one are standard examples.
+
+  - section: inverse
+    focus: '| a **left inverse** $g$, $g \circ f = I_A$ | $f$ is injective | $f(n) = 2n$; $g(m) = m/2$ for even $m$, $g(m) = 1$ for odd $m$ |'
+    say: >
+      Now one-sided inverses, for a non-empty domain. A left inverse exists exactly when f is
+      injective: send each value back to where it came from and send the rest of B anywhere. A
+      right inverse exists exactly when f is surjective: choose one pre-image for each point, which
+      in general uses the axiom of choice. Doubling on the natural numbers has a left inverse,
+      halving on even numbers, but no right inverse, because it misses every odd number.
+
+  - section: inverse
+    focus: '- One-sided inverses are usually **not unique**: in the left-inverse example, odd $m$ could go to any value.'
+    say: >
+      Two remarks. One-sided inverses are usually not unique; in the doubling example the odd
+      numbers can go anywhere. And if a map has both a left and a right inverse, they coincide and
+      equal the true inverse, by the same associativity argument. In an exam, the phrase has an
+      inverse always means a two-sided inverse, so it means bijective.
+
+  - section: composition-properties
+    focus: '| $g \circ f$ is injective | $f$ is injective (the **first** map) |'
+    say: >
+      Now what passes through a composite. Going forward is easy: composites of injections are
+      injective, of surjections surjective, of bijections bijective. The reverse direction is the
+      examinable part. If g after f is one-one, then f, the first map, is one-one: if f identifies
+      two points, so does g after f. If g after f is onto, then g, the last map, is onto, since
+      every value of the composite is already a value of g.
+
+  - section: composition-properties
+    focus: 'Take $A = C = \{1\}$, $B = \{1, 2\}$, $f(1) = 1$ and $g(1) = g(2) = 1$.'
+    say: >
+      And what does not follow. The counterexample on the board settles every such question.
+      Take A and C to be one point, B two points, f sending the point to one, and g constant.
+      Then g after f is the identity, a bijection, yet f is not onto and g is not one-one. So
+      even a bijective composite tells you only that f is one-one and g is onto. Keep this tiny
+      example in your head; it disproves half of the statements you will meet.
+
+  - section: composition-properties
+    focus: 'Memory aid: **injective sticks to the first map, surjective sticks to the last.**'
+    say: >
+      Here is the memory aid. Injective sticks to the first map, surjective sticks to the last.
+      In g after f, f is applied first. There are two refinements in the table: if the composite is
+      one-one and f is onto, then g is one-one too; and if the composite is onto and g is one-one,
+      then f is onto. And a special case: if g after f is the identity on A, then f is one-one and
+      g is onto, so g is a left inverse of f.
+
+  - section: composition-properties
+    question: q0013
+    say: >
+      Try this. If g after f is one-one, which of the four statements must be true?
+    answer: >
+      F is one-one, the first map. Nothing is forced about g: in our one point and two point
+      example, g is constant and not one-one, and f is not onto. If you chose g is one-one, you
+      attached injectivity to the wrong end of the composite.
+
+  - section: counting
+    focus: '| all maps | $n^m$ |'
+    say: >
+      Now counting, the most reliable source of marks. Let A have m elements and B have n. All
+      maps number n to the power m, because each of the m elements independently chooses one of
+      the n images. Mind the direction: the size of the codomain is the base. Injective maps need
+      m at most n, and number n times n minus one, and so on, m factors, which is n factorial over
+      n minus m factorial. Bijections, when m equals n, number n factorial.
+
+  - section: counting
+    focus: '| surjective maps ($m \ge n$) | $\displaystyle\sum_{k=0}^{n} (-1)^k \binom{n}{k} (n-k)^m = n!\,S(m, n)$ |'
+    say: >
+      Surjections come from inclusion and exclusion. Start with all maps, subtract those missing
+      one chosen element, add back those missing two, and so on with alternating signs. The
+      answer equals n factorial times the Stirling number of the second kind, S of m and n, which
+      counts partitions of an m-set into n non-empty blocks. The factorial then assigns the blocks
+      to the elements of B.
+
+  - section: counting
+    focus: '| 5 | 1 | 15 | 25 | 10 |'
+    say: >
+      The small Stirling table is worth knowing for the common cases. S of four and three is six,
+      S of five and three is twenty five, S of six and four is sixty five. Two shortcuts: onto
+      maps to a two element set number two to the m, minus two, because only the two constant
+      maps fail. And onto maps from a four set to a three set number thirty six, which is six
+      times six.
+
+  - section: counting
+    question: q0016
+    say: >
+      Your turn. How many onto maps are there from a five element set to a three element set?
+    answer: >
+      Three to the fifth is 243. Subtract three times two to the fifth, which is 96, and add back
+      three times one, which gives 150. As a check, three factorial times twenty five is also 150.
+      Twenty five alone is the Stirling number, which forgets to assign the blocks, and 147 is
+      what you get if you stop inclusion and exclusion one term early.
+
+  - section: counting
+    focus: 'Do not stop inclusion–exclusion early.'
+    say: >
+      The caution box shows the classic slip on a bigger case. For onto maps from a six set to a
+      four set, you need all four terms: 4096, minus 2916, plus 384, minus 4, which is 1560. Drop
+      the last term and you get 1564, which will be sitting among the options. A symmetry check
+      also helps: one third of the thirty six onto maps from a four set to a three set send a given
+      element to a given image, so twelve.
+
+  - section: finite-sets
+    focus: '$$f \text{ injective} \iff f \text{ surjective} \iff f \text{ bijective}.$$'
+    say: >
+      The last idea is special to finite sets. The pigeonhole principle says that if A has more
+      elements than B, no map from A to B is one-one. Its sharper form is on the board: for finite
+      sets of the same size, one-one, onto and bijective are all equivalent. In particular, a map
+      from a finite set to itself is one-one if and only if it is onto. The proof is counting: an
+      injection has as many values as points, so it fills the target.
+
+  - section: finite-sets
+    focus: '- $n \mapsto n + 1$ and $n \mapsto 2n$ are injective but not surjective;'
+    say: >
+      This fails for infinite sets, and the examiners like the contrast. On the natural numbers, n
+      goes to n plus one is one-one but misses one, and n goes to the ceiling of n over two is onto
+      but not one-one. In fact a set is infinite exactly when it can be put in bijection with a
+      proper subset of itself. The finite result has real uses: it is why a finite integral domain
+      is a field, and why an injective linear operator on a finite-dimensional space is onto.
+
+  - section: finite-sets
+    question: q0007
+    say: >
+      One more. A one-one map from a five element set to itself. What follows?
+    answer: >
+      F is onto, and hence a bijection, by the finite set theorem. It need not be the identity,
+      and it need not satisfy f after f equals the identity: the three cycle sending one to two,
+      two to three and three to one, fixing four and five, is a counterexample to both.
+
+  - section: finite-sets
+    focus: 'For $n = 3$: $6$ bijections and $21$ maps that are neither.'
+    say: >
+      A counting consequence. Of the n to the n self-maps of an n-element set, exactly n factorial
+      are bijections, and every other map is neither one-one nor onto. For a three element set,
+      that is six bijections out of twenty seven, leaving twenty one maps that are neither.
+
+  - section: exam-tips
+    say: >
+      Let's recap with the checklist on the board. Read the domain and codomain before judging
+      any map. An inverse exists exactly for bijections; a left inverse needs only one-one, a right
+      inverse only onto. Compose right to left, and invert in reverse order. Injective sticks to the
+      first map, surjective to the last. For counting, the codomain size is the base, and never
+      stop inclusion and exclusion early. On a finite set, one-one and onto coincide. Now try the
+      practice questions.

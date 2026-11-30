@@ -1,0 +1,691 @@
+- id: q0001
+  type: single
+  difficulty: 1
+  exams: &id001
+  - slst-0910
+  - slst-1112
+  refs:
+  - fields
+  - integral-domains
+  stem:
+    en: 'Under the usual addition and multiplication (mod $n$ where relevant), which of the following is **not** a field?'
+  options:
+  - en: '$\Z_9$'
+  - en: '$\Z_7$'
+  - en: '$\Q$'
+  - en: '$\C$'
+  answer: 0
+  explanation:
+    en: |-
+      $\Z_n$ is a field exactly when $n$ is prime. Here $9 = 3 \cdot 3$, and
+      $$3 \cdot 3 = 9 \equiv 0 \pmod 9,$$
+      so $3$ is a zero divisor in $\Z_9$ and has no inverse. $\Z_7$ ($7$ prime), $\Q$ and $\C$ are fields.
+
+      Trap: $9$ is a prime **power**, but that is not enough; only prime $n$ works.
+  status: ai-generated
+- id: q0002
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - special-elements
+  stem:
+    en: 'The number of units in the ring $\Z_{20}$ is'
+  options:
+  - en: '$10$'
+  - en: '$11$'
+  - en: '$8$'
+  - en: '$12$'
+  answer: 2
+  explanation:
+    en: |-
+      The units of $\Z_n$ are the classes $a$ with $\gcd(a, n) = 1$, so there are $\varphi(n)$ of them:
+      $$\varphi(20) = 20\left(1 - \tfrac12\right)\left(1 - \tfrac15\right) = 8,$$
+      namely $1, 3, 7, 9, 11, 13, 17, 19$.
+
+      $10$ counts all odd residues, forgetting that $5$ and $15$ share the factor $5$ with $20$. $11$ is the number of non-zero zero divisors.
+  status: ai-generated
+- id: q0003
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - special-elements
+  - exam-tips
+  stem:
+    en: 'The number of **non-zero** zero divisors in $\Z_{20}$ is'
+  options:
+  - en: '$12$'
+  - en: '$8$'
+  - en: '$10$'
+  - en: '$11$'
+  answer: 3
+  explanation:
+    en: |-
+      In a finite commutative ring with unity, every non-zero element is either a unit or a zero divisor. $\Z_{20}$ has $\varphi(20) = 8$ units, so
+      $$20 - 1 - 8 = 11$$
+      non-zero zero divisors: $2, 4, 5, 6, 8, 10, 12, 14, 15, 16, 18$.
+
+      $12$ forgets to remove $0$ (which is not a zero divisor by definition); $8$ is the number of units.
+  status: ai-generated
+- id: q0004
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - special-elements
+  stem:
+    en: 'The number of nilpotent elements (including $0$) in $\Z_{72}$ is'
+  options:
+  - en: '$6$'
+  - en: '$4$'
+  - en: '$12$'
+  - en: '$24$'
+  answer: 2
+  explanation:
+    en: |-
+      $72 = 2^3 \cdot 3^2$. A class $a$ is nilpotent iff every prime factor of $72$ divides $a$, i.e. iff $6 \mid a$. So the nilpotents are $0, 6, 12, \dots, 66$:
+      $$\frac{72}{2 \cdot 3} = 12.$$
+      Check: $6^3 = 216 = 3 \cdot 72 \equiv 0$.
+
+      $6$ is the radical $2 \cdot 3$ itself, not the count; $4 = 2^2$ is the number of idempotents; $24 = \varphi(72)$ counts units.
+  status: ai-generated
+- id: q0005
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - special-elements
+  stem:
+    en: 'The number of idempotent elements (including $0$ and $1$) in $\Z_{30}$ is'
+  options:
+  - en: '$2$'
+  - en: '$3$'
+  - en: '$6$'
+  - en: '$8$'
+  answer: 3
+  explanation:
+    en: |-
+      $30 = 2 \cdot 3 \cdot 5$ has $k = 3$ distinct prime factors. An idempotent satisfies $a \equiv 0$ or $1$ modulo each prime-power factor, independently, so there are
+      $$2^3 = 8$$
+      idempotents: $0, 1, 6, 10, 15, 16, 21, 25$. Check: $6^2 = 36 \equiv 6$, $15^2 = 225 = 7 \cdot 30 + 15$.
+
+      $2$ (only $0$ and $1$) is right only when $n$ is a prime power. $3$ counts the primes instead of using $2^k$.
+  status: ai-generated
+- id: q0006
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - special-elements
+  stem:
+    en: 'The set of all idempotent elements of $\Z_{10}$ is'
+  options:
+  - en: '$\{0, 1\}$'
+  - en: '$\{0, 1, 5\}$'
+  - en: '$\{0, 1, 5, 6\}$'
+  - en: '$\{0, 1, 4, 9\}$'
+  answer: 2
+  explanation:
+    en: |-
+      Square each residue mod $10$ and keep those with $a^2 = a$:
+      $$5^2 = 25 \equiv 5, \qquad 6^2 = 36 \equiv 6,$$
+      while for example $4^2 = 16 \equiv 6 \ne 4$ and $9^2 = 81 \equiv 1 \ne 9$. So the idempotents are $\{0, 1, 5, 6\}$, which is $2^2 = 4$ elements, as $10 = 2 \cdot 5$.
+
+      $\{0, 1, 4, 9\}$ is the set of idempotents of $\Z_{12}$, not $\Z_{10}$. Note $5 + 6 = 11 \equiv 1$: non-trivial idempotents come in pairs $e, 1 - e$.
+  status: ai-generated
+- id: q0007
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - special-elements
+  stem:
+    en: 'The multiplicative inverse of $7$ in $\Z_{18}$ is'
+  options:
+  - en: '$5$'
+  - en: '$13$'
+  - en: '$11$'
+  - en: '$7$ has no inverse in $\Z_{18}$'
+  answer: 1
+  explanation:
+    en: |-
+      $\gcd(7, 18) = 1$, so $7$ is a unit. Euclid: $18 = 2 \cdot 7 + 4$, $7 = 4 + 3$, $4 = 3 + 1$. Back-substituting,
+      $$1 = 4 - 3 = 2 \cdot 4 - 7 = 2(18 - 2 \cdot 7) - 7 = 2 \cdot 18 - 5 \cdot 7.$$
+      So $7^{-1} \equiv -5 \equiv 13$. Check: $7 \cdot 13 = 91 = 5 \cdot 18 + 1$.
+
+      $5$ is a sign slip: $7 \cdot 5 = 35 \equiv -1$. $11 = 18 - 7$ is the additive inverse of $7$.
+  status: ai-generated
+- id: q0008
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - fields
+  stem:
+    en: 'In the field $\Z_7$, the solution of $3x + 4 = 2$ is'
+  options:
+  - en: '$x = 5$'
+  - en: '$x = 3$'
+  - en: '$x = 6$'
+  - en: '$x = 4$'
+  answer: 3
+  explanation:
+    en: |-
+      $3x = 2 - 4 = -2 \equiv 5$. Since $3 \cdot 5 = 15 \equiv 1$, $3^{-1} = 5$, so
+      $$x = 5 \cdot 5 = 25 \equiv 4.$$
+      Check: $3 \cdot 4 + 4 = 16 \equiv 2 \pmod 7$.
+
+      $x = 5$ stops at $3x = 5$ and forgets to multiply by $3^{-1}$.
+  status: ai-generated
+- id: q0009
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - characteristic
+  - exam-tips
+  stem:
+    en: 'The characteristic of the ring $\Z_4 \times \Z_6$ is'
+  options:
+  - en: '$24$'
+  - en: '$12$'
+  - en: '$6$'
+  - en: '$2$'
+  answer: 1
+  explanation:
+    en: |-
+      The unity is $(1, 1)$, and $k(1, 1) = (k \bmod 4,\ k \bmod 6) = (0, 0)$ iff $4 \mid k$ and $6 \mid k$. The least such $k$ is
+      $$\operatorname{lcm}(4, 6) = 12.$$
+      $24$ is the number of elements (the product $4 \cdot 6$), not the characteristic; $2 = \gcd(4, 6)$ is the wrong combination.
+  status: ai-generated
+- id: q0010
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - properties
+  stem:
+    en: 'In a ring $R$, the identity $(a + b)^2 = a^2 + 2ab + b^2$ holds for all $a, b \in R$ if and only if'
+  options:
+  - en: '$R$ has a unity'
+  - en: '$R$ has no zero divisors'
+  - en: '$R$ is a field'
+  - en: '$R$ is commutative'
+  answer: 3
+  explanation:
+    en: |-
+      In any ring, distributivity gives
+      $$(a + b)^2 = a^2 + ab + ba + b^2.$$
+      This equals $a^2 + 2ab + b^2 = a^2 + ab + ab + b^2$ iff $ba = ab$. So the identity holds for all $a, b$ exactly when $R$ is commutative.
+
+      Unity and zero divisors play no part: $2\Z$ has no unity and the identity holds; $\Z_6$ has zero divisors and it holds. In $M_2(\R)$ (which has a unity) it fails.
+  status: ai-generated
+- id: q0011
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - special-elements
+  stem:
+    en: 'The group of units of the ring of Gaussian integers $\Z[i] = \{a + bi : a, b \in \Z\}$ is'
+  options:
+  - en: '$\{1, -1\}$'
+  - en: '$\{1, -1, i, -i\}$'
+  - en: '$\Z[i] \setminus \{0\}$'
+  - en: '$\{\pm 1, \pm i, \pm 1 \pm i\}$'
+  answer: 1
+  explanation:
+    en: |-
+      Use the norm $N(a + bi) = a^2 + b^2$, which is multiplicative. If $zw = 1$ then $N(z)N(w) = 1$, so $N(z) = 1$:
+      $$a^2 + b^2 = 1 \implies (a, b) = (\pm 1, 0) \text{ or } (0, \pm 1).$$
+      So $U(\Z[i]) = \{\pm 1, \pm i\}$; for example $i \cdot (-i) = 1$.
+
+      $1 + i$ has norm $2$; its inverse $\frac{1 - i}{2}$ is not in $\Z[i]$. $\{\pm 1\}$ is the unit group of $\Z$.
+  status: ai-generated
+- id: q0012
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - integral-domains
+  stem:
+    en: 'The ring $C[0,1]$ of all continuous real-valued functions on $[0, 1]$, under pointwise addition and multiplication, is'
+  options:
+  - en: a commutative ring with unity that has zero divisors
+  - en: an integral domain but not a field
+  - en: a field
+  - en: a non-commutative ring with unity
+  answer: 0
+  explanation:
+    en: |-
+      Pointwise operations inherit commutativity from $\R$, and the constant function $1$ is the unity. Zero divisors: take
+      $$f(x) = \max(0, \tfrac12 - x), \qquad g(x) = \max(0, x - \tfrac12).$$
+      Both are continuous and non-zero, but $f(x)g(x) = 0$ for every $x$ (at each point one factor is $0$).
+
+      So it is not an integral domain, hence not a field. The tempting "integral domain" answer confuses "$fg$ is the zero function" with "$f$ or $g$ is the zero function".
+  status: ai-generated
+- id: q0013
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - special-elements
+  stem:
+    en: 'Which of the following is a nilpotent element of the ring $M_2(\R)$?'
+  options:
+  - en: '$\begin{pmatrix}2&4\\-1&-2\end{pmatrix}$'
+  - en: '$\begin{pmatrix}1&1\\0&1\end{pmatrix}$'
+  - en: '$\begin{pmatrix}1&0\\0&0\end{pmatrix}$'
+  - en: '$\begin{pmatrix}0&1\\1&0\end{pmatrix}$'
+  answer: 0
+  explanation:
+    en: |-
+      A $2 \times 2$ matrix is nilpotent iff its trace and determinant are both $0$ (then $A^2 = (\operatorname{tr} A)A - (\det A)I = 0$ by Cayley–Hamilton). For the first matrix, trace $= 0$ and $\det = -4 + 4 = 0$; indeed
+      $$\begin{pmatrix}2&4\\-1&-2\end{pmatrix}^2 = \begin{pmatrix}4 - 4 & 8 - 8\\ -2 + 2 & -4 + 4\end{pmatrix} = 0.$$
+      The others: $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ is a unit (det $1$); $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ is idempotent, not nilpotent; $\begin{pmatrix}0&1\\1&0\end{pmatrix}^2 = I$.
+  status: ai-generated
+- id: q0014
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - subrings
+  stem:
+    en: 'In the field $\Q(\sqrt2) = \{a + b\sqrt2 : a, b \in \Q\}$, the inverse of $3 + \sqrt2$ is'
+  options:
+  - en: '$\frac{3}{11} - \frac{1}{11}\sqrt2$'
+  - en: '$\frac37 + \frac17\sqrt2$'
+  - en: '$\frac37 - \frac17\sqrt2$'
+  - en: '$-\frac37 + \frac17\sqrt2$'
+  answer: 2
+  explanation:
+    en: |-
+      Multiply by the conjugate:
+      $$\frac{1}{3 + \sqrt2} = \frac{3 - \sqrt2}{(3 + \sqrt2)(3 - \sqrt2)} = \frac{3 - \sqrt2}{9 - 2} = \frac37 - \frac17\sqrt2.$$
+      Check: $(3 + \sqrt2)(3 - \sqrt2) = 7$, so the product is $1$.
+
+      $\frac{3}{11} - \frac{1}{11}\sqrt2$ uses $a^2 + 2b^2 = 11$ instead of $a^2 - 2b^2 = 7$.
+  status: ai-generated
+- id: q0015
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - subrings
+  stem:
+    en: 'Under the usual operations, which of the following subsets of $\R$ is a sub-field of $\R$?'
+  options:
+  - en: '$\{a + b\sqrt2 : a, b \in \Z\}$'
+  - en: '$\{a + b\sqrt[3]{2} : a, b \in \Q\}$'
+  - en: '$\{a + b\sqrt3 : a, b \in \Q\}$'
+  - en: '$\{a\sqrt2 : a \in \Q\}$'
+  answer: 2
+  explanation:
+    en: |-
+      $\Q(\sqrt3)$: closed under subtraction and multiplication, since $(a + b\sqrt3)(c + d\sqrt3) = (ac + 3bd) + (ad + bc)\sqrt3$, and
+      $$\frac{1}{a + b\sqrt3} = \frac{a - b\sqrt3}{a^2 - 3b^2},$$
+      with $a^2 - 3b^2 \ne 0$ because $\sqrt3$ is irrational. So it is a sub-field.
+
+      - $\Z[\sqrt2]$ is a sub-ring, but $2$ has no inverse in it ($\frac12 \notin \Z[\sqrt2]$).
+      - $\{a + b\sqrt[3]2\}$ is not closed under multiplication: $\sqrt[3]2 \cdot \sqrt[3]2 = \sqrt[3]4$ is not of that form.
+      - $\{a\sqrt2\}$ is not closed under multiplication: $\sqrt2 \cdot \sqrt2 = 2$, and it does not contain $1$.
+  status: ai-generated
+- id: q0016
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - subrings
+  stem:
+    en: 'Take the convention that a sub-ring need not contain $1$. Which of the following is **not** a sub-ring of $(\Z, +, \cdot)$?'
+  options:
+  - en: '$5\Z$'
+  - en: '$\{0\}$'
+  - en: '$\Z$'
+  - en: '$\{0, 1, 2, 3, \dots\}$'
+  answer: 3
+  explanation:
+    en: |-
+      Sub-ring test: non-empty, closed under $a - b$ and under $ab$.
+
+      The non-negative integers fail the first condition: $0 - 1 = -1$ is not in the set (no additive inverses).
+
+      $5\Z$, $\{0\}$ $(= 0\Z)$ and $\Z$ $(= 1\Z)$ all pass; in fact the sub-rings of $\Z$ are exactly the sets $n\Z$, $n \ge 0$. (If sub-rings had to contain $1$, $5\Z$ and $\{0\}$ would also fail, which is why the convention is stated.)
+  status: ai-generated
+- id: q0017
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - characteristic
+  - fields
+  stem:
+    en: 'An integral domain $D$ has exactly $25$ elements. Its characteristic is'
+  options:
+  - en: '$5$'
+  - en: '$25$'
+  - en: '$0$'
+  - en: '$2$'
+  answer: 0
+  explanation:
+    en: |-
+      $D$ is finite, so $n \cdot 1 = 0$ for some $n > 0$ and $\operatorname{char} D \ne 0$. The characteristic of an integral domain is then a prime $p$. Also $p$ is the additive order of $1$, which divides $\lvert D\rvert = 25$ by Lagrange. So
+      $$p \mid 25,\ p \text{ prime} \implies p = 5.$$
+      (Such a $D$ is a field, by "finite integral domain $\Rightarrow$ field": the field of order $5^2$.)
+
+      $25$ is the order, not the characteristic, and is not prime. $0$ is impossible for a finite ring.
+  status: ai-generated
+- id: q0018
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - integral-domains
+  - fields
+  stem:
+    en: 'For an integer $n \ge 2$, the ring $\Z_n$ is a field if and only if'
+  options:
+  - en: '$n$ is prime'
+  - en: '$n$ is odd'
+  - en: '$n$ is a power of a prime'
+  - en: '$n$ is square-free'
+  answer: 0
+  explanation:
+    en: |-
+      If $n = rs$ with $1 < r, s < n$, then $r \cdot s = 0$ in $\Z_n$, a zero divisor, so $\Z_n$ is not even an integral domain. If $n = p$ is prime, every $a \ne 0$ has $\gcd(a, p) = 1$, so $a$ is a unit. Hence $\Z_n$ is a field $\iff$ $n$ is prime.
+
+      Counterexamples to the others: $9$ is odd and a prime power, and $6$ is square-free, but $\Z_9$ and $\Z_6$ have zero divisors.
+  status: ai-generated
+- id: q0019
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - special-elements
+  - integral-domains
+  stem:
+    en: 'The number of solutions of $x^2 + 3x + 2 = 0$ in $\Z_6$ is'
+  options:
+  - en: '$2$'
+  - en: '$4$'
+  - en: '$0$'
+  - en: '$3$'
+  answer: 1
+  explanation:
+    en: |-
+      Test all six residues:
+
+      | $x$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+      |:---|:---|:---|:---|:---|:---|:---|
+      | $x^2 + 3x + 2$ | $2$ | $6$ | $12$ | $20$ | $30$ | $42$ |
+      | mod $6$ | $2$ | $0$ | $0$ | $2$ | $0$ | $0$ |
+
+      So $x = 1, 2, 4, 5$: four solutions. Factor: $(x + 1)(x + 2) = 0$, and in $\Z_6$ a product can vanish without either factor vanishing (e.g. $x = 1$: $2 \cdot 3 = 6 \equiv 0$).
+
+      The answer $2$ (just $x \equiv -1, -2$, i.e. $5, 4$) assumes no zero divisors; "at most $2$ roots" holds only over an integral domain.
+  status: ai-generated
+- id: q0020
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - properties
+  stem:
+    en: 'Let $R$ be a ring in which $a^2 = a$ for every $a \in R$. Which of the following must hold?'
+  options:
+  - en: '$R$ has no zero divisors'
+  - en: '$a + a = 0$ for every $a \in R$'
+  - en: '$R$ is a field'
+  - en: '$R$ has exactly two elements'
+  answer: 1
+  explanation:
+    en: |-
+      Apply $x^2 = x$ to $x = a + a$:
+      $$a + a = (a + a)^2 = a^2 + a^2 + a^2 + a^2 = 4a,$$
+      so $2a = 0$, i.e. $a + a = 0$. (A similar expansion of $(a + b)^2$ shows $R$ is commutative.)
+
+      The other options fail for the Boolean ring $\Z_2 \times \Z_2$: it has $4$ elements, and $(1, 0)(0, 1) = (0, 0)$ shows zero divisors, so it is not a field. ($\Z_2$ is an example with two elements, but this is not forced.)
+  status: ai-generated
+- id: q0021
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - special-elements
+  - exam-tips
+  stem:
+    en: 'The number of **non-zero** zero divisors in the ring $\Z_2 \times \Z_4$ is'
+  options:
+  - en: '$6$'
+  - en: '$2$'
+  - en: '$4$'
+  - en: '$5$'
+  answer: 3
+  explanation:
+    en: |-
+      $\Z_2 \times \Z_4$ is a finite commutative ring with unity $(1, 1)$ and $8$ elements, so each non-zero element is a unit or a zero divisor. Units:
+      $$U(\Z_2) \times U(\Z_4) = \{1\} \times \{1, 3\},$$
+      which has $2$ elements. So there are
+      $$8 - 1 - 2 = 5$$
+      non-zero zero divisors: $(1, 0), (0, 1), (0, 2), (0, 3), (1, 2)$. For example $(0, 1)(1, 0) = (0, 0)$ and $(1, 2)(0, 2) = (0, 0)$.
+
+      $6$ counts $0$ as well; $2$ is the number of units.
+  status: ai-generated
+- id: q0022
+  type: statements
+  difficulty: 1
+  exams: *id001
+  refs:
+  - fields
+  - integral-domains
+  stem:
+    en: 'Consider the following statements:'
+  statements:
+  - en: Every field is an integral domain.
+  - en: Every integral domain is a field.
+  - en: Every finite integral domain is a field.
+  question:
+    en: Which of the statements given above is/are correct?
+  options:
+  - en: 1 only
+  - en: 1 and 3 only
+  - en: '1, 2 and 3'
+  - en: 3 only
+  answer: 1
+  explanation:
+    en: |-
+      1. **True.** If $ab = 0$ with $a \ne 0$ in a field, then $b = a^{-1}(ab) = 0$.
+      2. **False.** $\Z$ is an integral domain, but $2$ has no inverse in $\Z$.
+      3. **True.** For $a \ne 0$, $x \mapsto ax$ is one-one by cancellation, hence onto (the ring is finite), so $ax = 1$ is solvable.
+
+      So 1 and 3 only.
+  status: ai-generated
+- id: q0023
+  type: statements
+  difficulty: 3
+  exams: *id001
+  refs:
+  - characteristic
+  stem:
+    en: 'Consider the following statements about rings:'
+  statements:
+  - en: 'For every $n \ge 2$, the characteristic of $\Z_n$ is $n$.'
+  - en: 'In a commutative ring of prime characteristic $p$, $(a + b)^p = a^p + b^p$ for all $a, b$.'
+  - en: A commutative ring with unity whose characteristic is a prime has no zero divisors.
+  question:
+    en: Which of the statements given above is/are correct?
+  options:
+  - en: 1 and 2 only
+  - en: '1, 2 and 3'
+  - en: 2 and 3 only
+  - en: 1 only
+  answer: 0
+  explanation:
+    en: |-
+      1. **True.** The additive order of $1$ in $\Z_n$ is $n$.
+      2. **True.** By the binomial theorem (valid as the ring is commutative), the middle terms are $\binom pk a^k b^{p-k}$ with $p \mid \binom pk$ for $0 < k < p$, and $p x = 0$ for all $x$.
+      3. **False.** $\Z_3 \times \Z_3$ has characteristic $3$, yet $(1, 0)(0, 1) = (0, 0)$. Only the converse direction holds: an integral domain has characteristic $0$ or a prime.
+
+      So 1 and 2 only.
+  status: ai-generated
+- id: q0024
+  type: match
+  difficulty: 2
+  exams: *id001
+  refs:
+  - fields
+  - integral-domains
+  - rings
+  stem:
+    en: Match each ring in List I with its description in List II.
+  left:
+  - en: '$\Z_5$'
+  - en: '$\Z$'
+  - en: '$\Z_6$'
+  - en: '$M_2(\R)$'
+  right:
+  - en: a non-commutative ring with unity
+  - en: a field
+  - en: a commutative ring with unity that has zero divisors
+  - en: an integral domain that is not a field
+  options:
+  - en: 'A-2, B-4, C-3, D-1'
+  - en: 'A-4, B-2, C-3, D-1'
+  - en: 'A-2, B-3, C-4, D-1'
+  - en: 'A-2, B-4, C-1, D-3'
+  answer: 0
+  explanation:
+    en: |-
+      - $\Z_5$: $5$ is prime, so a field (2).
+      - $\Z$: no zero divisors, but $2$ is not a unit; an integral domain that is not a field (4).
+      - $\Z_6$: commutative with unity, and $2 \cdot 3 = 0$ (3).
+      - $M_2(\R)$: unity $I$, but $AB \ne BA$ in general (1).
+
+      So A-2, B-4, C-3, D-1.
+  status: ai-generated
+- id: q0025
+  type: match
+  difficulty: 2
+  exams: *id001
+  refs:
+  - characteristic
+  stem:
+    en: Match each ring in List I with its characteristic in List II.
+  left:
+  - en: '$\Z_4 \times \Z_6$'
+  - en: '$M_2(\Z_3)$'
+  - en: '$\Z \times \Z_5$'
+  - en: '$\Z_3 \times \Z_5$'
+  right:
+  - en: '$0$'
+  - en: '$3$'
+  - en: '$15$'
+  - en: '$12$'
+  options:
+  - en: 'A-4, B-1, C-2, D-3'
+  - en: 'A-3, B-2, C-1, D-4'
+  - en: 'A-4, B-2, C-1, D-3'
+  - en: 'A-4, B-2, C-3, D-1'
+  answer: 2
+  explanation:
+    en: |-
+      The characteristic of a ring with unity is the additive order of its unity.
+      - $\Z_4 \times \Z_6$: $\operatorname{lcm}(4, 6) = 12$ (4).
+      - $M_2(\Z_3)$: $kI = 0$ iff $3 \mid k$, so $3$ (2).
+      - $\Z \times \Z_5$: $k(1, 1) = (k, k \bmod 5)$ is never $(0, 0)$ for $k > 0$, so $0$ (1).
+      - $\Z_3 \times \Z_5$: $\operatorname{lcm}(3, 5) = 15$ (3).
+
+      So A-4, B-2, C-1, D-3. Note that a factor $\Z$ forces characteristic $0$.
+  status: ai-generated
+- id: q0026
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - fields
+  - integral-domains
+  assertion:
+    en: '$\Z_7$ is a field.'
+  reason:
+    en: 'For $n \ge 2$, $\Z_n$ is a field if and only if $n$ is prime.'
+  answer: 0
+  explanation:
+    en: |-
+      Both are true, and R explains A.
+
+      R is the standard theorem: composite $n$ gives zero divisors, while for prime $p$ every non-zero class is coprime to $p$ and hence a unit. Since $7$ is prime, A follows. Explicitly, the inverses mod $7$ are $1^{-1} = 1$, $2^{-1} = 4$, $3^{-1} = 5$, $6^{-1} = 6$.
+  status: ai-generated
+- id: q0027
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - fields
+  - integral-domains
+  assertion:
+    en: '$\Z_8$ is an integral domain.'
+  reason:
+    en: Every finite integral domain is a field.
+  answer: 3
+  explanation:
+    en: |-
+      A is false: $2 \cdot 4 = 8 \equiv 0$ in $\Z_8$, with $2, 4 \ne 0$. (Also $2^3 = 0$, so $2$ is nilpotent.)
+
+      R is true: for $a \ne 0$ in a finite integral domain, $x \mapsto ax$ is one-one, hence onto, so $a$ has an inverse. So A is false and R is true.
+  status: ai-generated
+- id: q0028
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - integral-domains
+  - special-elements
+  assertion:
+    en: '$\Z_6$ is not an integral domain.'
+  reason:
+    en: 'Every non-zero element of $\Z_6$ is a zero divisor.'
+  answer: 2
+  explanation:
+    en: |-
+      A is true: $2 \cdot 3 = 6 \equiv 0$ with $2, 3 \ne 0$.
+
+      R is false: $1$ and $5$ are units ($5 \cdot 5 = 25 \equiv 1$), and a unit is never a zero divisor. The zero divisors of $\Z_6$ are only $2, 3, 4$. So A is true and R is false.
+  status: ai-generated
+- id: q0029
+  type: assertion-reason
+  difficulty: 3
+  exams: *id001
+  refs:
+  - integral-domains
+  - characteristic
+  assertion:
+    en: '$\Z \times \Z$ is not an integral domain.'
+  reason:
+    en: 'The characteristic of $\Z \times \Z$ is $0$.'
+  answer: 1
+  explanation:
+    en: |-
+      A is true: $(1, 0)(0, 1) = (0, 0)$ with both factors non-zero.
+
+      R is true: $k(1, 1) = (k, k) \ne (0, 0)$ for every $k > 0$.
+
+      But R does not explain A. Characteristic $0$ is consistent with being an integral domain ($\Z$ itself has characteristic $0$). The zero divisors come from the product structure, not from the characteristic.
+  status: ai-generated
+- id: q0030
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - fields
+  assertion:
+    en: A field has no zero divisors.
+  reason:
+    en: 'If $ab = 0$ and $a \ne 0$ in a field, then $b = a^{-1}(ab) = a^{-1} \cdot 0 = 0$.'
+  answer: 0
+  explanation:
+    en: |-
+      Both are true, and R explains A.
+
+      R is exactly the proof of A: a non-zero $a$ has an inverse in a field, and multiplying $ab = 0$ by $a^{-1}$ (using associativity and $x \cdot 0 = 0$) leaves $b = 0$. So a field is an integral domain.
+  status: ai-generated

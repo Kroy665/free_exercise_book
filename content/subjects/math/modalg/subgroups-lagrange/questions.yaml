@@ -1,0 +1,644 @@
+- id: q0001
+  type: single
+  difficulty: 1
+  exams: &id001
+  - slst-0910
+  - slst-1112
+  refs:
+  - subgroups
+  - subgroup-tests
+  stem:
+    en: 'Which of the following is a subgroup of $(\Z, +)$?'
+  options:
+  - en: '$5\Z = \{5k : k \in \Z\}$'
+  - en: '$\N = \{1, 2, 3, \dots\}$'
+  - en: the set of odd integers
+  - en: '$\{0, 1, -1\}$'
+  answer: 0
+  explanation:
+    en: |-
+      By the one-step test, $5k - 5l = 5(k - l) \in 5\Z$, and $5\Z$ is nonempty, so $5\Z \le \Z$.
+
+      - $\N$ is closed under $+$ but has no $0$ and no inverses (closure suffices only for **finite** sets).
+      - The odd integers do not contain $0$.
+      - $\{0, 1, -1\}$ is not closed: $1 + 1 = 2$.
+  status: ai-generated
+- id: q0002
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - cosets
+  - subgroups-z-zn
+  stem:
+    en: 'The index $[\Z : 6\Z]$ is'
+  options:
+  - en: infinite
+  - en: '$3$'
+  - en: '$12$'
+  - en: '$6$'
+  answer: 3
+  explanation:
+    en: |-
+      The cosets of $6\Z$ in $\Z$ are the residue classes
+      $$6\Z,\ 1 + 6\Z,\ 2 + 6\Z,\ \dots,\ 5 + 6\Z,$$
+      so there are exactly $6$ of them: $[\Z : 6\Z] = 6$.
+
+      Both groups are infinite, but the index is still finite; "infinite" confuses the order of $6\Z$ with its index.
+  status: ai-generated
+- id: q0003
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - lagrange
+  stem:
+    en: 'Which of the following can **not** be the order of an element of a group of order $15$?'
+  options:
+  - en: '$3$'
+  - en: '$5$'
+  - en: '$6$'
+  - en: '$15$'
+  answer: 2
+  explanation:
+    en: |-
+      By Lagrange, the order of every element divides $\lvert G\rvert = 15$. The divisors of 15 are $1, 3, 5, 15$.
+      $$6 \nmid 15,$$
+      so no element has order $6$. (In fact every group of order 15 is cyclic, so $3$, $5$ and $15$ all occur.)
+  status: ai-generated
+- id: q0004
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - lagrange
+  stem:
+    en: 'The remainder when $3^{100}$ is divided by $7$ is'
+  options:
+  - en: '$1$'
+  - en: '$3$'
+  - en: '$2$'
+  - en: '$4$'
+  answer: 3
+  explanation:
+    en: |-
+      By Fermat's little theorem, $3^6 \equiv 1 \pmod 7$. Since $100 = 6\cdot 16 + 4$,
+      $$3^{100} = (3^6)^{16}\cdot 3^4 \equiv 3^4 = 81 = 7\cdot 11 + 4 \equiv 4 \pmod 7.$$
+      The answer $1$ comes from wrongly assuming $6 \mid 100$; $3$ from reducing the exponent mod $7$ instead of mod $6$.
+  status: ai-generated
+- id: q0005
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - cosets
+  - lagrange
+  stem:
+    en: 'The number of distinct cosets of $H = \{0, 4, 8\}$ in $\Z_{12}$ is'
+  options:
+  - en: '$3$'
+  - en: '$12$'
+  - en: '$4$'
+  - en: '$8$'
+  answer: 2
+  explanation:
+    en: |-
+      $H = \langle 4\rangle$ has order $3$, so by Lagrange
+      $$[\Z_{12} : H] = \frac{12}{3} = 4.$$
+      The cosets are $H$, $1 + H = \{1, 5, 9\}$, $2 + H = \{2, 6, 10\}$, $3 + H = \{3, 7, 11\}$.
+
+      $3$ is the order of $H$, not its index.
+  status: ai-generated
+- id: q0006
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - cosets
+  stem:
+    en: 'Let $H$ be a subgroup of a group $G$ and $a, b \in G$. Then $aH = bH$ if and only if'
+  options:
+  - en: '$a^{-1}b \in H$'
+  - en: '$ab^{-1} \in H$'
+  - en: '$ab \in H$'
+  - en: '$a \in H$ and $b \in H$'
+  answer: 0
+  explanation:
+    en: |-
+      $aH = bH \iff H = a^{-1}bH \iff a^{-1}b \in H$, using $cH = H \iff c \in H$.
+
+      $ab^{-1} \in H$ is the test for **right** cosets, $Ha = Hb$. In $S_3$ with $H = \{e, (1\,2)\}$, $a = (1\,3)$, $b = (1\,3)(1\,2)$ we have $aH = bH$ but $ab^{-1} \notin H$.
+      "$a, b \in H$" is sufficient but not necessary: $aH = aH$ for every $a$.
+  status: ai-generated
+- id: q0007
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - intersection-union
+  - subgroups-z-zn
+  stem:
+    en: 'In $(\Z, +)$, the subgroup $4\Z \cap 6\Z$ equals'
+  options:
+  - en: '$2\Z$'
+  - en: '$24\Z$'
+  - en: '$12\Z$'
+  - en: '$10\Z$'
+  answer: 2
+  explanation:
+    en: |-
+      An integer lies in both iff it is a common multiple of 4 and 6, that is, a multiple of
+      $$\operatorname{lcm}(4, 6) = 12.$$
+      So $4\Z \cap 6\Z = 12\Z$. $2\Z = \gcd$ gives the **sum** $4\Z + 6\Z$; $24\Z$ uses the product $4\cdot 6$ instead of the lcm.
+  status: ai-generated
+- id: q0008
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - lagrange
+  stem:
+    en: 'Every group of order $7$ is'
+  options:
+  - en: cyclic
+  - en: abelian but not necessarily cyclic
+  - en: possibly non-abelian
+  - en: 'abelian, with exactly three subgroups'
+  answer: 0
+  explanation:
+    en: |-
+      Take $a \ne e$. By Lagrange $o(a) \mid 7$ and $o(a) \ne 1$, so $o(a) = 7$ and
+      $$\langle a\rangle = G.$$
+      So $G$ is cyclic (hence abelian), and its only subgroups are $\{e\}$ and $G$. "Abelian but not necessarily cyclic" undersells the result: prime order forces cyclic.
+  status: ai-generated
+- id: q0009
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - subgroup-tests
+  - subgroups-z-zn
+  stem:
+    en: 'Which of the following subsets of $\Z_{12}$ is a subgroup?'
+  options:
+  - en: '$\{0, 3, 6\}$'
+  - en: '$\{0, 4, 6, 8\}$'
+  - en: '$\{0, 1, 11\}$'
+  - en: '$\{0, 3, 6, 9\}$'
+  answer: 3
+  explanation:
+    en: |-
+      For a finite nonempty subset, closure is enough. $\{0, 3, 6, 9\} = \langle 3\rangle$ is closed under addition mod 12 (e.g. $6 + 9 = 15 \equiv 3$).
+
+      - $\{0, 3, 6\}$: $3 + 6 = 9 \notin$ the set.
+      - $\{0, 4, 6, 8\}$: $4 + 6 = 10 \notin$ the set; also its order 4 would force it to be $\langle 3\rangle$.
+      - $\{0, 1, 11\}$: $1 + 1 = 2 \notin$ the set.
+  status: ai-generated
+- id: q0010
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - intersection-union
+  - lagrange
+  stem:
+    en: 'In $S_3$, let $H = \{e, (1\,2)\}$ and $K = \{e, (1\,3)\}$. Then'
+  options:
+  - en: '$\lvert HK\rvert = 4$, and $HK$ is a subgroup'
+  - en: '$HK = S_3$'
+  - en: '$\lvert HK\rvert = 4$, so $HK$ is not a subgroup'
+  - en: '$\lvert HK\rvert = 2$'
+  answer: 2
+  explanation:
+    en: |-
+      $H \cap K = \{e\}$, so
+      $$\lvert HK\rvert = \frac{\lvert H\rvert\,\lvert K\rvert}{\lvert H\cap K\rvert} = \frac{2\cdot 2}{1} = 4.$$
+      The formula counts $HK$ whether or not it is a subgroup. Since $4 \nmid 6$, Lagrange says $HK$ cannot be a subgroup of $S_3$ (equivalently $HK \ne KH$).
+  status: ai-generated
+- id: q0011
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - cosets
+  - lagrange
+  stem:
+    en: '$G$ is a finite group with subgroups $H \le K \le G$. If $\lvert G\rvert = 60$, $[G : K] = 3$ and $[K : H] = 4$, then $\lvert H\rvert$ equals'
+  options:
+  - en: '$5$'
+  - en: '$12$'
+  - en: '$20$'
+  - en: '$15$'
+  answer: 0
+  explanation:
+    en: |-
+      By the tower law,
+      $$[G : H] = [G : K]\,[K : H] = 3\cdot 4 = 12, \qquad \lvert H\rvert = \frac{60}{12} = 5.$$
+      $20 = 60/3$ is $\lvert K\rvert$; $15 = 60/4$ uses only one index.
+  status: ai-generated
+- id: q0012
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - subgroups-z-zn
+  stem:
+    en: 'The subgroup of $\Z_{24}$ of order $6$ is'
+  options:
+  - en: '$\langle 4\rangle$'
+  - en: '$\langle 6\rangle$'
+  - en: '$\langle 3\rangle$'
+  - en: '$\langle 2\rangle$'
+  answer: 0
+  explanation:
+    en: |-
+      In $\Z_n$, $\lvert\langle a\rangle\rvert = n/\gcd(a, n)$. The unique subgroup of order $d$ is $\langle n/d\rangle$:
+      $$\langle 24/6\rangle = \langle 4\rangle = \{0, 4, 8, 12, 16, 20\}.$$
+      $\langle 6\rangle$ has order $4$, $\langle 3\rangle$ order $8$, $\langle 2\rangle$ order $12$. Picking $\langle 6\rangle$ confuses the generator with the order.
+  status: ai-generated
+- id: q0013
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - lagrange
+  stem:
+    en: 'The last digit of $7^{222}$ is'
+  options:
+  - en: '$1$'
+  - en: '$9$'
+  - en: '$7$'
+  - en: '$3$'
+  answer: 1
+  explanation:
+    en: |-
+      Work mod 10. $\gcd(7, 10) = 1$ and $\varphi(10) = 4$, so Euler gives $7^4 \equiv 1 \pmod{10}$. Since $222 = 4\cdot 55 + 2$,
+      $$7^{222} \equiv 7^2 = 49 \equiv 9 \pmod{10}.$$
+      $3$ is $7^3 \bmod 10$ (exponent reduced mod 4 off by one); $1$ assumes $4 \mid 222$.
+  status: ai-generated
+- id: q0014
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - centre-normaliser
+  - lagrange
+  stem:
+    en: 'In the quaternion group $Q_8 = \{\pm1, \pm i, \pm j, \pm k\}$, the order of the centraliser $C(i)$ is'
+  options:
+  - en: '$2$'
+  - en: '$8$'
+  - en: '$4$'
+  - en: '$6$'
+  answer: 2
+  explanation:
+    en: |-
+      $\pm1$ commute with everything, and $\pm i$ commute with $i$. But $ij = k$ while $ji = -k$, and similarly for $k$, so $\pm j, \pm k \notin C(i)$:
+      $$C(i) = \{1, -1, i, -i\} = \langle i\rangle.$$
+      $2$ is $\lvert Z(Q_8)\rvert$; $6$ is impossible since $6 \nmid 8$.
+  status: ai-generated
+- id: q0015
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - subgroups-z-zn
+  stem:
+    en: 'The number of subgroups of $(\Z, +)$ that contain $6\Z$ is'
+  options:
+  - en: '$2$'
+  - en: '$3$'
+  - en: '$4$'
+  - en: infinitely many
+  answer: 2
+  explanation:
+    en: |-
+      Every subgroup is $n\Z$ with $n \ge 0$, and $6\Z \subseteq n\Z \iff n \mid 6$. The divisors of 6 are $1, 2, 3, 6$, giving
+      $$\Z,\ 2\Z,\ 3\Z,\ 6\Z.$$
+      So there are $4$. Counting only the proper ones $2\Z, 3\Z, 6\Z$ gives the tempting $3$.
+  status: ai-generated
+- id: q0016
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - subgroups-z-zn
+  stem:
+    en: 'The number of subgroups of $\Z_{60}$ is'
+  options:
+  - en: '$12$'
+  - en: '$16$'
+  - en: '$60$'
+  - en: '$6$'
+  answer: 0
+  explanation:
+    en: |-
+      $\Z_n$ has exactly one subgroup for each positive divisor of $n$, so the count is $\tau(n)$:
+      $$60 = 2^2\cdot 3\cdot 5, \qquad \tau(60) = (2+1)(1+1)(1+1) = 12.$$
+      $16 = \varphi(60)$ counts the generators of $\Z_{60}$, not its subgroups.
+  status: ai-generated
+- id: q0017
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - subgroups-z-zn
+  - intersection-union
+  stem:
+    en: 'In $\Z_{36}$, let $H$ be the subgroup of order $12$ and $K$ the subgroup of order $18$. The order of $H + K$ is'
+  options:
+  - en: '$216$'
+  - en: '$36$'
+  - en: '$6$'
+  - en: '$30$'
+  answer: 1
+  explanation:
+    en: |-
+      In a cyclic group, $H \cap K$ is the subgroup of order $\gcd(12, 18) = 6$. Then
+      $$\lvert H + K\rvert = \frac{\lvert H\rvert\,\lvert K\rvert}{\lvert H\cap K\rvert} = \frac{12\cdot 18}{6} = 36,$$
+      so $H + K = \Z_{36}$. $216 = 12\cdot 18$ forgets the intersection; $6$ is $\lvert H\cap K\rvert$.
+  status: ai-generated
+- id: q0018
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - intersection-union
+  - lagrange
+  stem:
+    en: '$H$ and $K$ are two distinct subgroups of order $5$ in a finite group $G$. Then the number of elements in $HK = \{hk : h \in H, k \in K\}$ is'
+  options:
+  - en: '$5$'
+  - en: '$25$'
+  - en: '$10$'
+  - en: '$9$'
+  answer: 1
+  explanation:
+    en: |-
+      $H \cap K$ is a subgroup of $H$, so its order divides 5; it is not $5$ since $H \ne K$. So $H \cap K = \{e\}$ and
+      $$\lvert HK\rvert = \frac{5\cdot 5}{1} = 25.$$
+      $HK$ need not be a subgroup (in $A_5$, $25 \nmid 60$), but the count holds anyway. $9 = 4 + 4 + 1$ is $\lvert H\cup K\rvert$, not $\lvert HK\rvert$.
+  status: ai-generated
+- id: q0019
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - intersection-union
+  stem:
+    en: 'The least number of proper subgroups whose union is the Klein four-group $V_4$ is'
+  options:
+  - en: '$2$'
+  - en: '$4$'
+  - en: '$V_4$ is not a union of proper subgroups'
+  - en: '$3$'
+  answer: 3
+  explanation:
+    en: |-
+      No group is the union of two proper subgroups: if $G = H\cup K$, the union is a subgroup, so $H \subseteq K$ or $K \subseteq H$, and then $G$ equals one of them.
+
+      But the three subgroups of order 2 cover $V_4 = \{e, a, b, c\}$:
+      $$V_4 = \{e, a\}\cup\{e, b\}\cup\{e, c\}.$$
+      So the least number is $3$.
+  status: ai-generated
+- id: q0020
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - cosets
+  stem:
+    en: 'In $S_3$, let $H = \{e, (1\,2)\}$. How many left cosets of $H$ are also right cosets of $H$?'
+  options:
+  - en: '$3$'
+  - en: '$1$'
+  - en: '$2$'
+  - en: '$0$'
+  answer: 1
+  explanation:
+    en: |-
+      With right-to-left composition, the left cosets are
+      $$H,\quad (1\,3)H = \{(1\,3), (1\,2\,3)\},\quad (2\,3)H = \{(2\,3), (1\,3\,2)\},$$
+      and the right cosets are $H$, $H(1\,3) = \{(1\,3), (1\,3\,2)\}$, $H(2\,3) = \{(2\,3), (1\,2\,3)\}$.
+
+      Only $H$ appears in both lists, so the answer is $1$. (With the other composition convention the two lists swap, and the count is the same.) $3$ would hold for a subgroup of index 2 such as $A_3$.
+  status: ai-generated
+- id: q0021
+  type: statements
+  difficulty: 2
+  exams: *id001
+  refs:
+  - subgroup-tests
+  stem:
+    en: 'Let $G$ be a group and $H$ a nonempty subset of $G$. Consider the statements:'
+  statements:
+  - en: 'If $H$ is finite and $ab \in H$ for all $a, b \in H$, then $H$ is a subgroup.'
+  - en: 'If $ab^{-1} \in H$ for all $a, b \in H$, then $H$ is a subgroup.'
+  - en: 'If $ab \in H$ for all $a, b \in H$, then $H$ is a subgroup.'
+  question:
+    en: Which of the statements given above is/are correct?
+  options:
+  - en: 1 and 2 only
+  - en: '1, 2 and 3'
+  - en: 2 only
+  - en: 2 and 3 only
+  answer: 0
+  explanation:
+    en: |-
+      1. True: the finite test. Powers of $a$ repeat, so $a^{-1}$ is a power of $a$ and lies in $H$.
+      2. True: the one-step test.
+      3. False for infinite $H$: $\N = \{1, 2, 3, \dots\}$ is closed under $+$ in $(\Z, +)$ but is not a subgroup.
+
+      So the answer is 1 and 2 only.
+  status: ai-generated
+- id: q0022
+  type: statements
+  difficulty: 3
+  exams: *id001
+  refs:
+  - subgroup-tests
+  - intersection-union
+  - centre-normaliser
+  stem:
+    en: 'Consider the statements:'
+  statements:
+  - en: 'In an abelian group, the elements of finite order form a subgroup.'
+  - en: 'In $GL_2(\Q)$, the elements of finite order form a subgroup.'
+  - en: The intersection of any family of subgroups of a group is a subgroup.
+  question:
+    en: Which of the statements given above is/are correct?
+  options:
+  - en: '1, 2 and 3'
+  - en: 3 only
+  - en: 2 and 3 only
+  - en: 1 and 3 only
+  answer: 3
+  explanation:
+    en: |-
+      1. True. If $a^m = e$ and $b^n = e$ in an abelian group, then $(ab^{-1})^{mn} = (a^m)^n (b^n)^{-m} = e$.
+      2. False. $A = \begin{pmatrix}0 & -1\\ 1 & 0\end{pmatrix}$ has order 4 and $B = \begin{pmatrix}0 & 1\\ -1 & -1\end{pmatrix}$ has order 3, but
+      $$AB = \begin{pmatrix}1 & 1\\ 0 & 1\end{pmatrix}, \qquad (AB)^n = \begin{pmatrix}1 & n\\ 0 & 1\end{pmatrix} \ne I \text{ for } n \ge 1,$$
+      so $AB$ has infinite order. Commutativity was essential in 1.
+      3. True: $e$ is in every member, and if $a, b$ lie in all of them so does $ab^{-1}$.
+  status: ai-generated
+- id: q0023
+  type: statements
+  difficulty: 2
+  exams: *id001
+  refs:
+  - lagrange
+  stem:
+    en: 'Let $G$ be a finite group. Consider the statements:'
+  statements:
+  - en: 'If $d$ divides $\lvert G\rvert$, then $G$ has a subgroup of order $d$.'
+  - en: 'The order of every element of $G$ divides $\lvert G\rvert$.'
+  - en: 'If $\lvert G\rvert$ is prime, then $G$ has exactly two subgroups.'
+  question:
+    en: Which of the statements given above is/are correct?
+  options:
+  - en: '1, 2 and 3'
+  - en: 1 and 2 only
+  - en: 2 only
+  - en: 2 and 3 only
+  answer: 3
+  explanation:
+    en: |-
+      1. False: the converse of Lagrange fails. $A_4$ has order 12 but no subgroup of order 6.
+      2. True: $o(a) = \lvert\langle a\rangle\rvert$ divides $\lvert G\rvert$ by Lagrange.
+      3. True: the subgroup orders divide $p$, so they are $1$ and $p$, giving exactly $\{e\}$ and $G$ (and $\{e\} \ne G$ since $p \ge 2$).
+  status: ai-generated
+- id: q0024
+  type: match
+  difficulty: 3
+  exams: *id001
+  refs:
+  - subgroups
+  - subgroups-z-zn
+  - lagrange
+  stem:
+    en: Match each group with its total number of subgroups (including the trivial subgroup and the group itself).
+  left:
+  - en: '$\Z_{12}$'
+  - en: 'Klein four-group $V_4$'
+  - en: '$\Z_7$'
+  - en: '$A_4$'
+  right:
+  - en: '$2$'
+  - en: '$5$'
+  - en: '$6$'
+  - en: '$10$'
+  options:
+  - en: 'A-2, B-3, C-1, D-4'
+  - en: 'A-3, B-2, C-1, D-4'
+  - en: 'A-3, B-2, C-4, D-1'
+  - en: 'A-4, B-2, C-1, D-3'
+  answer: 1
+  explanation:
+    en: |-
+      - $\Z_{12}$: one subgroup per divisor of 12, so $\tau(12) = 6$ (A-3).
+      - $V_4$: $\{e\}$, three of order 2, and $V_4$: $5$ (B-2).
+      - $\Z_7$: prime order, only $\{e\}$ and $\Z_7$: $2$ (C-1).
+      - $A_4$: $1 + 3 + 4 + 1 + 1 = 10$ (trivial, order 2, order 3, the $V_4$ of order 4, $A_4$); no subgroup of order 6 (D-4).
+  status: ai-generated
+- id: q0025
+  type: match
+  difficulty: 2
+  exams: *id001
+  refs:
+  - centre-normaliser
+  stem:
+    en: Match each group with its centre.
+  left:
+  - en: '$S_3$'
+  - en: '$Q_8$'
+  - en: '$GL_2(\R)$'
+  - en: 'an abelian group $G$'
+  right:
+  - en: '$G$ itself'
+  - en: '$\{1, -1\}$'
+  - en: '$\{e\}$'
+  - en: '$\{\lambda I : \lambda \in \R,\ \lambda \ne 0\}$'
+  options:
+  - en: 'A-2, B-3, C-4, D-1'
+  - en: 'A-3, B-2, C-4, D-1'
+  - en: 'A-3, B-2, C-1, D-4'
+  - en: 'A-1, B-2, C-4, D-3'
+  answer: 1
+  explanation:
+    en: |-
+      - $Z(S_3) = \{e\}$: each transposition fails to commute with the other two (A-3).
+      - $Z(Q_8) = \{\pm1\}$: $i, j, k$ pairwise anticommute (B-2).
+      - $Z(GL_2(\R))$: commuting with $I + E_{12}$ and $I + E_{21}$ forces a scalar matrix $\lambda I$, $\lambda \ne 0$ (C-4).
+      - $Z(G) = G$ exactly when $G$ is abelian (D-1).
+  status: ai-generated
+- id: q0026
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - lagrange
+  assertion:
+    en: 'A group of prime order $p$ has no subgroups other than $\{e\}$ and itself.'
+  reason:
+    en: The order of a subgroup of a finite group divides the order of the group.
+  answer: 0
+  explanation:
+    en: 'Both are true. R is Lagrange''s theorem. Applied to $\lvert G\rvert = p$, the only possible subgroup orders are $1$ and $p$, which gives A directly. So R explains A.'
+  status: ai-generated
+- id: q0027
+  type: assertion-reason
+  difficulty: 3
+  exams: *id001
+  refs:
+  - lagrange
+  assertion:
+    en: 'The alternating group $A_4$ has a subgroup of order $6$.'
+  reason:
+    en: '$\lvert A_4\rvert = 12$, and $6$ divides $12$.'
+  answer: 3
+  explanation:
+    en: 'R is true: $\lvert A_4\rvert = 4!/2 = 12$. A is false. A subgroup of order 6 has index 2, so it contains the square of every element. Each 3-cycle $\sigma$ equals $(\sigma^2)^2$, so the subgroup would contain all eight 3-cycles and $e$: at least 9 elements. The converse of Lagrange fails.'
+  status: ai-generated
+- id: q0028
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - intersection-union
+  assertion:
+    en: '$2\Z \cup 3\Z$ is not a subgroup of $(\Z, +)$.'
+  reason:
+    en: The union of two subgroups of a group is never a subgroup.
+  answer: 2
+  explanation:
+    en: 'A is true: $2, 3 \in 2\Z\cup 3\Z$ but $2 + 3 = 5$ is in neither. R is false: $H \cup K$ is a subgroup exactly when one contains the other, e.g. $4\Z\cup 8\Z = 4\Z$.'
+  status: ai-generated
+- id: q0029
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - lagrange
+  assertion:
+    en: '$a^8 \equiv 1 \pmod{15}$ for every integer $a$ with $\gcd(a, 15) = 1$.'
+  reason:
+    en: Every group of prime order is cyclic.
+  answer: 1
+  explanation:
+    en: 'A is true: $U(15)$ has order $\varphi(15) = 8$, so $a^8 = 1$ in $U(15)$ by Lagrange (Euler''s theorem). R is also true, but $8$ is not prime and R plays no part in A. So both are true and R does not explain A.'
+  status: ai-generated
+- id: q0030
+  type: assertion-reason
+  difficulty: 3
+  exams: *id001
+  refs:
+  - intersection-union
+  - lagrange
+  assertion:
+    en: 'In $S_3$, with $H = \{e, (1\,2)\}$ and $K = \{e, (1\,3)\}$, the set $HK$ is not a subgroup.'
+  reason:
+    en: '$\lvert HK\rvert = \lvert H\rvert\lvert K\rvert/\lvert H\cap K\rvert = 4$, which does not divide $\lvert S_3\rvert = 6$.'
+  answer: 0
+  explanation:
+    en: 'R is true: $H \cap K = \{e\}$, so $\lvert HK\rvert = 4$, and $4 \nmid 6$. By Lagrange no subset of size 4 can be a subgroup of $S_3$, so A follows from R. Both true, and R explains A.'
+  status: ai-generated

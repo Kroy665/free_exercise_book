@@ -1,0 +1,324 @@
+# Spoken lecture for "Rings, Integral Domains and Fields".
+# Each step: the notes section it teaches, the exact notes text to highlight (focus),
+# and what the teacher says (plain spoken English, no symbols). See docs/CONTENT_STRUCTURE.md §6.3.
+segments:
+  - section: rings
+    say: >
+      Welcome. Today we move from groups to rings, integral domains and fields. This is the
+      last chapter of modern algebra in your syllabus, and it is very examinable, because the
+      questions are short counts and quick checks. By the end you should be able to classify
+      any standard ring at a glance, count units, zero divisors, nilpotents and idempotents in
+      Z n in under a minute, test sub-rings and sub-fields, and find the characteristic of a
+      ring, including product rings.
+
+  - section: rings
+    focus: '1. $(R, +)$ is an **abelian group** (zero $0$, negatives $-a$);'
+    say: >
+      Look at the definition on the board. A ring is a set with two operations. Under addition
+      it is an abelian group, so there is a zero and every element has a negative.
+      Multiplication only has to be associative. And the two operations are tied together by
+      both distributive laws, on the left and on the right. Notice what is not required:
+      multiplication need not be commutative, and nothing is said about inverses for
+      multiplication.
+
+  - section: rings
+    focus: '**Convention used here.**'
+    say: >
+      Now an important convention. Following Mapa and most Indian textbooks, a ring need not
+      have a unity, that is, a multiplicative identity. Some modern books, Artin for example,
+      build the unity into the definition. Under that stricter convention, two Z is not a ring,
+      and a sub-ring must contain one. In this course we use the relaxed convention, and
+      whenever an answer depends on it, the question says so.
+
+  - section: rings
+    focus: '| $\Z_n$ (addition and multiplication mod $n$, $n \ge 2$) | yes | $1$ | a field iff $n$ is prime |'
+    say: >
+      The table of examples is worth knowing row by row. The integers, rationals, reals and
+      complex numbers are commutative with unity. Two Z is commutative but has no unity,
+      because one is not even. Z n, the integers mod n, is commutative with unity, and is a
+      field exactly when n is prime. The two by two real matrices form a ring with unity that
+      is not commutative. And the Gaussian integers, a plus b i with integer a and b, are a
+      commutative ring with unity.
+
+  - section: properties
+    focus: '- $a \cdot 0 = 0 \cdot a = 0$.'
+    say: >
+      Next, the elementary properties that follow from the axioms. In any ring, a times zero is
+      zero. a times minus b equals minus a times b, which equals minus of a b. And minus a
+      times minus b is a b. The unity, if it exists, is unique, and so is the inverse of an
+      element that has one.
+
+  - section: properties
+    focus: '**Proof idea for $a0 = 0$** (examined directly)'
+    say: >
+      The proof of a times zero equals zero is examined directly, so know it. a times zero
+      equals a times zero plus zero, which by distributivity is a zero plus a zero. Now cancel
+      in the additive group, and a zero is zero. From this, a b plus a times minus b is a times
+      zero, which is zero, so a times minus b is minus a b. So minus one times minus one equals
+      one is forced by distributivity. It is not a convention.
+
+  - section: properties
+    focus: 'So $(a + b)^2 = a^2 + 2ab + b^2$ for all $a, b$ **if and only if** $R$ is commutative.'
+    say: >
+      Now a favourite question. In any ring, a plus b, the whole squared, is a squared plus a b
+      plus b a plus b squared. You may write two a b in the middle only when b a equals a b.
+      So the familiar identity holds for all a and b exactly when the ring is commutative. The
+      binomial theorem, and the rule that a b squared is a squared b squared, also need
+      commutativity. For matrices they fail.
+
+  - section: properties
+    question: q0010
+    say: >
+      Try this one. For which rings does the familiar formula for a plus b squared hold for
+      every pair of elements?
+    answer: >
+      The answer is: exactly when the ring is commutative. Expanding gives a b plus b a in the
+      middle, and that equals two a b only when b a equals a b. Unity and zero divisors play no
+      part. Two Z has no unity, and the identity still holds. Z six has zero divisors, and it
+      still holds.
+
+  - section: properties
+    focus: '**No cancellation in a general ring.**'
+    say: >
+      Here is the trap. You cannot cancel in a general ring. In Z six, two times one is two,
+      and two times four is also two, yet one is not four. From a b equals a c with a non-zero,
+      you may cancel a only in an integral domain, or when a is a unit. Keep that in mind; it is
+      the whole reason integral domains exist.
+
+  - section: special-elements
+    focus: '- **Zero divisor:** $a \ne 0$ and $ab = 0$ or $ba = 0$ for some $b \ne 0$.'
+    say: >
+      Now four special kinds of elements. A zero divisor is a non-zero a whose product with
+      some non-zero b is zero. Notice that zero itself is not called a zero divisor. A unit has
+      a multiplicative inverse, and the units form a group. A nilpotent element has some power
+      equal to zero. An idempotent squares to itself; zero and one are always idempotent.
+
+  - section: special-elements
+    focus: '- An idempotent $e \ne 0, 1$ is a zero divisor: $e(1 - e) = e - e^2 = 0$.'
+    say: >
+      These ideas are linked. A unit is never a zero divisor: multiply a b equals zero by a
+      inverse, and b is zero. A non-zero nilpotent is a zero divisor: take the least power
+      that vanishes, and split off one factor. And an idempotent other than zero and one is a
+      zero divisor, because e times one minus e is e minus e squared, which is zero.
+
+  - section: special-elements
+    focus: '- In a **finite** commutative ring with unity, every non-zero element is either a unit or a zero divisor.'
+    say: >
+      Now the key counting fact. In a finite commutative ring with unity, every non-zero
+      element is either a unit or a zero divisor, never both and never neither. So once you
+      know the number of units, the number of non-zero zero divisors is the size of the ring,
+      minus one for zero, minus the number of units. In Z n, the units are the classes coprime
+      to n, so there are phi of n of them.
+
+  - section: special-elements
+    focus: '| idempotents (with $0, 1$) | $a \equiv 0$ or $1 \pmod{p_i^{e_i}}$ for each $i$ | $2^k$ |'
+    say: >
+      Look at the table. Write n as a product of prime powers with k distinct primes. A class
+      is nilpotent exactly when it is divisible by every prime factor of n, so the number of
+      nilpotents is n divided by the product of the distinct primes. An idempotent is zero or
+      one modulo each prime power, independently, so there are two to the power k idempotents.
+      For Z twelve: four units, seven zero divisors, nilpotents zero and six, idempotents zero,
+      one, four and nine.
+
+  - section: special-elements
+    question: q0003
+    say: >
+      Let's count. How many non-zero zero divisors does Z twenty have?
+    answer: >
+      Z twenty has phi of twenty, which is eight, units. Every other non-zero element is a
+      zero divisor, so the count is twenty minus one minus eight, which is eleven. The
+      tempting answer twelve forgets to remove zero, and zero is not a zero divisor by
+      definition.
+
+  - section: special-elements
+    focus: 'In $\Z_8$, $x^2 = 1$ has the four roots $1, 3, 5, 7$.'
+    say: >
+      And a caution. A polynomial of degree d can have more than d roots in a ring with zero
+      divisors. In Z eight, x squared equals one has four roots: one, three, five and seven.
+      The familiar bound, at most d roots, needs an integral domain. When an equation has too
+      many roots, think zero divisors.
+
+  - section: integral-domains
+    focus: 'An **integral domain** is a commutative ring with unity $1 \ne 0$ that has **no zero divisors**:'
+    say: >
+      That brings us to integral domains. An integral domain is a commutative ring with unity,
+      where one is not zero, and with no zero divisors: if a b is zero, then a is zero or b is
+      zero. Some books drop the unity from the definition, but every question here uses rings
+      with unity, so nothing depends on that.
+
+  - section: integral-domains
+    focus: 'because $ab = ac \iff a(b - c) = 0$.'
+    say: >
+      In a commutative ring, having no zero divisors is the same as the cancellation law. The
+      reason is one line: a b equals a c exactly when a times b minus c is zero. So the
+      integral domains are precisely the commutative rings with unity where you may cancel a
+      non-zero factor. Examples are Z, the Gaussian integers, Z of root two, polynomials over
+      Z, and every field.
+
+  - section: integral-domains
+    focus: '- $C[0,1]$: $f$ zero on $[0, \tfrac12]$ and $g$ zero on $[\tfrac12, 1]$, both non-zero, give $fg = 0$.'
+    say: >
+      To show a ring is not an integral domain, just produce two non-zero elements with
+      product zero. In Z n with n composite, use any factorisation of n. In a product ring, use
+      one comma zero times zero comma one. For continuous functions, take one function living
+      on the left half of the interval and another living on the right half. Their product is
+      zero everywhere, yet neither is the zero function.
+
+  - section: integral-domains
+    focus: '- **Theorem.** For $n \ge 2$, $\Z_n$ is an integral domain $\iff n$ is prime.'
+    say: >
+      Now the central theorem. For n at least two, Z n is an integral domain exactly when n is
+      prime. If n is r times s with both factors between one and n, then r times s is zero in
+      Z n. If n is a prime p and p divides a b, then by Euclid's lemma p divides a or p divides
+      b. So prime modulus means no zero divisors.
+
+  - section: integral-domains
+    question: q0019
+    say: >
+      Here is a question that tests the caution about roots. How many solutions does x squared
+      plus three x plus two equal zero have in Z six?
+    answer: >
+      There are four solutions: one, two, four and five. The polynomial factors as x plus one
+      times x plus two, and in Z six a product can vanish with neither factor zero. For
+      example, at x equals one you get two times three, which is six, which is zero. The
+      tempting answer two assumes a quadratic has at most two roots, which needs an integral
+      domain.
+
+  - section: fields
+    focus: 'A **field** is a commutative ring with unity $1 \ne 0$ in which **every non-zero element is a unit**.'
+    say: >
+      Next, fields. A field is a commutative ring with unity, one not zero, in which every
+      non-zero element has an inverse. The rationals, reals, complex numbers and Z p for prime
+      p are fields. A field has no zero divisors: if a b is zero and a is non-zero, multiply by
+      a inverse and b is zero. So every field is an integral domain.
+
+  - section: fields
+    focus: '- **Every finite integral domain is a field.**'
+    say: >
+      The converse fails in general, since Z is an integral domain and two has no inverse. But
+      it holds for finite rings, and the proof is beautiful. Fix a non-zero a. The map sending x
+      to a x is one to one, by cancellation. A one to one map of a finite set to itself is
+      onto, so some x gives a x equals one. Hence for Z n, field, integral domain and n prime
+      are all equivalent.
+
+  - section: fields
+    question: q0022
+    say: >
+      Three statements are now beside the notes. Every field is an integral domain; every
+      integral domain is a field; every finite integral domain is a field. Which are correct?
+    answer: >
+      Statements one and three only. A field has no zero divisors, so it is an integral
+      domain. A finite integral domain is a field by the one to one and onto argument. But
+      statement two is false, because Z is an integral domain in which two has no inverse.
+
+  - section: fields
+    focus: '**Solving equations in $\Z_p$.**'
+    say: >
+      Because Z p is a field, a linear equation a x plus b equals c has exactly one solution:
+      x equals a inverse times c minus b. In Z five, four x plus three equals one gives four x
+      equals three. Four is its own inverse, since sixteen is one mod five, so x is twelve,
+      which is two. Always check by substituting back.
+
+  - section: fields
+    focus: '**Division rings.**'
+    say: >
+      Briefly, a division ring, or skew field, is like a field but without commutativity:
+      every non-zero element is a unit. The real quaternions are the standard example, with i j
+      equal to k but j i equal to minus k. And by Wedderburn's theorem, every finite division
+      ring is commutative, so it is a field. One line in your answer is enough here.
+
+  - section: subrings
+    focus: '- **Sub-ring test.** A non-empty $S \subseteq R$ is a sub-ring $\iff$ $a - b \in S$ and $ab \in S$ for all $a, b \in S$.'
+    say: >
+      Now sub-rings and sub-fields. A non-empty subset is a sub-ring exactly when it is closed
+      under subtraction and under multiplication. The first gives an additive subgroup;
+      associativity and distributivity are inherited. For a sub-field of a field, you need a
+      non-zero element, closure under subtraction, and a times b inverse whenever b is
+      non-zero.
+
+  - section: subrings
+    focus: '**Sub-rings of $\Z$** are exactly $n\Z$, $n = 0, 1, 2, \dots$'
+    say: >
+      The sub-rings of Z are exactly the sets n Z, for n equal to zero, one, two and so on,
+      because these are the additive subgroups, and each is closed under multiplication. The
+      non-negative integers are not a sub-ring, since they have no negatives. In Z n there is
+      one sub-ring for each positive divisor of n.
+
+  - section: subrings
+    focus: 'Curiously, $\{0, 2, 4\}$ has its own unity $4$'
+    say: >
+      A curiosity worth remembering: in Z six, the sub-ring zero, two, four has its own
+      unity, which is four, because four times two is eight, which is two, and four times four
+      is sixteen, which is four. So a sub-ring can have a unity different from the ring's.
+      Also, the intersection of sub-rings is a sub-ring, but the union usually is not: two
+      plus three is five, which lies in neither two Z nor three Z.
+
+  - section: subrings
+    focus: '**$\Q(\sqrt2) = \{a + b\sqrt2 : a, b \in \Q\}$ is a sub-field of $\R$.**'
+    say: >
+      The standard sub-field is Q of root two, all a plus b root two with rational a and b.
+      Products stay in the set, because root two times root two is two. For the inverse,
+      multiply by the conjugate a minus b root two. The denominator is a squared minus two b
+      squared, which is non-zero because root two is irrational. For example, one plus root
+      two has inverse minus one plus root two.
+
+  - section: subrings
+    question: q0014
+    say: >
+      Try this. Find the inverse of three plus root two in Q of root two.
+    answer: >
+      Multiply by the conjugate. Three plus root two times three minus root two is nine minus
+      two, which is seven. So the inverse is three sevenths minus one seventh root two. The
+      tempting option with eleven in the denominator uses nine plus two. Remember, the
+      denominator is a squared minus two b squared.
+
+  - section: characteristic
+    focus: 'In a ring with unity, $na = (n1)a$, so **$\operatorname{char} R$ is the additive order of $1$**'
+    say: >
+      The last idea is the characteristic. It is the least positive n such that n times a is
+      zero for every a in the ring, and it is zero if there is no such n. In a ring with unity,
+      n times a equals n times one, times a, so the characteristic is simply the additive
+      order of one. Z, Q, R and C have characteristic zero, and Z n has characteristic n.
+
+  - section: characteristic
+    focus: '**Product rings.**'
+    say: >
+      For a product ring Z m times Z n, k times one comma one is zero exactly when m and n
+      both divide k. So the characteristic is the lowest common multiple of m and n, not the
+      product. Z six times Z ten has characteristic thirty, not sixty. And if one factor is Z,
+      the characteristic is zero.
+
+  - section: characteristic
+    question: q0009
+    say: >
+      Quick one. What is the characteristic of Z four times Z six?
+    answer: >
+      It is the lowest common multiple of four and six, which is twelve. Twenty four is the
+      number of elements, the product, and that is the tempting wrong answer.
+
+  - section: characteristic
+    focus: '- **The characteristic of an integral domain is $0$ or a prime.**'
+    say: >
+      Now the theorem. The characteristic of an integral domain is zero or a prime. If it were
+      n equal to r times s, with both smaller than n, then r times one, times s times one, is n
+      times one, which is zero. With no zero divisors, one factor is zero, contradicting the
+      minimality of n. So a finite field has prime characteristic p, and p divides the number
+      of elements.
+
+  - section: characteristic
+    focus: 'The converse fails: a **prime characteristic does not make a ring an integral domain**.'
+    say: >
+      But do not reverse the theorem. Prime characteristic does not make a ring an integral
+      domain. Z three times Z three has characteristic three, yet one comma zero times zero
+      comma one is zero. Also, characteristic p does not mean finite: polynomials over Z p form
+      an infinite ring of characteristic p. Characteristic zero, though, does force the ring to
+      be infinite.
+
+  - section: exam-tips
+    say: >
+      Let's recap. State your convention: here a ring need not have a unity, and the sub-rings
+      of Z are the sets n Z. In Z n, units number phi of n, non-zero zero divisors n minus one
+      minus phi of n, nilpotents n over the product of distinct primes, and idempotents two to
+      the k. Z n is a field exactly when n is prime, so Z nine is not. A finite integral domain
+      is a field. The characteristic of an integral domain is zero or prime, and for a product
+      ring it is the lowest common multiple. Now try the practice questions.

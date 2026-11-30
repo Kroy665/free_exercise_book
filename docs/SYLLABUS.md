@@ -2,7 +2,7 @@
 
 The content plan and study plan for **WBSSC SLST (Assistant Teacher) Mathematics**: Class IX–X (GRAD, code 86) and Class XI–XII (PG, code 19). The official syllabus is transcribed in [syllabus/wbssc-slst-mathematics.md](syllabus/wbssc-slst-mathematics.md).
 
-**80 topics, 42 written.** Status: ✅ written · 🔲 queued. **IX–XII** = in both syllabi; **XI–XII** = PG syllabus only. Topics are written to PG depth, so every topic serves both papers.
+**80 topics, 49 written.** Status: ✅ written · 🔲 queued. **IX–XII** = in both syllabi; **XI–XII** = PG syllabus only. Topics are written to PG depth, so every topic serves both papers.
 
 ## The plan: 6 months at 1–2 hours a day
 
@@ -123,13 +123,13 @@ Abstract, so it is easier once the computational parts are back.
 
 | Q | ID | Topic | Covers | Level | Status |
 |---|---|---|---|---|---|
-| 43 | `math.modalg.sets-relations` | Sets and Relations | Set algebra, De Morgan, Cartesian product, equivalence relations, partitions, partial order, congruence mod n | IX–XII | 🔲 |
-| 44 | `math.modalg.mappings` | Mappings | Injective, surjective, bijective maps; composition; inverse and identity maps | IX–XII | 🔲 |
-| 45 | `math.modalg.groups` | Groups | Groupoid, semigroup, monoid, group; examples; elementary properties; order of an element | IX–XII | 🔲 |
-| 46 | `math.modalg.subgroups-lagrange` | Subgroups, Cosets and Lagrange's Theorem | Subgroup tests, intersection and union, cosets, Lagrange's theorem | IX–XII | 🔲 |
-| 47 | `math.modalg.cyclic-permutation-groups` | Cyclic and Permutation Groups | Cyclic groups and generators, permutations, cycles, Sₙ, Aₙ, Klein 4-group | XI–XII | 🔲 |
-| 48 | `math.modalg.normal-homomorphism` | Normal Subgroups and Homomorphisms | Normal subgroups, quotient groups, homomorphism, kernel, isomorphism theorem | XI–XII | 🔲 |
-| 49 | `math.modalg.rings-fields` | Rings, Integral Domains and Fields | Rings, ℤₙ, integral domains, fields, sub-rings, sub-fields, characteristic | IX–XII | 🔲 |
+| 43 | `math.modalg.sets-relations` | Sets and Relations | Set algebra, De Morgan, Cartesian product, equivalence relations, partitions, partial order, congruence mod n | IX–XII | ✅ |
+| 44 | `math.modalg.mappings` | Mappings | Injective, surjective, bijective maps; composition; inverse and identity maps | IX–XII | ✅ |
+| 45 | `math.modalg.groups` | Groups | Groupoid, semigroup, monoid, group; examples; elementary properties; order of an element | IX–XII | ✅ |
+| 46 | `math.modalg.subgroups-lagrange` | Subgroups, Cosets and Lagrange's Theorem | Subgroup tests, intersection and union, cosets, Lagrange's theorem | IX–XII | ✅ |
+| 47 | `math.modalg.cyclic-permutation-groups` | Cyclic and Permutation Groups | Cyclic groups and generators, permutations, cycles, Sₙ, Aₙ, Klein 4-group | XI–XII | ✅ |
+| 48 | `math.modalg.normal-homomorphism` | Normal Subgroups and Homomorphisms | Normal subgroups, quotient groups, homomorphism, kernel, isomorphism theorem | XI–XII | ✅ |
+| 49 | `math.modalg.rings-fields` | Rings, Integral Domains and Fields | Rings, ℤₙ, integral domains, fields, sub-rings, sub-fields, characteristic | IX–XII | ✅ |
 
 ### Block 7: Real Analysis II (Week 14)
 

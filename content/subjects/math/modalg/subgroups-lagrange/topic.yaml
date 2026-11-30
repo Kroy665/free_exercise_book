@@ -1,0 +1,18 @@
+id: math.modalg.subgroups-lagrange
+title:
+  en: Subgroups, Cosets and Lagrange's Theorem
+summary:
+  en: Subgroups and the subgroup tests, intersection, union and the product HK, centre, centraliser and normaliser, cosets and index, Lagrange's theorem with Fermat's and Euler's theorems, and the subgroups of Z and Zn.
+order: 4
+exams: [slst-0910, slst-1112]
+prerequisites: [math.modalg.groups]
+estimated_minutes: 60
+version: 0.1.0
+status: ai-generated
+reviewers: []
+sources:
+  - J. A. Gallian, Contemporary Abstract Algebra, chs. on subgroups and cosets
+  - I. N. Herstein, Topics in Algebra, ch. 2 (subgroups, Lagrange's theorem)
+  - S. K. Mapa, Higher Algebra (Abstract and Linear), ch. on groups
+  - WBSSC 2nd SLST syllabus, Mathematics (GRAD) B.2 and (PG) B.2
+retired: []

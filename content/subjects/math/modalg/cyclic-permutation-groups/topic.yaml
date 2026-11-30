@@ -1,0 +1,18 @@
+id: math.modalg.cyclic-permutation-groups
+title:
+  en: Cyclic and Permutation Groups
+summary:
+  en: Cyclic groups and their generators, the order of a power, subgroups of a cyclic group, Klein's four-group, permutations in two-line and cycle notation, order and cycle type, transpositions and parity, and the symmetric and alternating groups.
+order: 5
+exams: [slst-0910, slst-1112]
+prerequisites: [math.modalg.subgroups-lagrange]
+estimated_minutes: 70
+version: 0.1.0
+status: ai-generated
+reviewers: []
+sources:
+  - S. K. Mapa, Higher Algebra (Abstract and Linear), ch. on groups, cyclic groups and permutations
+  - "J. A. Gallian, Contemporary Abstract Algebra, ch. 4 and 5"
+  - I. N. Herstein, Topics in Algebra, ch. on group theory
+  - WBSSC 2nd SLST syllabus, Mathematics (PG) B.2
+retired: []

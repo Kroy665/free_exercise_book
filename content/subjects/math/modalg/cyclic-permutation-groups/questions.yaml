@@ -1,0 +1,704 @@
+- id: q0001
+  type: single
+  difficulty: 1
+  exams: &id001
+  - slst-0910
+  - slst-1112
+  refs:
+  - generators
+  stem:
+    en: 'The number of generators of a cyclic group of order $12$ is'
+  options:
+  - en: '$11$'
+  - en: '$6$'
+  - en: '$4$'
+  - en: '$2$'
+  answer: 2
+  explanation:
+    en: |-
+      A cyclic group of order $n$ has $\varphi(n)$ generators: $a^k$ generates exactly when $\gcd(k, n) = 1$.
+      $$\varphi(12) = 12\left(1 - \tfrac12\right)\left(1 - \tfrac13\right) = 4.$$
+      In $\Z_{12}$ the generators are $\bar1, \bar5, \bar7, \bar{11}$.
+
+      $11 = n - 1$ would be right only if $12$ were prime; $6$ is the number of subgroups, $\tau(12)$.
+  status: ai-generated
+- id: q0002
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - generators
+  stem:
+    en: 'The set of all generators of the group $(\Z_{10}, +)$ is'
+  options:
+  - en: '$\{\bar1, \bar3, \bar5, \bar7, \bar9\}$'
+  - en: '$\{\bar2, \bar4, \bar6, \bar8\}$'
+  - en: '$\{\bar1, \bar3, \bar7, \bar9\}$'
+  - en: '$\{\bar1, \bar9\}$'
+  answer: 2
+  explanation:
+    en: |-
+      $\bar k$ generates $\Z_{10}$ exactly when $\gcd(k, 10) = 1$, so the generators are $\bar1, \bar3, \bar7, \bar9$: $\varphi(10) = 4$ of them.
+
+      $\bar5$ is odd but $\gcd(5, 10) = 5$, so its order is $10/5 = 2$: it generates only $\{\bar0, \bar5\}$. $\{\bar1, \bar9\}$, that is $\pm\bar1$, copies the fact that $\Z$ has only the generators $\pm1$; a finite cyclic group of order $n$ has $\varphi(n)$ of them.
+  status: ai-generated
+- id: q0003
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - generators
+  stem:
+    en: 'Let $a$ be an element of order $30$ in a group. The order of $a^{18}$ is'
+  options:
+  - en: '$5$'
+  - en: '$6$'
+  - en: '$15$'
+  - en: '$30$'
+  answer: 0
+  explanation:
+    en: |-
+      Use $o(a^k) = \dfrac{n}{\gcd(k, n)}$:
+      $$o(a^{18}) = \frac{30}{\gcd(18, 30)} = \frac{30}{6} = 5.$$
+      Check: $(a^{18})^5 = a^{90} = (a^{30})^3 = e$.
+
+      $6$ is the gcd itself, not the order. $30$ would need $\gcd(18, 30) = 1$.
+  status: ai-generated
+- id: q0004
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - cyclic-subgroups
+  stem:
+    en: 'The number of distinct subgroups of a cyclic group of order $12$ is'
+  options:
+  - en: '$4$'
+  - en: '$6$'
+  - en: '$12$'
+  - en: '$5$'
+  answer: 1
+  explanation:
+    en: |-
+      A cyclic group of order $n$ has exactly one subgroup for each positive divisor of $n$. The divisors of $12$ are $1, 2, 3, 4, 6, 12$, so there are
+      $$\tau(12) = 6$$
+      subgroups (the trivial subgroup and the whole group included).
+
+      $4 = \varphi(12)$ counts generators, not subgroups. $5$ forgets one of the two trivial ends.
+  status: ai-generated
+- id: q0005
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - cyclic-subgroups
+  stem:
+    en: 'The number of elements of order $15$ in a cyclic group of order $60$ is'
+  options:
+  - en: '$4$'
+  - en: '$8$'
+  - en: '$1$'
+  - en: '$15$'
+  answer: 1
+  explanation:
+    en: |-
+      Since $15 \mid 60$, there is exactly one subgroup $H$ of order $15$, and it is cyclic. Every element of order $15$ generates a subgroup of order $15$, so it lies in $H$ and generates $H$. Hence the count is the number of generators of $H$:
+      $$\varphi(15) = \varphi(3)\varphi(5) = 2 \cdot 4 = 8.$$
+
+      $4 = 60/15$ is the index of $H$, not the number of elements of order $15$. $1$ confuses "one subgroup" with "one element".
+  status: ai-generated
+- id: q0006
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - cyclic-subgroups
+  - generators
+  stem:
+    en: 'Let $G = \langle a\rangle$ be cyclic of order $24$. The unique subgroup of $G$ of order $6$ is'
+  options:
+  - en: '$\langle a^{6}\rangle$'
+  - en: '$\langle a^{12}\rangle$'
+  - en: '$\langle a^{3}\rangle$'
+  - en: '$\langle a^{4}\rangle$'
+  answer: 3
+  explanation:
+    en: |-
+      The subgroup of order $d$ is $\langle a^{n/d}\rangle$. Here $n/d = 24/6 = 4$, so it is $\langle a^4\rangle$:
+      $$o(a^4) = \frac{24}{\gcd(4, 24)} = 6.$$
+
+      The others: $o(a^6) = 24/6 = 4$, $o(a^{12}) = 2$, $o(a^3) = 24/3 = 8$. The tempting $\langle a^6\rangle$ uses the order $6$ as the exponent.
+  status: ai-generated
+- id: q0007
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - cyclic-groups
+  stem:
+    en: 'Which of the following groups $U(n) = \Z_n^*$ (units modulo $n$ under multiplication) is cyclic?'
+  options:
+  - en: '$U(8)$'
+  - en: '$U(12)$'
+  - en: '$U(15)$'
+  - en: '$U(10)$'
+  answer: 3
+  explanation:
+    en: |-
+      $U(n)$ is cyclic exactly when $n = 1, 2, 4, p^k$ or $2p^k$ ($p$ an odd prime). $10 = 2 \cdot 5$ is of the form $2p$.
+
+      Directly: $U(10) = \{1, 3, 7, 9\}$ and
+      $$3^1 = 3,\ 3^2 = 9,\ 3^3 = 27 \equiv 7,\ 3^4 = 81 \equiv 1 \pmod{10},$$
+      so $3$ has order $4$ and generates $U(10)$.
+
+      In $U(8) = \{1, 3, 5, 7\}$ and $U(12) = \{1, 5, 7, 11\}$ every element squares to $1$: both are Klein groups. $U(15)$ has order $8$, but its largest element order is $4$ (e.g. $2^4 = 16 \equiv 1$).
+  status: ai-generated
+- id: q0008
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - klein-four
+  - cyclic-groups
+  stem:
+    en: 'Which of the following groups is abelian but **not** cyclic?'
+  options:
+  - en: 'Klein''s four-group'
+  - en: '$(\Z_6, +)$'
+  - en: '$S_3$'
+  - en: '$(\Z, +)$'
+  answer: 0
+  explanation:
+    en: |-
+      Klein's four-group $V = \{e, a, b, c\}$ is abelian (its table is symmetric), but every non-identity element has order $2$, so no element has order $4$ and $V$ is not cyclic.
+
+      $(\Z_6, +)$ and $(\Z, +)$ are cyclic (generated by $\bar1$ and $1$). $S_3$ is not cyclic, but it is not abelian either: $(1\,2)(1\,3) \ne (1\,3)(1\,2)$.
+  status: ai-generated
+- id: q0009
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - klein-four
+  - permutations
+  stem:
+    en: 'Which of the following subsets of $S_4$ is a subgroup isomorphic to Klein''s four-group?'
+  options:
+  - en: '$\{e,\ (1\,2\,3\,4),\ (1\,3)(2\,4),\ (1\,4\,3\,2)\}$'
+  - en: '$\{e,\ (1\,2),\ (1\,3),\ (2\,3)\}$'
+  - en: '$\{e,\ (1\,2\,3),\ (1\,3\,2),\ (1\,2)(3\,4)\}$'
+  - en: '$\{e,\ (1\,2)(3\,4),\ (1\,3)(2\,4),\ (1\,4)(2\,3)\}$'
+  answer: 3
+  explanation:
+    en: |-
+      In the first set, each double transposition has order $2$, and the product of any two of them is the third; for example (right to left)
+      $$(1\,2)(3\,4)\cdot(1\,3)(2\,4) = (1\,4)(2\,3).$$
+      So it is closed, every non-identity element has order 2, and it is a Klein group.
+
+      The second set is a subgroup, but it is **cyclic**, generated by the 4-cycle $(1\,2\,3\,4)$. The third is not closed: $(1\,2)(1\,3) = (1\,3\,2)$ is missing. The fourth is not closed either, and a group of order 4 cannot contain an element of order 3.
+  status: ai-generated
+- id: q0010
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - permutations
+  stem:
+    en: 'In cycle notation, the permutation $\sigma = \begin{pmatrix}1 & 2 & 3 & 4 & 5\\ 3 & 5 & 4 & 1 & 2\end{pmatrix}$ is'
+  options:
+  - en: '$(1\,4\,3)(2\,5)$'
+  - en: '$(1\,3\,4\,2\,5)$'
+  - en: '$(1\,3\,4)(2\,5)$'
+  - en: '$(1\,3)(2\,5)(4\,1)$'
+  answer: 2
+  explanation:
+    en: |-
+      Follow $1$: $1 \to 3 \to 4 \to 1$, giving $(1\,3\,4)$. The smallest unused point is $2$: $2 \to 5 \to 2$, giving $(2\,5)$. So
+      $$\sigma = (1\,3\,4)(2\,5).$$
+
+      $(1\,4\,3)(2\,5)$ is $\sigma^{-1}$ (reading the table upwards). Joining the two cycles into one 5-cycle is wrong because $4$ returns to $1$, not to $2$.
+  status: ai-generated
+- id: q0011
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - permutations
+  stem:
+    en: 'In $S_3$, permutations are composed right to left: $(\sigma\tau)(x) = \sigma(\tau(x))$. Then $(1\,2)(1\,3)$ equals'
+  options:
+  - en: '$(1\,2\,3)$'
+  - en: '$(2\,3)$'
+  - en: '$e$'
+  - en: '$(1\,3\,2)$'
+  answer: 3
+  explanation:
+    en: |-
+      Apply $(1\,3)$ first, then $(1\,2)$:
+      - $1 \to 3 \to 3$
+      - $3 \to 1 \to 2$
+      - $2 \to 2 \to 1$
+
+      So $1 \to 3 \to 2 \to 1$, which is $(1\,3\,2)$.
+
+      $(1\,2\,3)$ is what you get by composing left to right (it equals $(1\,3)(1\,2)$ in our convention). A product of two distinct transpositions sharing a point is a 3-cycle, never a transposition or $e$.
+  status: ai-generated
+- id: q0012
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - permutations
+  stem:
+    en: 'In $S_5$, with composition right to left, $(\sigma\tau)(x) = \sigma(\tau(x))$, the product $(1\,2\,3)(2\,4\,5)$ equals'
+  options:
+  - en: '$(1\,2\,4\,5\,3)$'
+  - en: '$(1\,4\,5\,2\,3)$'
+  - en: '$(1\,3\,5\,4\,2)$'
+  - en: '$(1\,2\,4)(3\,5)$'
+  answer: 0
+  explanation:
+    en: |-
+      Apply $(2\,4\,5)$ first, then $(1\,2\,3)$:
+      - $1 \to 1 \to 2$
+      - $2 \to 4 \to 4$
+      - $4 \to 5 \to 5$
+      - $5 \to 2 \to 3$
+      - $3 \to 3 \to 1$
+
+      So the product is $(1\,2\,4\,5\,3)$.
+
+      $(1\,4\,5\,2\,3)$ is the left-to-right product, and $(1\,3\,5\,4\,2)$ is the inverse of the key. Check: the product of two 3-cycles is even, and so is a 5-cycle; $(1\,2\,4)(3\,5)$ is odd, so it cannot be right.
+  status: ai-generated
+- id: q0013
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - permutations
+  stem:
+    en: 'The inverse of $(1\,4\,2)(3\,5\,6)$ in $S_6$ is'
+  options:
+  - en: '$(1\,2\,4)(3\,5\,6)$'
+  - en: '$(1\,2\,4)(3\,6\,5)$'
+  - en: '$(1\,4\,2)(3\,6\,5)$'
+  - en: '$(1\,4\,2)(3\,5\,6)$'
+  answer: 1
+  explanation:
+    en: |-
+      To invert, reverse each cycle: $(1\,4\,2)^{-1} = (2\,4\,1) = (1\,2\,4)$ and $(3\,5\,6)^{-1} = (6\,5\,3) = (3\,6\,5)$. So
+      $$\left[(1\,4\,2)(3\,5\,6)\right]^{-1} = (1\,2\,4)(3\,6\,5).$$
+      The two middle options reverse only one cycle; the last is the permutation itself, which has order $3$, not $2$.
+  status: ai-generated
+- id: q0014
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - order-cycle-type
+  stem:
+    en: 'The order of the permutation $(1\,2\,3\,4)(5\,6)$ in $S_6$ is'
+  options:
+  - en: '$4$'
+  - en: '$8$'
+  - en: '$6$'
+  - en: '$2$'
+  answer: 0
+  explanation:
+    en: |-
+      The cycles are disjoint, so the order is the lcm of the lengths:
+      $$\operatorname{lcm}(4, 2) = 4.$$
+      $8$ multiplies the lengths and $6$ adds them; neither is the order. Check: $\sigma^4 = (1\,2\,3\,4)^4(5\,6)^4 = e$.
+  status: ai-generated
+- id: q0015
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - order-cycle-type
+  - permutations
+  stem:
+    en: 'With composition right to left, the order of $(1\,2\,3)(3\,4\,5)$ in $S_5$ is'
+  options:
+  - en: '$3$'
+  - en: '$9$'
+  - en: '$6$'
+  - en: '$5$'
+  answer: 3
+  explanation:
+    en: |-
+      The cycles are **not** disjoint, so first find the product. Applying $(3\,4\,5)$ first:
+      $1 \to 2$, $2 \to 3$, $3 \to 4$, $4 \to 5$, $5 \to 3 \to 1$. So
+      $$(1\,2\,3)(3\,4\,5) = (1\,2\,3\,4\,5),$$
+      a 5-cycle, of order $5$.
+
+      $3 = \operatorname{lcm}(3, 3)$ wrongly applies the lcm rule to overlapping cycles. (Composing left to right gives the 5-cycle $(1\,2\,4\,5\,3)$, also of order 5.)
+  status: ai-generated
+- id: q0016
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - order-cycle-type
+  stem:
+    en: 'The largest possible order of an element of $S_7$ is'
+  options:
+  - en: '$12$'
+  - en: '$10$'
+  - en: '$7$'
+  - en: '$6$'
+  answer: 0
+  explanation:
+    en: |-
+      The order of a permutation is the lcm of its cycle lengths, which form a partition of $7$. Try the partitions:
+      - $7$: order $7$; $\ 5 + 2$: $10$; $\ 4 + 3$: $12$; $\ 3 + 2 + 2$: $6$; $\ 4 + 2 + 1$: $4$.
+
+      The maximum is $\operatorname{lcm}(4, 3) = 12$, for example $(1\,2\,3\,4)(5\,6\,7)$.
+
+      $7$ assumes the longest cycle wins; $10$ misses the partition $4 + 3$.
+  status: ai-generated
+- id: q0017
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - order-cycle-type
+  stem:
+    en: 'The number of 3-cycles in $S_4$ is'
+  options:
+  - en: '$4$'
+  - en: '$8$'
+  - en: '$6$'
+  - en: '$24$'
+  answer: 1
+  explanation:
+    en: |-
+      Choose the $3$ points in $\binom43 = 4$ ways; each set of three points carries $(3 - 1)! = 2$ different 3-cycles, e.g. $(1\,2\,3)$ and $(1\,3\,2)$. So
+      $$\binom43 \cdot 2 = 8 = \frac{4!}{3 \cdot 1!}.$$
+      $4$ forgets that $(1\,2\,3) \ne (1\,3\,2)$; $24$ forgets that a cycle may start at any of its points.
+  status: ai-generated
+- id: q0018
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - order-cycle-type
+  stem:
+    en: 'The number of permutations in $S_6$ whose disjoint cycle decomposition is a product of exactly two disjoint transpositions (cycle type $2^2 1^2$) is'
+  options:
+  - en: '$90$'
+  - en: '$15$'
+  - en: '$45$'
+  - en: '$180$'
+  answer: 2
+  explanation:
+    en: |-
+      Use $\dfrac{n!}{\prod k^{m_k} m_k!}$ with two 2-cycles and two fixed points:
+      $$\frac{720}{2^2 \cdot 2! \cdot 1^2 \cdot 2!} = \frac{720}{16} = 45.$$
+      Equivalently, $\binom62\binom42 / 2! = 15 \cdot 6 / 2 = 45$.
+
+      $90 = \binom62\binom42$ forgets to divide by $2!$: $(1\,2)(3\,4)$ and $(3\,4)(1\,2)$ are the same permutation.
+  status: ai-generated
+- id: q0019
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - parity-sn-an
+  stem:
+    en: 'Which of the following permutations in $S_6$ is **even**?'
+  options:
+  - en: '$(1\,2)(3\,4\,5\,6)$'
+  - en: '$(1\,2\,3\,4)$'
+  - en: '$(1\,2\,3)(4\,5)$'
+  - en: '$(1\,2\,3\,4\,5\,6)$'
+  answer: 0
+  explanation:
+    en: |-
+      A $k$-cycle is a product of $k - 1$ transpositions. Count:
+      - $(1\,2)(3\,4\,5\,6)$: $1 + 3 = 4$, **even**.
+      - $(1\,2\,3\,4)$: $3$, odd.
+      - $(1\,2\,3)(4\,5)$: $2 + 1 = 3$, odd.
+      - $(1\,2\,3\,4\,5\,6)$: $5$, odd.
+
+      Check with $\operatorname{sgn} = (-1)^{n - c}$: for the key, $n = 6$ and $c = 2$ cycles, so $(-1)^4 = +1$. The trap is to call a cycle of even length even.
+  status: ai-generated
+- id: q0020
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - order-cycle-type
+  stem:
+    en: 'The number of elements of order $6$ in $S_5$ is'
+  options:
+  - en: '$0$'
+  - en: '$20$'
+  - en: '$10$'
+  - en: '$40$'
+  answer: 1
+  explanation:
+    en: |-
+      The order is the lcm of the cycle lengths, which form a partition of $5$. lcm $= 6$ only for the type $3 + 2$. The count is
+      $$\frac{5!}{3 \cdot 2} = 20$$
+      (choose the 3-cycle in $\binom53 \cdot 2 = 20$ ways; the other two points form the transposition).
+
+      $0$ is the trap "there is no 6-cycle in $S_5$": order $6$ does not need a 6-cycle. $10 = \binom53$ forgets the two orientations of the 3-cycle.
+  status: ai-generated
+- id: q0021
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - order-cycle-type
+  stem:
+    en: 'Let $\gamma = (1\,2\,3\,4\,5\,6\,7\,8)$ in $S_8$. Then $\gamma^6$ equals'
+  options:
+  - en: '$(1\,3\,5\,7)(2\,4\,6\,8)$'
+  - en: '$(1\,7\,5\,3)(2\,8\,6\,4)$'
+  - en: '$(1\,7)(2\,8)(3\,5)(4\,6)$'
+  - en: '$(1\,7\,5\,3\,2\,8\,6\,4)$'
+  answer: 1
+  explanation:
+    en: |-
+      $\gamma^6$ sends each $i$ to $i + 6 \pmod 8$. Since $\gcd(6, 8) = 2$, it splits into $2$ cycles of length $8/2 = 4$:
+      $$1 \to 7 \to 5 \to 3 \to 1, \qquad 2 \to 8 \to 6 \to 4 \to 2.$$
+      So $\gamma^6 = (1\,7\,5\,3)(2\,8\,6\,4)$. Check: $\gamma^6 = \gamma^{-2}$, the inverse of $\gamma^2 = (1\,3\,5\,7)(2\,4\,6\,8)$.
+
+      $(1\,3\,5\,7)(2\,4\,6\,8)$ is $\gamma^2$, a direction slip. A power of a cycle never fuses into one longer cycle, and transpositions would need $o(\gamma^6) = 2$, but $o(\gamma^6) = 8/2 = 4$.
+  status: ai-generated
+- id: q0022
+  type: statements
+  difficulty: 1
+  exams: *id001
+  refs:
+  - cyclic-groups
+  - cyclic-subgroups
+  stem:
+    en: 'Consider the following statements:'
+  statements:
+  - en: Every cyclic group is abelian.
+  - en: Every subgroup of a cyclic group is cyclic.
+  - en: 'A finite group of order $n$ is cyclic if and only if it has an element of order $n$.'
+  question:
+    en: Which of the statements given above is/are correct?
+  options:
+  - en: 1 and 2 only
+  - en: 1 and 3 only
+  - en: 2 and 3 only
+  - en: '1, 2 and 3'
+  answer: 3
+  explanation:
+    en: |-
+      All three are standard.
+
+      1. $a^r a^s = a^{r+s} = a^s a^r$.
+      2. If $H \le \langle a\rangle$, $H \ne \{e\}$, then $H = \langle a^m\rangle$ with $m$ the least positive power of $a$ in $H$ (division algorithm).
+      3. $|\langle a\rangle| = o(a)$, so $o(a) = n$ forces $\langle a\rangle = G$; conversely a generator has order $n$.
+
+      Note that the converse of 1 is false (Klein's four-group), but that is not one of the statements.
+  status: ai-generated
+- id: q0023
+  type: statements
+  difficulty: 2
+  exams: *id001
+  refs:
+  - permutations
+  - order-cycle-type
+  - parity-sn-an
+  stem:
+    en: 'Consider the following statements about permutations in $S_n$:'
+  statements:
+  - en: Disjoint cycles commute.
+  - en: 'A $k$-cycle is an even permutation if and only if $k$ is even.'
+  - en: 'The order of $\sigma\tau$ is always $\operatorname{lcm}\big(o(\sigma), o(\tau)\big)$.'
+  question:
+    en: Which of the statements given above is/are correct?
+  options:
+  - en: 1 and 2 only
+  - en: 1 only
+  - en: 1 and 3 only
+  - en: '1, 2 and 3'
+  answer: 1
+  explanation:
+    en: |-
+      1. **True.** Disjoint cycles move disjoint sets of points, so the order of applying them does not matter.
+      2. **False.** A $k$-cycle is a product of $k - 1$ transpositions, so it is even iff $k$ is **odd**. For example, $(1\,2\,3)$ is even and $(1\,2)$ is odd.
+      3. **False.** The lcm rule is for **disjoint** cycles. Counterexample: $(1\,2)$ and $(1\,3)$ each have order $2$, but $(1\,2)(1\,3) = (1\,3\,2)$ has order $3$.
+
+      So 1 only.
+  status: ai-generated
+- id: q0024
+  type: statements
+  difficulty: 2
+  exams: *id001
+  refs:
+  - parity-sn-an
+  stem:
+    en: 'Consider the following statements, where $n \ge 3$:'
+  statements:
+  - en: '$\lvert A_n\rvert = \dfrac{n!}{2}$.'
+  - en: '$S_n$ is non-abelian.'
+  - en: 'The odd permutations in $S_n$ form a subgroup of $S_n$.'
+  question:
+    en: Which of the statements given above is/are correct?
+  options:
+  - en: 1 and 2 only
+  - en: 1 only
+  - en: 2 and 3 only
+  - en: '1, 2 and 3'
+  answer: 0
+  explanation:
+    en: |-
+      1. **True.** $\sigma \mapsto (1\,2)\sigma$ is a bijection from even to odd permutations, so exactly half of the $n!$ permutations are even.
+      2. **True.** $(1\,2)(1\,3) = (1\,3\,2)$ but $(1\,3)(1\,2) = (1\,2\,3)$ (right to left), and both products exist in $S_n$ for $n \ge 3$.
+      3. **False.** The identity is even, and the product of two odd permutations is even, so the odd permutations are neither closed nor contain $e$.
+
+      So 1 and 2 only.
+  status: ai-generated
+- id: q0025
+  type: match
+  difficulty: 2
+  exams: *id001
+  refs:
+  - order-cycle-type
+  stem:
+    en: 'Match each permutation in $S_6$ (List I) with its order (List II).'
+  left:
+  - en: '$(1\,2\,3)(4\,5)$'
+  - en: '$(1\,2\,3\,4)(5\,6)$'
+  - en: '$(1\,2)(3\,4)(5\,6)$'
+  - en: '$(1\,2\,3\,4\,5)$'
+  right:
+  - en: '$2$'
+  - en: '$4$'
+  - en: '$5$'
+  - en: '$6$'
+  options:
+  - en: 'A-4, B-1, C-2, D-3'
+  - en: 'A-3, B-2, C-1, D-4'
+  - en: 'A-4, B-2, C-1, D-3'
+  - en: 'A-4, B-2, C-3, D-1'
+  answer: 2
+  explanation:
+    en: |-
+      All cycles shown are disjoint, so the order is the lcm of the lengths:
+      - A: $\operatorname{lcm}(3, 2) = 6$
+      - B: $\operatorname{lcm}(4, 2) = 4$
+      - C: $\operatorname{lcm}(2, 2, 2) = 2$
+      - D: $5$
+
+      So A-4, B-2, C-1, D-3. The usual slip is to add lengths (giving $5$ for A, as in D) or multiply them (giving $8$ for B).
+  status: ai-generated
+- id: q0026
+  type: match
+  difficulty: 3
+  exams: *id001
+  refs:
+  - order-cycle-type
+  stem:
+    en: 'Match each cycle type in $S_5$ (List I) with the number of permutations of that type (List II).'
+  left:
+  - en: transpositions
+  - en: 3-cycles
+  - en: 4-cycles
+  - en: 5-cycles
+  right:
+  - en: '$20$'
+  - en: '$24$'
+  - en: '$10$'
+  - en: '$30$'
+  options:
+  - en: 'A-3, B-1, C-2, D-4'
+  - en: 'A-1, B-3, C-4, D-2'
+  - en: 'A-3, B-1, C-4, D-2'
+  - en: 'A-3, B-4, C-1, D-2'
+  answer: 2
+  explanation:
+    en: |-
+      The number of $k$-cycles in $S_n$ is $\binom nk (k - 1)!$:
+      - transpositions: $\binom52 \cdot 1 = 10$
+      - 3-cycles: $\binom53 \cdot 2 = 20$
+      - 4-cycles: $\binom54 \cdot 6 = 30$
+      - 5-cycles: $4! = 24$
+
+      So A-3, B-1, C-4, D-2. Note that there are more 4-cycles than 5-cycles: a 4-cycle can leave out any of the $5$ points.
+  status: ai-generated
+- id: q0027
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - cyclic-groups
+  - klein-four
+  assertion:
+    en: 'The group $U(8) = \{1, 3, 5, 7\}$ under multiplication modulo $8$ is not cyclic.'
+  reason:
+    en: 'Every non-identity element of $U(8)$ has order $2$.'
+  answer: 0
+  explanation:
+    en: |-
+      Both are true, and R explains A.
+
+      R: $3^2 = 9$, $5^2 = 25$, $7^2 = 49$, all $\equiv 1 \pmod 8$.
+
+      A: a group of order $4$ is cyclic only if it has an element of order $4$. By R, none exists, so $U(8)$ is not cyclic; it is a Klein four-group.
+  status: ai-generated
+- id: q0028
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - parity-sn-an
+  - permutations
+  assertion:
+    en: '$S_3$ is a non-abelian group.'
+  reason:
+    en: '$S_3$ has exactly three elements of order $2$.'
+  answer: 1
+  explanation:
+    en: |-
+      Both are true, but R does not explain A.
+
+      A: with right-to-left composition, $(1\,2)(1\,3) = (1\,3\,2)$ while $(1\,3)(1\,2) = (1\,2\,3)$.
+
+      R: the elements of order $2$ are the transpositions $(1\,2), (1\,3), (2\,3)$.
+
+      But having three elements of order $2$ does not force a group to be non-abelian: Klein's four-group is abelian and also has three elements of order $2$. A is explained by a pair of non-commuting elements, not by R.
+  status: ai-generated
+- id: q0029
+  type: assertion-reason
+  difficulty: 3
+  exams: *id001
+  refs:
+  - parity-sn-an
+  - cyclic-subgroups
+  assertion:
+    en: 'The alternating group $A_4$ has no subgroup of order $6$.'
+  reason:
+    en: 'If $d$ divides the order of a finite group $G$, then $G$ has a subgroup of order $d$.'
+  answer: 2
+  explanation:
+    en: |-
+      A is true: $A_4$ (order $12$) consists of $e$, eight 3-cycles and three double transpositions. A subgroup of order $6$ would have index $2$, so it would contain the square of every element of $A_4$; the squares of the eight 3-cycles are again all eight 3-cycles, which is too many for a group of order $6$.
+
+      R is false: this is the converse of Lagrange's theorem, and A itself is the standard counterexample ($6 \mid 12$). The converse does hold for **cyclic** groups.
+  status: ai-generated
+- id: q0030
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - klein-four
+  - cyclic-groups
+  assertion:
+    en: 'Every group of order $4$ is cyclic.'
+  reason:
+    en: Every group of prime order is cyclic.
+  answer: 3
+  explanation:
+    en: |-
+      A is false: Klein's four-group has order $4$ and every non-identity element has order $2$, so it is not cyclic.
+
+      R is true: if $|G| = p$ is prime and $a \ne e$, then $o(a)$ divides $p$ and is not $1$, so $o(a) = p$ and $G = \langle a\rangle$. R does not apply to A because $4$ is not prime.
+  status: ai-generated

@@ -1,0 +1,322 @@
+# Spoken lecture for "Groups".
+# Each step: the notes section it teaches, the exact notes text to highlight (focus),
+# and what the teacher says (plain spoken English, no symbols). See docs/CONTENT_STRUCTURE.md §6.3.
+segments:
+  - section: binary-operations
+    say: >
+      Welcome. Today we start group theory properly. We climb from the bare idea of a binary
+      operation up to a group, collect the standard examples, prove the handful of elementary
+      properties that every paper asks about, read Cayley tables, and finish with the order of
+      an element. By the end you should be able to classify any structure in a few seconds and
+      compute element orders without hesitation.
+
+  - section: binary-operations
+    focus: 'A **binary operation** on a non-empty set $S$ is a mapping $* : S \times S \to S$, written $(a, b) \mapsto a * b$.'
+    say: >
+      Look at the highlighted definition. A binary operation on S is simply a mapping from S
+      cross S into S. The words into S carry the closure condition. Subtraction is a binary
+      operation on the integers, but not on the natural numbers, because two minus five falls
+      outside. Addition is not a binary operation on the odd integers, because odd plus odd is
+      even. Always check closure first.
+
+  - section: binary-operations
+    focus: '$$\#\{\text{binary operations}\} = n^{n^2}.$$'
+    say: >
+      Now a favourite counting question. On a set with n elements, an operation is just a way
+      of filling the n by n table. There are n squared cells, and each cell can hold any of the
+      n elements. So the number of binary operations is n to the power n squared. For three
+      elements that is three to the power nine, which is 19683.
+
+  - section: binary-operations
+    focus: 'The exponent for commutative operations is $\frac{n(n+1)}{2}$, not $\frac{n(n-1)}{2}$.'
+    say: >
+      For a commutative operation the table must be symmetric, so you only choose the diagonal
+      and the cells above it. That is n times n plus one, over two cells, giving n to that
+      power. The trap is on the board: people count only the cells above the diagonal and
+      forget that a star a, the diagonal entry, is also free. For three elements the right
+      answer is three to the six, which is 729.
+
+  - section: binary-operations
+    focus: '**Defined operations.**'
+    say: >
+      Examiners love a home-made operation. Take a star b equal to a plus b minus three on the
+      integers. To find the identity, solve a star e equals a, which gives e equals three. To
+      find an inverse, solve a star x equals the identity, three, which gives x equals six minus
+      a. Notice the inverse is measured against the new identity, not against zero.
+
+  - section: structures
+    focus: '| **group** | monoid + every element has an inverse |'
+    say: >
+      Next, the ladder of structures. A groupoid only needs closure. Add associativity and you
+      have a semigroup. Add an identity and you have a monoid. Add inverses for every element
+      and you have a group, and if the operation is also commutative, an abelian group. Each
+      rung adds exactly one axiom, which is why classification questions are so mechanical.
+
+  - section: structures
+    focus: '| $(2\Z, \times)$, even integers | semigroup | no identity ($1 \notin 2\Z$) |'
+    say: >
+      Memorise one example at each level. The integers under subtraction are only a groupoid,
+      because subtraction is not associative. The even integers under multiplication form a
+      semigroup with no identity, since one is not even. The integers under multiplication form
+      a monoid, because two has no integer inverse. And the integers under addition form an
+      abelian group.
+
+  - section: structures
+    question: q0003
+    say: >
+      Try this one. Which structure is a semigroup but not a monoid? Choose an option and press
+      Check.
+    answer: >
+      The even integers under multiplication. The product is closed and associative, but the
+      identity one is not an even integer. The integers under subtraction fail even
+      associativity, so they are only a groupoid, while the integers under multiplication do
+      have the identity one and are a monoid.
+
+  - section: structures
+    focus: '**One-sided axioms suffice.**'
+    say: >
+      Two refinements worth knowing. First, if the operation is associative, has a left
+      identity, and every element has a left inverse, it is already a group. The same holds
+      with right in both places. But a left identity with right inverses is not enough. Second,
+      a finite semigroup in which both cancellation laws hold is a group. Finiteness matters:
+      the natural numbers under addition cancel, yet they are not a group.
+
+  - section: structures
+    focus: 'The identity must be **one element that works for all** $a$.'
+    say: >
+      Here is a classic trap. The identity must be a single element that works for every a,
+      on both sides. With a star b equal to a, every element is a right identity, yet nothing
+      is a two sided identity. So do not accept an identity that depends on a.
+
+  - section: examples
+    focus: '**Roots of unity.**'
+    say: >
+      Now the standard examples. The integers, rationals, reals and complex numbers are abelian
+      groups under addition. Remove zero from the rationals, reals or complex numbers and you get
+      groups under multiplication, but not from the integers. The n-th roots of unity form a
+      group of order n under multiplication, since a product of n-th roots of unity is again
+      one. Under addition they fail, because one plus one is two.
+
+  - section: examples
+    focus: '$GL(2, \R) = \{A \in M_2(\R) : \det A \ne 0\}$ is a group under multiplication.'
+    say: >
+      For matrices, all two by two real matrices form an abelian group under addition. Under
+      multiplication you must keep only the non-singular ones. That is G L two R, closed because
+      the determinant of a product is the product of determinants. It is the first non-abelian
+      group you meet: the two shear matrices on the board give different products in the two
+      orders. Integer matrices with non-zero determinant are not a group, because the inverse
+      can have fractions.
+
+  - section: examples
+    focus: '$\R \setminus \{-1\}$ with $a * b = a + b + ab$: an abelian group.'
+    say: >
+      Two defined operations appear again and again. On the reals without minus one, a star b
+      equals a plus b plus a b. The trick is that one plus a star b equals one plus a, times one
+      plus b, so it is ordinary multiplication in disguise. The identity is zero and minus one
+      must be removed because it would map to zero. On positive rationals, a b over two has
+      identity two and inverse four over a.
+
+  - section: examples
+    question: q0006
+    say: >
+      Use that idea here. Find the inverse of two under a star b equal to a plus b plus a b.
+    answer: >
+      The identity is zero, so solve two plus x plus two x equal to zero, which gives x equal to
+      minus two thirds. The tempting minus two is the inverse for ordinary addition, and one
+      half is the inverse for ordinary multiplication; neither uses the new operation.
+
+  - section: examples
+    focus: '**Klein''s four-group**'
+    say: >
+      Finally, Klein's four-group: four elements, every element is its own inverse, and the
+      product of any two distinct non-identity elements is the third. You will see it as the
+      units modulo eight, and as the four diagonal matrices with entries plus or minus one. Its
+      deeper structure belongs to a later topic, but recognise it by the fact that every square
+      is the identity.
+
+  - section: zn
+    focus: '**$\Z_n$ under multiplication** is only a monoid'
+    say: >
+      Now the integers modulo n. Under addition they form an abelian group of order n, and the
+      inverse of a is n minus a. Under multiplication they are only a monoid, because zero has
+      no inverse. More precisely, a class a has a multiplicative inverse exactly when a is
+      coprime to n. Bezout's identity gives the inverse, and any common factor blocks it.
+
+  - section: zn
+    focus: '$$|\Z_n^*| = \varphi(n) = n\prod_{p \mid n}\left(1 - \frac1p\right).$$'
+    say: >
+      Keeping only the classes coprime to n gives the group of units, and its order is Euler's
+      phi of n. Phi is multiplicative on coprime factors, and phi of a prime power p to the k
+      is p to the k minus p to the k minus one. So phi of fifteen is two times four, which is
+      eight. Notice from the table that eight, ten and twelve all give groups of order four.
+
+  - section: zn
+    focus: '**When is $\Z_n \setminus \{0\}$ a group under multiplication?**'
+    say: >
+      A standard question: when are all the non-zero classes a group under multiplication?
+      Exactly when n is prime. If n factors as r times s with both factors proper, then r times
+      s is zero, so closure fails. Nine and fifteen are good counterexamples to the tempting
+      options odd, prime power, or square-free.
+
+  - section: zn
+    focus: 'Do not confuse the two inverses in $\Z_n$.'
+    say: >
+      And a trap to watch. In the integers modulo fifteen, the additive inverse of seven is
+      eight, but the multiplicative inverse of seven is thirteen. Examiners put both in the
+      options. Before you answer, ask yourself which operation the group uses, and therefore
+      which identity, zero or one, the product must reach.
+
+  - section: zn
+    question: q0009
+    say: >
+      Check yourself. Find the inverse of seven in the group of units modulo fifteen.
+    answer: >
+      Seven times thirteen is ninety-one, which is six fifteens plus one. So the inverse is
+      thirteen. Eight is the additive inverse, since seven plus eight is fifteen, and that is
+      the distractor to avoid.
+
+  - section: properties
+    focus: '**Uniqueness of inverses.**'
+    say: >
+      Now the elementary properties, which hold in every group. The identity is unique: if e
+      and e dash are both identities, then e equals e times e dash equals e dash. Inverses are
+      unique by a similar one line argument using associativity. These uniqueness results are
+      what let us talk about the inverse of a, and they power every other proof in this section.
+
+  - section: properties
+    focus: '$(a^{-1})^{-1} = a$, and $(ab)^{-1} = b^{-1}a^{-1}$ (the order reverses).'
+    say: >
+      The inverse of a product reverses the order: the inverse of a b is b inverse times a
+      inverse. Think of putting on socks then shoes; you take off the shoes first. The proof is
+      to multiply a b by b inverse a inverse and watch it collapse to the identity. The product
+      a inverse b inverse is actually the inverse of b a, so it agrees only when a and b commute.
+
+  - section: properties
+    focus: '**Solvability.**'
+    say: >
+      Cancellation follows by multiplying by a inverse on the correct side. And every equation
+      a x equals b has the unique solution x equals a inverse b, while y a equals b has y equals
+      b a inverse. Notice the side matters. In a non-abelian group, a inverse b and b a inverse
+      are different elements. Also, you cannot cancel a from opposite sides: a b equals c a
+      does not give b equals c.
+
+  - section: properties
+    focus: '**$x^2 = e$ for every $x$.**'
+    say: >
+      Three conditions each force a group to be abelian. If every element squares to the
+      identity, then each element is its own inverse, so a b equals the inverse of a b, which
+      is b inverse a inverse, which is b a. If the inverse of a b is always a inverse b
+      inverse, again everything commutes. And if a b squared equals a squared b squared for all
+      a and b, cancel a on the left and b on the right to get b a equals a b.
+
+  - section: properties
+    question: q0023
+    say: >
+      Here are three statements about a general group. Decide which are always true.
+    answer: >
+      One and two only. The identity is unique, and left cancellation holds in every group.
+      The third statement, a b squared equals a squared b squared, holds only when a and b
+      commute, so it fails in a non-abelian group such as G L two R.
+
+  - section: cayley-tables
+    focus: '**each element appears exactly once in every row and every column** (a Latin square).'
+    say: >
+      Now Cayley tables. The entry in row a, column b is a times b, row element first. Because
+      a x equals b and y a equals b have unique solutions, each element appears exactly once in
+      every row and every column. That is the Latin square property. The identity is the
+      element whose row and column copy the headers, and you find a inverse by locating the
+      identity in row a.
+
+  - section: cayley-tables
+    focus: 'The group is **abelian** $\iff$ the table is **symmetric** about the main diagonal.'
+    say: >
+      The group is abelian exactly when the table is symmetric about the main diagonal. And the
+      diagonal itself lists the squares, so an identity on the diagonal marks an element of
+      order one or two. Compare the two tables on the board. Both are abelian of order four,
+      but in the units modulo five the element two has order four, while in the units modulo
+      eight every diagonal entry is one. That second table is Klein's four-group.
+
+  - section: cayley-tables
+    focus: '**Filling a partial table.**'
+    say: >
+      To fill a partial table, use the Latin square rule and the orders. Suppose a group of
+      four elements has a squared equal to b. Then a is not of order two, and order three is
+      impossible in a group of order four, so a has order four. The group is a, a squared, a
+      cubed and e, with c equal to a cubed. So c squared is a to the six, which is a squared,
+      which is b.
+
+  - section: cayley-tables
+    focus: 'A Latin square is **not** automatically a group table'
+    say: >
+      One caution. Every group table is a Latin square, but not every Latin square is a group
+      table, because associativity can fail. If a question asks whether a table defines a
+      group, a Latin square with an identity is not yet enough.
+
+  - section: order
+    focus: 'The **order of an element** $a$, written $o(a)$'
+    say: >
+      Finally, orders. The order of a group is its number of elements. The order of an element
+      a is the least positive n with a to the n equal to the identity, or infinite if there is
+      none. Only the identity has order one, and in a finite group every element has finite
+      order, because the powers cannot all be different.
+
+  - section: order
+    focus: '$a^m = e \iff n \mid m$'
+    say: >
+      The workhorse fact: if a has order n, then a to the m is the identity exactly when n
+      divides m. Divide m by n and the remainder must be zero by minimality. So if a to the
+      twenty and a to the eight are both the identity, the order divides their gcd, four, and
+      the possible orders are one, two and four.
+
+  - section: order
+    focus: '$$o(a^k) = \frac{n}{\gcd(n, k)}.$$'
+    say: >
+      The power formula: if a has order n, then a to the k has order n over the gcd of n and k.
+      Write d for that gcd; then a to the k raised to m is the identity exactly when n over d
+      divides m, because n over d and k over d are coprime. In the integers modulo n, the
+      element a has order n over the gcd of n and a. So twelve in the integers modulo thirty has
+      order thirty over six, which is five.
+
+  - section: order
+    question: q0012
+    say: >
+      Apply the formula. The element a has order twenty-four. What is the order of a to the
+      eighteen?
+    answer: >
+      The gcd of twenty-four and eighteen is six, and twenty-four over six is four. So a to the
+      eighteen has order four. The tempting six is the gcd itself; the order is the quotient,
+      not the divisor.
+
+  - section: order
+    focus: '$o(ab) = o(ba)$, since $ba = a^{-1}(ab)a$'
+    say: >
+      Two invariance facts. An element and its inverse have the same order, since a inverse to
+      the m is the inverse of a to the m. And a b and b a have the same order, because b a is
+      a conjugate of a b, namely a inverse times a b times a, and conjugation preserves every
+      power equation. Note the reason is conjugation, not inverses.
+
+  - section: order
+    focus: '**Products of elements of finite order.**'
+    say: >
+      In a non-abelian group, the order of a product is not controlled by the orders of the
+      factors. On the board, the rotation matrix of order four times a matrix of order three
+      gives the shear with ones on top, whose n-th power has n in the corner. So the product has
+      infinite order. Do not reach for the lcm unless the elements commute.
+
+  - section: order
+    focus: '**Elements of order 2.**'
+    say: >
+      Last, a pairing argument. In a finite group of even order, pair each element with its
+      inverse. The unpaired ones satisfy x squared equal to the identity: the identity itself
+      and the elements of order two. The paired elements are even in number, so the unpaired
+      set is even, and removing the identity leaves an odd number of elements of order two. In
+      particular at least one exists.
+
+  - section: exam-tips
+    say: >
+      Let's recap. On an n-element set there are n to the n squared operations and n to the n
+      times n plus one over two commutative ones. Classify a structure by climbing: closure,
+      associativity, identity, inverses. Modulo n, only the units form a multiplicative group,
+      with phi of n elements, and all non-zero classes work only for prime n. The inverse of a
+      product reverses the order. Squares all equal to the identity force an abelian group. And
+      the order of a to the k is n over the gcd. Now try the practice questions.

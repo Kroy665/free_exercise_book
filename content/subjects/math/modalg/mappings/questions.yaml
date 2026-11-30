@@ -1,0 +1,645 @@
+- id: q0001
+  type: single
+  difficulty: 1
+  exams: &id001
+  - slst-0910
+  - slst-1112
+  refs:
+  - counting
+  stem:
+    en: 'If $\lvert A\rvert = 3$ and $\lvert B\rvert = 4$, the number of mappings from $A$ to $B$ is'
+  options:
+  - en: '$64$'
+  - en: '$81$'
+  - en: '$12$'
+  - en: '$24$'
+  answer: 0
+  explanation:
+    en: |-
+      Each of the $3$ elements of $A$ independently chooses one of the $4$ elements of $B$:
+      $$4^3 = 64.$$
+      $81 = 3^4$ counts maps from $B$ to $A$ (base and exponent swapped); $24$ counts only the injective maps $A \to B$.
+  status: ai-generated
+- id: q0002
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - counting
+  stem:
+    en: 'The number of one-one mappings from a set with $3$ elements to a set with $5$ elements is'
+  options:
+  - en: '$60$'
+  - en: '$125$'
+  - en: '$10$'
+  - en: '$243$'
+  answer: 0
+  explanation:
+    en: |-
+      The images must be distinct, so choose them in order:
+      $$5 \cdot 4 \cdot 3 = \frac{5!}{2!} = 60.$$
+      $125 = 5^3$ counts all maps; $10 = \binom53$ counts only the possible image sets, forgetting which element goes where.
+  status: ai-generated
+- id: q0003
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - injective-surjective
+  stem:
+    en: 'Which of the following maps $f : \R \to \R$ is a bijection?'
+  options:
+  - en: '$f(x) = x^2 + 1$'
+  - en: '$f(x) = x^3 + 1$'
+  - en: '$f(x) = e^x$'
+  - en: '$f(x) = x^3 - x$'
+  answer: 1
+  explanation:
+    en: |-
+      $x^3 + 1$ is strictly increasing, so injective, and $y = x^3 + 1$ has the real solution $x = \sqrt[3]{y - 1}$ for every $y$, so it is onto.
+
+      - $x^2 + 1$: $f(1) = f(-1)$, and the range is $[1, \infty)$.
+      - $e^x$: injective, but the range is $(0, \infty)$, so $-1$ has no pre-image.
+      - $x^3 - x$: onto, but $f(0) = f(1) = f(-1) = 0$.
+  status: ai-generated
+- id: q0004
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - composition
+  stem:
+    en: 'Let $f, g : \R \to \R$ be $f(x) = x + 1$ and $g(x) = x^2$. Then $(g \circ f)(x)$ equals'
+  options:
+  - en: '$x^2 + 1$'
+  - en: '$x^2(x + 1)$'
+  - en: '$(x + 1)^2$'
+  - en: '$2x + 1$'
+  answer: 2
+  explanation:
+    en: |-
+      $(g \circ f)(x) = g(f(x))$: apply $f$ first, then $g$:
+      $$g(x + 1) = (x + 1)^2.$$
+      $x^2 + 1 = f(g(x))$ is $f \circ g$, the order slip. Composition is not commutative.
+  status: ai-generated
+- id: q0005
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - inverse
+  stem:
+    en: 'The inverse of the bijection $f : \R \to \R$, $f(x) = 3x - 5$, is'
+  options:
+  - en: '$f^{-1}(x) = \dfrac{x - 5}{3}$'
+  - en: '$f^{-1}(x) = \dfrac{1}{3x - 5}$'
+  - en: '$f^{-1}(x) = \dfrac{x + 5}{3}$'
+  - en: '$f^{-1}(x) = 3x + 5$'
+  answer: 2
+  explanation:
+    en: |-
+      Solve $y = 3x - 5$ for $x$: $x = \dfrac{y + 5}{3}$. Renaming,
+      $$f^{-1}(x) = \frac{x + 5}{3}.$$
+      Check: $f\!\left(\frac{x+5}{3}\right) = x + 5 - 5 = x$. The reciprocal $\frac{1}{3x - 5}$ confuses $f^{-1}$ with $1/f$.
+  status: ai-generated
+- id: q0006
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - injective-surjective
+  - finite-sets
+  stem:
+    en: 'Let $\N = \{1, 2, 3, \dots\}$ and $f : \N \to \N$, $f(n) = n + 1$. Then $f$ is'
+  options:
+  - en: onto but not one-one
+  - en: a bijection
+  - en: one-one but not onto
+  - en: neither one-one nor onto
+  answer: 2
+  explanation:
+    en: |-
+      One-one: $m + 1 = n + 1 \Rightarrow m = n$.
+
+      Not onto: $f(n) = 1$ needs $n = 0 \notin \N$.
+
+      So $f$ is an injective self-map of an infinite set that is not surjective, which is impossible for a finite set.
+  status: ai-generated
+- id: q0007
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - finite-sets
+  stem:
+    en: 'Let $A = \{1, 2, 3, 4, 5\}$ and let $f : A \to A$ be one-one. Then'
+  options:
+  - en: '$f$ need not be onto'
+  - en: '$f$ is the identity map'
+  - en: '$f \circ f = I_A$'
+  - en: '$f$ is onto'
+  answer: 3
+  explanation:
+    en: |-
+      $f$ is injective, so $f(A)$ has $5$ distinct elements of $A$; hence $f(A) = A$ and $f$ is onto (a bijection).
+
+      $f$ need not be the identity, nor an involution: $1 \mapsto 2 \mapsto 3 \mapsto 1$ (fixing $4, 5$) has $f \circ f \ne I_A$.
+  status: ai-generated
+- id: q0008
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - definitions
+  stem:
+    en: 'For $f : \R \to \R$, $f(x) = x^2$, the pre-image $f^{-1}([4, 9])$ is'
+  options:
+  - en: '$[-3, -2] \cup [2, 3]$'
+  - en: '$[2, 3]$'
+  - en: '$[16, 81]$'
+  - en: '$[-3, 3]$'
+  answer: 0
+  explanation:
+    en: |-
+      $f^{-1}([4, 9]) = \{x : 4 \le x^2 \le 9\} = \{x : 2 \le \lvert x\rvert \le 3\}$:
+      $$[-3, -2] \cup [2, 3].$$
+      $[2, 3]$ forgets the negative roots; $[16, 81] = f([4, 9])$ is the image, not the pre-image; $[-3, 3]$ wrongly includes $\lvert x\rvert < 2$. The pre-image exists even though $f$ has no inverse.
+  status: ai-generated
+- id: q0009
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - injective-surjective
+  stem:
+    en: 'The range of $f : \R \setminus \{1\} \to \R$, $f(x) = \dfrac{2x + 3}{x - 1}$, is'
+  options:
+  - en: '$\R \setminus \{1\}$'
+  - en: '$\R \setminus \{2\}$'
+  - en: '$\R \setminus \{-\frac32\}$'
+  - en: '$\R$'
+  answer: 1
+  explanation:
+    en: |-
+      Solve $y = \dfrac{2x + 3}{x - 1}$: $yx - y = 2x + 3$, so
+      $$x = \frac{y + 3}{y - 2}.$$
+      This is a valid $x \ne 1$ for every $y \ne 2$, and $y = 2$ would need $-2 = 3$. So the range is $\R \setminus \{2\}$ (ratio of the leading coefficients, $a/c$).
+
+      $\R \setminus \{1\}$ is the domain; $-\frac32$ is the zero of $f$, which is attained.
+  status: ai-generated
+- id: q0010
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - inverse
+  stem:
+    en: 'Let $f : \R \setminus \{1\} \to \R \setminus \{1\}$, $f(x) = \dfrac{x + 1}{x - 1}$. Then $f^{-1}(x)$ is'
+  options:
+  - en: '$\dfrac{x - 1}{x + 1}$'
+  - en: '$\dfrac{1 - x}{1 + x}$'
+  - en: '$\dfrac{x + 1}{1 - x}$'
+  - en: '$\dfrac{x + 1}{x - 1}$'
+  answer: 3
+  explanation:
+    en: |-
+      Compute $f \circ f$:
+      $$f(f(x)) = \frac{\frac{x+1}{x-1} + 1}{\frac{x+1}{x-1} - 1} = \frac{2x}{2} = x.$$
+      So $f \circ f = I$, $f$ is an involution and $f^{-1} = f$.
+
+      $\dfrac{x - 1}{x + 1}$ is $1/f(x)$, the reciprocal, not the inverse map.
+  status: ai-generated
+- id: q0011
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - injective-surjective
+  stem:
+    en: 'For which choice of domain and codomain is $f(x) = \sin x$ a bijection?'
+  options:
+  - en: '$[0, \pi] \to [0, 1]$'
+  - en: '$[-\frac{\pi}{2}, \frac{\pi}{2}] \to [-1, 1]$'
+  - en: '$[0, \pi] \to [-1, 1]$'
+  - en: '$\R \to [-1, 1]$'
+  answer: 1
+  explanation:
+    en: |-
+      On $[-\frac{\pi}{2}, \frac{\pi}{2}]$, $\sin$ is strictly increasing (injective) and takes every value from $-1$ to $1$ (onto). This is the branch inverted by $\sin^{-1}$.
+
+      - $[0, \pi] \to [0, 1]$: onto but not one-one, since $\sin\frac{\pi}{6} = \sin\frac{5\pi}{6}$.
+      - $[0, \pi] \to [-1, 1]$: also misses $-1$.
+      - $\R \to [-1, 1]$: onto but periodic, so not one-one.
+  status: ai-generated
+- id: q0012
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - injective-surjective
+  stem:
+    en: 'The map $f : \Z \to \Z$, $f(n) = n + (-1)^n$, is'
+  options:
+  - en: a bijection
+  - en: one-one but not onto
+  - en: onto but not one-one
+  - en: neither one-one nor onto
+  answer: 0
+  explanation:
+    en: |-
+      For even $n$, $f(n) = n + 1$ (odd); for odd $n$, $f(n) = n - 1$ (even). So $f$ swaps $2k \leftrightarrow 2k + 1$:
+      $$f(f(n)) = n \text{ for all } n.$$
+      An involution is a bijection with $f^{-1} = f$. Check: $f(0) = 1$, $f(1) = 0$, $f(2) = 3$, $f(3) = 2$, $f(-1) = -2$.
+  status: ai-generated
+- id: q0013
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - composition-properties
+  stem:
+    en: 'Let $f : A \to B$ and $g : B \to C$ be maps such that $g \circ f$ is one-one. Which of the following must be true?'
+  options:
+  - en: '$g$ is one-one'
+  - en: '$f$ is one-one'
+  - en: '$f$ is onto'
+  - en: '$g$ is onto'
+  answer: 1
+  explanation:
+    en: |-
+      If $f(a_1) = f(a_2)$, then $g(f(a_1)) = g(f(a_2))$, and $g \circ f$ one-one gives $a_1 = a_2$. So $f$ is one-one.
+
+      Nothing more is forced. With $A = C = \{1\}$, $B = \{1, 2\}$, $f(1) = 1$ and $g \equiv 1$: $g \circ f = I_A$ is one-one, but $g$ is not one-one and $f$ is not onto. (Onto-ness of $g$ holds in this example, but take $C = \{1, 2\}$ with $g \equiv 1$ and it fails.)
+  status: ai-generated
+- id: q0014
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - inverse
+  stem:
+    en: 'Let $\N = \{1, 2, 3, \dots\}$ and $f : \N \to \N$, $f(n) = 2n$. Then $f$ has'
+  options:
+  - en: a right inverse but no left inverse
+  - en: a two-sided inverse
+  - en: a left inverse but no right inverse
+  - en: neither a left nor a right inverse
+  answer: 2
+  explanation:
+    en: |-
+      $f$ is one-one but not onto (odd numbers are missed).
+
+      - Left inverse: $g(m) = m/2$ for even $m$, $g(m) = 1$ for odd $m$ gives $g(f(n)) = n$.
+      - Right inverse $h$ with $f \circ h = I$ would make $f$ onto: $m = f(h(m))$ for every $m$. Impossible for $m = 1$.
+
+      Left inverse $\iff$ injective; right inverse $\iff$ surjective.
+  status: ai-generated
+- id: q0015
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - counting
+  stem:
+    en: 'The number of onto mappings from $\{1, 2, 3, 4\}$ to $\{a, b\}$ is'
+  options:
+  - en: '$16$'
+  - en: '$8$'
+  - en: '$12$'
+  - en: '$14$'
+  answer: 3
+  explanation:
+    en: |-
+      Of the $2^4 = 16$ maps, only the two constant maps miss an element of $\{a, b\}$:
+      $$2^4 - 2 = 14 = 2!\,S(4, 2) = 2 \cdot 7.$$
+      $16$ counts all maps.
+  status: ai-generated
+- id: q0016
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - counting
+  stem:
+    en: 'The number of onto mappings from a set with $5$ elements to a set with $3$ elements is'
+  options:
+  - en: '$25$'
+  - en: '$147$'
+  - en: '$243$'
+  - en: '$150$'
+  answer: 3
+  explanation:
+    en: |-
+      Inclusion–exclusion over the images that are missed:
+      $$3^5 - \binom31 2^5 + \binom32 1^5 = 243 - 96 + 3 = 150.$$
+      Equivalently $3!\,S(5, 3) = 6 \cdot 25$. $25$ counts the partitions into $3$ blocks and forgets to assign them; $147$ stops after two terms.
+  status: ai-generated
+- id: q0017
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - counting
+  - finite-sets
+  stem:
+    en: 'The number of mappings $f : \{1, 2, 3\} \to \{1, 2, 3\}$ that are **not** one-one is'
+  options:
+  - en: '$6$'
+  - en: '$27$'
+  - en: '$21$'
+  - en: '$20$'
+  answer: 2
+  explanation:
+    en: |-
+      There are $3^3 = 27$ maps, of which $3! = 6$ are one-one (bijections). So
+      $$27 - 6 = 21.$$
+      For a finite set mapped to itself, these $21$ maps are also exactly the maps that are not onto.
+  status: ai-generated
+- id: q0018
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - composition
+  stem:
+    en: 'On $A = \R \setminus \{0, 1\}$ let $f(x) = \dfrac{1}{1 - x}$ and $f^n = f \circ f \circ \cdots \circ f$ ($n$ times). Then $f^{2026}(x)$ equals'
+  options:
+  - en: '$\dfrac{1}{1 - x}$'
+  - en: '$\dfrac{x - 1}{x}$'
+  - en: '$x$'
+  - en: '$1 - x$'
+  answer: 0
+  explanation:
+    en: |-
+      Compute the first iterates:
+      $$f^2(x) = \frac{1}{1 - \frac{1}{1-x}} = \frac{x - 1}{x}, \qquad f^3(x) = \frac{1}{1 - \frac{x-1}{x}} = x.$$
+      So $f^3 = I_A$ and $f^n$ depends on $n \bmod 3$. Since $2026 = 3 \cdot 675 + 1$,
+      $$f^{2026} = f = \frac{1}{1 - x}.$$
+      $\frac{x-1}{x}$ is $f^2$ (an off-by-one in the remainder).
+  status: ai-generated
+- id: q0019
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - counting
+  stem:
+    en: 'The number of onto mappings from a set with $6$ elements to a set with $4$ elements is'
+  options:
+  - en: '$1560$'
+  - en: '$65$'
+  - en: '$1564$'
+  - en: '$4096$'
+  answer: 0
+  explanation:
+    en: |-
+      $$4^6 - \binom41 3^6 + \binom42 2^6 - \binom43 1^6 = 4096 - 2916 + 384 - 4 = 1560.$$
+      Check: $4!\,S(6, 4) = 24 \cdot 65 = 1560$.
+
+      $65 = S(6,4)$ forgets the $4!$; $1564$ drops the last inclusion–exclusion term; $4096$ counts all maps.
+  status: ai-generated
+- id: q0020
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - counting
+  stem:
+    en: 'The number of onto mappings $f : \{1, 2, 3, 4\} \to \{1, 2, 3\}$ with $f(1) = 1$ is'
+  options:
+  - en: '$36$'
+  - en: '$12$'
+  - en: '$27$'
+  - en: '$6$'
+  answer: 1
+  explanation:
+    en: |-
+      There are $3^4 - 3 \cdot 2^4 + 3 = 36$ onto maps. Permuting the codomain shows that $f(1)$ takes each value equally often, so $36/3 = 12$ have $f(1) = 1$.
+
+      Direct check: $f(2), f(3), f(4)$ must cover $\{2, 3\}$: $3^3 - 2 \cdot 2^3 + 1 = 12$.
+
+      $27$ counts all maps with $f(1) = 1$, onto or not.
+  status: ai-generated
+- id: q0021
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - composition-properties
+  - inverse
+  stem:
+    en: 'Let $f : A \to B$ and $g : B \to A$ be maps with $g \circ f = I_A$. Then necessarily'
+  options:
+  - en: '$f$ is onto and $g$ is one-one'
+  - en: '$f$ and $g$ are both bijections'
+  - en: '$f$ is a bijection and $g = f^{-1}$'
+  - en: '$f$ is one-one and $g$ is onto'
+  answer: 3
+  explanation:
+    en: |-
+      $g \circ f = I_A$ is a bijection. The composite being one-one forces the **first** map $f$ to be one-one; being onto forces the **last** map $g$ to be onto.
+
+      They need not be bijections: $A = \{1\}$, $B = \{1, 2\}$, $f(1) = 1$, $g \equiv 1$ gives $g \circ f = I_A$, yet $f$ is not onto and $g$ is not one-one. So $g$ is only a **left inverse** of $f$.
+  status: ai-generated
+- id: q0022
+  type: statements
+  difficulty: 2
+  exams: *id001
+  refs:
+  - definitions
+  stem:
+    en: 'Let $f : X \to Y$ be a map, $S_1, S_2 \subseteq X$ and $T_1, T_2, T \subseteq Y$. Consider:'
+  statements:
+  - en: '$f^{-1}(T_1 \cap T_2) = f^{-1}(T_1) \cap f^{-1}(T_2)$ for every map $f$.'
+  - en: '$f(S_1 \cap S_2) = f(S_1) \cap f(S_2)$ for every map $f$.'
+  - en: '$f(f^{-1}(T)) = T$ for every $T \subseteq Y$ if and only if $f$ is onto.'
+  question:
+    en: Which of the statements given above is/are correct?
+  options:
+  - en: '1, 2 and 3'
+  - en: 1 only
+  - en: 1 and 3 only
+  - en: 2 and 3 only
+  answer: 2
+  explanation:
+    en: |-
+      1. True: $x \in f^{-1}(T_1 \cap T_2) \iff f(x) \in T_1$ and $f(x) \in T_2$.
+      2. False: only $\subseteq$ holds. With $f(x) = x^2$, $S_1 = \{-1\}$, $S_2 = \{1\}$: $f(S_1 \cap S_2) = \varnothing \ne \{1\} = f(S_1) \cap f(S_2)$. Equality for all sets needs $f$ one-one.
+      3. True: always $f(f^{-1}(T)) = T \cap f(X)$, which is $T$ for every $T$ iff $f(X) = Y$.
+  status: ai-generated
+- id: q0023
+  type: statements
+  difficulty: 3
+  exams: *id001
+  refs:
+  - composition-properties
+  stem:
+    en: 'Let $f : A \to B$ and $g : B \to C$ be maps. Consider:'
+  statements:
+  - en: 'If $g \circ f$ is onto, then $g$ is onto.'
+  - en: 'If $g \circ f$ is one-one and $f$ is onto, then $g$ is one-one.'
+  - en: 'If $g \circ f$ is a bijection, then $f$ is a bijection.'
+  question:
+    en: Which of the statements given above is/are correct?
+  options:
+  - en: 1 and 2 only
+  - en: '1, 2 and 3'
+  - en: 1 only
+  - en: 2 and 3 only
+  answer: 0
+  explanation:
+    en: |-
+      1. True: each $c = g(f(a))$ is a value of $g$.
+      2. True: let $g(b_1) = g(b_2)$. As $f$ is onto, $b_i = f(a_i)$, so $(g \circ f)(a_1) = (g \circ f)(a_2)$, hence $a_1 = a_2$ and $b_1 = b_2$.
+      3. False: $A = C = \{1\}$, $B = \{1, 2\}$, $f(1) = 1$, $g \equiv 1$. Then $g \circ f = I_A$ is a bijection, but $f$ is not onto. Only "$f$ one-one, $g$ onto" follows.
+  status: ai-generated
+- id: q0024
+  type: match
+  difficulty: 2
+  exams: *id001
+  refs:
+  - counting
+  stem:
+    en: 'Let $\lvert A\rvert = 3$ and $\lvert B\rvert = 4$. Match each set of maps in List I with its size in List II.'
+  left:
+  - en: 'all maps $A \to B$'
+  - en: 'one-one maps $A \to B$'
+  - en: 'onto maps $B \to A$'
+  - en: 'bijections $A \to A$'
+  right:
+  - en: '$6$'
+  - en: '$24$'
+  - en: '$36$'
+  - en: '$64$'
+  options:
+  - en: 'A-4, B-3, C-2, D-1'
+  - en: 'A-3, B-2, C-4, D-1'
+  - en: 'A-4, B-2, C-1, D-3'
+  - en: 'A-4, B-2, C-3, D-1'
+  answer: 3
+  explanation:
+    en: |-
+      - A: $4^3 = 64$.
+      - B: $4 \cdot 3 \cdot 2 = 24$.
+      - C: $3^4 - 3 \cdot 2^4 + 3 \cdot 1^4 = 81 - 48 + 3 = 36$.
+      - D: $3! = 6$.
+  status: ai-generated
+- id: q0025
+  type: match
+  difficulty: 3
+  exams: *id001
+  refs:
+  - injective-surjective
+  - finite-sets
+  stem:
+    en: 'Match each map in List I with its property in List II. Here $\N = \{1, 2, 3, \dots\}$.'
+  left:
+  - en: '$f : \N \to \N$, $f(n) = \lceil n/2 \rceil$'
+  - en: '$f : \Z \to \Z$, $f(n) = 2n + 1$'
+  - en: '$f : \Q \to \Q$, $f(x) = 2x + 1$'
+  - en: '$f : \R \to \R$, $f(x) = x^2 - 2x$'
+  right:
+  - en: one-one but not onto
+  - en: onto but not one-one
+  - en: bijective
+  - en: neither one-one nor onto
+  options:
+  - en: 'A-1, B-2, C-3, D-4'
+  - en: 'A-2, B-1, C-3, D-4'
+  - en: 'A-2, B-3, C-1, D-4'
+  - en: 'A-3, B-1, C-2, D-4'
+  answer: 1
+  explanation:
+    en: |-
+      - A: $f(1) = f(2) = 1$, but $f(2m) = m$ hits every $m$: onto, not one-one.
+      - B: $2m + 1 = 2n + 1 \Rightarrow m = n$, but the values are all odd: one-one, not onto.
+      - C: the same formula on $\Q$ is onto, since $x = \frac{y - 1}{2} \in \Q$: bijective.
+      - D: $f(0) = f(2) = 0$, and $x^2 - 2x = (x - 1)^2 - 1 \ge -1$ misses $-2$: neither.
+
+      B and C differ only in the domain: the classic trap.
+  status: ai-generated
+- id: q0026
+  type: assertion-reason
+  difficulty: 1
+  exams: *id001
+  refs:
+  - inverse
+  assertion:
+    en: 'The map $f : \R \to \R$, $f(x) = 2x + 3$, has an inverse map.'
+  reason:
+    en: A map has an inverse if and only if it is a bijection.
+  answer: 0
+  explanation:
+    en: 'R is the standard theorem. A is true because $f$ is a bijection: $2a + 3 = 2b + 3 \Rightarrow a = b$, and $y = 2x + 3$ gives $x = \frac{y - 3}{2} \in \R$. So R explains A, and $f^{-1}(x) = \frac{x - 3}{2}$.'
+  status: ai-generated
+- id: q0027
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - inverse
+  assertion:
+    en: 'The map $f : \Z \to \Z$, $f(n) = 2n$, has a right inverse.'
+  reason:
+    en: A map with non-empty domain has a left inverse if and only if it is one-one.
+  answer: 3
+  explanation:
+    en: |-
+      A is false: a right inverse $h$ with $f \circ h = I_\Z$ would make $f$ onto, but $1 \ne 2h(1)$ for every $h(1)\in\Z$.
+
+      R is true (send each $f(a)$ back to $a$ and the rest anywhere). Here $f$ is one-one, so it has a **left** inverse; it has no right inverse.
+  status: ai-generated
+- id: q0028
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - composition
+  assertion:
+    en: 'For maps $f : A \to B$, $g : B \to C$, $h : C \to D$, $h \circ (g \circ f) = (h \circ g) \circ f$.'
+  reason:
+    en: Composition of maps is commutative.
+  answer: 2
+  explanation:
+    en: |-
+      A is true: both sides map $A \to D$ and send $a$ to $h(g(f(a)))$, so composition is associative.
+
+      R is false: with $f(x) = x + 1$ and $g(x) = x^2$ on $\R$, $(g \circ f)(x) = (x+1)^2$ but $(f \circ g)(x) = x^2 + 1$.
+  status: ai-generated
+- id: q0029
+  type: assertion-reason
+  difficulty: 3
+  exams: *id001
+  refs:
+  - finite-sets
+  assertion:
+    en: 'Every one-one map from $\{1, 2, \dots, n\}$ to itself is onto.'
+  reason:
+    en: 'There is a one-one map from $\N$ to itself that is not onto.'
+  answer: 1
+  explanation:
+    en: |-
+      A is true: an injective $f$ has $n$ distinct values in an $n$-element set, so it hits all of them.
+
+      R is true: $n \mapsto n + 1$ on $\N = \{1, 2, \dots\}$ misses $1$.
+
+      R does not explain A. It shows the opposite behaviour of infinite sets; the reason for A is counting (the pigeonhole principle).
+  status: ai-generated
+- id: q0030
+  type: assertion-reason
+  difficulty: 3
+  exams: *id001
+  refs:
+  - inverse
+  - finite-sets
+  assertion:
+    en: 'For a set $X$, the map $c : \mathcal{P}(X) \to \mathcal{P}(X)$, $c(S) = X \setminus S$, is a bijection.'
+  reason:
+    en: '$c \circ c$ is the identity map of $\mathcal{P}(X)$.'
+  answer: 0
+  explanation:
+    en: |-
+      R is true: $X \setminus (X \setminus S) = S$.
+
+      A map with $c \circ c = I$ has $c$ as a two-sided inverse of itself, so it is a bijection with $c^{-1} = c$. So A is true and R is exactly the reason.
+  status: ai-generated

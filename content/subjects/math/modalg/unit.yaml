@@ -1,0 +1,13 @@
+id: math.modalg
+subject: math
+title: { en: Modern Algebra }
+order: 8
+# Planned topics: docs/SYLLABUS.md (Block 6). Only written topics are listed.
+topics:
+  - math.modalg.sets-relations
+  - math.modalg.mappings
+  - math.modalg.groups
+  - math.modalg.subgroups-lagrange
+  - math.modalg.cyclic-permutation-groups
+  - math.modalg.normal-homomorphism
+  - math.modalg.rings-fields

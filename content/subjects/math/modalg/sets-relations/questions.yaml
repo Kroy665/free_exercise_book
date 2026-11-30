@@ -1,0 +1,668 @@
+- id: q0001
+  type: single
+  difficulty: 1
+  exams: &id001
+  - slst-0910
+  - slst-1112
+  refs:
+  - set-algebra
+  stem:
+    en: 'Let $U = \{1, 2, 3, 4, 5, 6\}$, $A = \{1, 2, 3, 4\}$ and $B = \{3, 4, 5\}$. Then $(A \cup B)''$ equals'
+  options:
+  - en: '$\{1, 2, 5, 6\}$'
+  - en: '$\{5, 6\}$'
+  - en: '$\{6\}$'
+  - en: '$\{1, 2, 6\}$'
+  answer: 2
+  explanation:
+    en: |-
+      $A \cup B = \{1, 2, 3, 4, 5\}$, so $(A \cup B)' = \{6\}$.
+
+      Check with De Morgan: $A' = \{5, 6\}$, $B' = \{1, 2, 6\}$, and
+      $$A' \cap B' = \{6\}.$$
+      $\{1, 2, 5, 6\} = A' \cup B' = (A \cap B)'$ is the other De Morgan law: it uses the wrong operation. $\{5, 6\}$ and $\{1, 2, 6\}$ are just $A'$ and $B'$.
+  status: ai-generated
+- id: q0002
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - set-algebra
+  stem:
+    en: 'Of $100$ students, $45$ study Algebra, $40$ Analysis and $35$ Geometry; $15$ study Algebra and Analysis, $12$ Analysis and Geometry, $10$ Algebra and Geometry, and $5$ study all three. How many study none of the three?'
+  options:
+  - en: '$17$'
+  - en: '$7$'
+  - en: '$12$'
+  - en: '$22$'
+  answer: 2
+  explanation:
+    en: |-
+      Inclusion–exclusion:
+      $$|A \cup B \cup C| = (45 + 40 + 35) - (15 + 12 + 10) + 5 = 120 - 37 + 5 = 88.$$
+      So $100 - 88 = 12$ study none.
+
+      $17$ forgets to add back the triple intersection ($120 - 37 = 83$). $7$ adds it twice.
+  status: ai-generated
+- id: q0003
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - set-algebra
+  stem:
+    en: 'For sets $A$ and $B$, $\mathcal P(A) \cup \mathcal P(B) = \mathcal P(A \cup B)$ holds if and only if'
+  options:
+  - en: '$A \subseteq B$ or $B \subseteq A$'
+  - en: '$A \cap B = \varnothing$'
+  - en: '$A = B$'
+  - en: 'always (for all $A, B$)'
+  answer: 0
+  explanation:
+    en: |-
+      Always $\mathcal P(A) \cup \mathcal P(B) \subseteq \mathcal P(A \cup B)$. The question is whether $A \cup B$ itself is a subset of $A$ or of $B$:
+
+      - If $A \subseteq B$, then $A \cup B = B$ and both sides equal $\mathcal P(B)$.
+      - If neither contains the other, pick $a \in A \setminus B$ and $b \in B \setminus A$. Then $\{a, b\} \in \mathcal P(A \cup B)$, but it is in neither $\mathcal P(A)$ nor $\mathcal P(B)$.
+
+      "$A = B$" is sufficient but not necessary. "Always" fails for $A = \{1\}$, $B = \{2\}$. Disjointness is the worst case, not the condition. (Contrast: $\mathcal P(A \cap B) = \mathcal P(A) \cap \mathcal P(B)$ always.)
+  status: ai-generated
+- id: q0004
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - symmetric-difference
+  stem:
+    en: 'If $A = \{1, 2, 3, 4\}$ and $B = \{3, 4, 5, 6\}$, then $A \,\Delta\, B$ is'
+  options:
+  - en: '$\{3, 4\}$'
+  - en: '$\{1, 2\}$'
+  - en: '$\{1, 2, 5, 6\}$'
+  - en: '$\{1, 2, 3, 4, 5, 6\}$'
+  answer: 2
+  explanation:
+    en: |-
+      $A \,\Delta\, B$ is the set of elements in exactly one of the sets:
+      $$A \,\Delta\, B = (A \cup B) \setminus (A \cap B) = \{1, \ldots, 6\} \setminus \{3, 4\} = \{1, 2, 5, 6\}.$$
+      $\{3, 4\}$ is $A \cap B$, $\{1, 2\}$ is only $A \setminus B$, and $\{1, \ldots, 6\}$ is $A \cup B$.
+  status: ai-generated
+- id: q0005
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - symmetric-difference
+  stem:
+    en: 'If $|A| = 10$, $|B| = 15$ and $|A \cap B| = 4$, then $|A \,\Delta\, B|$ equals'
+  options:
+  - en: '$21$'
+  - en: '$17$'
+  - en: '$25$'
+  - en: '$13$'
+  answer: 1
+  explanation:
+    en: |-
+      Elements of $A \cap B$ are counted in both $|A|$ and $|B|$, and must be removed from both:
+      $$|A \,\Delta\, B| = |A| + |B| - 2|A \cap B| = 25 - 8 = 17.$$
+      $21 = |A \cup B|$ removes the common part only once. Check: $|A \setminus B| = 6$ and $|B \setminus A| = 11$, so the total is $17$.
+  status: ai-generated
+- id: q0006
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - symmetric-difference
+  stem:
+    en: 'Which of the following is **not** an identity for all sets $A, B, C$ in a universal set $U$?'
+  options:
+  - en: '$A \cap (B \,\Delta\, C) = (A \cap B) \,\Delta\, (A \cap C)$'
+  - en: '$A \,\Delta\, (B \,\Delta\, C) = (A \,\Delta\, B) \,\Delta\, C$'
+  - en: '$A \,\Delta\, A'' = U$'
+  - en: '$A \cup (B \,\Delta\, C) = (A \cup B) \,\Delta\, (A \cup C)$'
+  answer: 3
+  explanation:
+    en: |-
+      Union does **not** distribute over $\Delta$. Take $A = \{1\}$, $B = C = \varnothing$:
+      $$A \cup (B \,\Delta\, C) = \{1\}, \qquad (A \cup B) \,\Delta\, (A \cup C) = \{1\} \,\Delta\, \{1\} = \varnothing.$$
+      The right side never contains an element of $A$.
+
+      The others hold. Intersection distributes over $\Delta$. $\Delta$ is associative (both sides are the elements in an odd number of the sets). $A$ and $A'$ are disjoint with union $U$, so $A \,\Delta\, A' = U$.
+  status: ai-generated
+- id: q0007
+  type: assertion-reason
+  difficulty: 3
+  exams: *id001
+  refs:
+  - symmetric-difference
+  assertion:
+    en: 'For subsets $A, B, C$ of a set $X$, if $A \,\Delta\, B = A \,\Delta\, C$, then $B = C$.'
+  reason:
+    en: '$\Delta$ is associative on $\mathcal P(X)$, $A \,\Delta\, \varnothing = A$, and $A \,\Delta\, A = \varnothing$ for every $A \subseteq X$.'
+  answer: 0
+  explanation:
+    en: |-
+      Both are true. The reason gives exactly the cancellation argument: apply $A \,\Delta$ to both sides and use associativity:
+      $$B = \varnothing \,\Delta\, B = (A \,\Delta\, A) \,\Delta\, B = A \,\Delta\, (A \,\Delta\, B) = A \,\Delta\, (A \,\Delta\, C) = C.$$
+      So R explains A. (In group language, $(\mathcal P(X), \Delta)$ is a group in which every element is its own inverse, and groups have cancellation.) Contrast: $A \cup B = A \cup C$ does **not** imply $B = C$.
+  status: ai-generated
+- id: q0008
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - cartesian-product
+  stem:
+    en: 'If $|A| = 3$ and $|B| = 4$, the number of relations from $A$ to $B$ is'
+  options:
+  - en: '$4096$'
+  - en: '$64$'
+  - en: '$128$'
+  - en: '$12$'
+  answer: 0
+  explanation:
+    en: |-
+      A relation from $A$ to $B$ is any subset of $A \times B$, and $|A \times B| = 12$. So there are
+      $$2^{12} = 4096$$
+      relations.
+
+      $12$ counts the ordered pairs, not the subsets. $64 = 4^3$ counts the **maps** $A \to B$, which are special relations.
+  status: ai-generated
+- id: q0009
+  type: statements
+  difficulty: 2
+  exams: *id001
+  refs:
+  - cartesian-product
+  stem:
+    en: 'Consider the following statements about arbitrary sets $A, B, C, D$:'
+  statements:
+  - en: '$A \times (B \cup C) = (A \times B) \cup (A \times C)$.'
+  - en: '$(A \times B) \cup (C \times D) = (A \cup C) \times (B \cup D)$.'
+  - en: 'If $A$ and $B$ are non-empty and $A \times B = B \times A$, then $A = B$.'
+  question:
+    en: Which of the statements given above is/are correct?
+  options:
+  - en: 1 and 2 only
+  - en: 2 and 3 only
+  - en: '1, 2 and 3'
+  - en: 1 and 3 only
+  answer: 3
+  explanation:
+    en: |-
+      1. **True:** $(a, x)$ with $x \in B \cup C$ lies in $A \times B$ or in $A \times C$.
+
+      2. **False:** only $\subseteq$ holds. With $A = B = \{1\}$ and $C = D = \{2\}$, the left side is $\{(1,1), (2,2)\}$, but the right side also contains $(1, 2)$ and $(2, 1)$.
+
+      3. **True:** take $a \in A$ and $b \in B$. Then $(a, b) \in B \times A$, so $a \in B$; hence $A \subseteq B$, and similarly $B \subseteq A$. Non-emptiness matters: $\varnothing \times \{1\} = \{1\} \times \varnothing$.
+  status: ai-generated
+- id: q0010
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - cartesian-product
+  stem:
+    en: 'On $\N = \{1, 2, 3, \ldots\}$, let $R = \{(x, y) : 2x + y = 10\}$. The domain of $R$ is'
+  options:
+  - en: '$\{2, 4, 6, 8\}$'
+  - en: '$\{1, 2, 3, 4, 5\}$'
+  - en: '$\{0, 1, 2, 3, 4, 5\}$'
+  - en: '$\{1, 2, 3, 4\}$'
+  answer: 3
+  explanation:
+    en: |-
+      We need $y = 10 - 2x \ge 1$, so $x \le 4$:
+      $$R = \{(1, 8), (2, 6), (3, 4), (4, 2)\}.$$
+      The domain (the first coordinates) is $\{1, 2, 3, 4\}$.
+
+      $\{2, 4, 6, 8\}$ is the range. Including $x = 5$ gives $y = 0 \notin \N$, and $0$ itself is not in $\N$ here.
+  status: ai-generated
+- id: q0011
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - cartesian-product
+  stem:
+    en: 'On $\{1, 2, 3\}$, let $R = \{(1,2), (2,3), (3,1), (1,3)\}$. Then $R \circ R = \{(a, c) : (a, b), (b, c) \in R \text{ for some } b\}$ is'
+  options:
+  - en: '$\{(1,1), (1,3), (2,1), (3,2), (3,3)\}$'
+  - en: '$\{(1,3), (2,1), (3,2)\}$'
+  - en: '$\{(1,1), (1,3), (2,1), (3,2)\}$'
+  - en: '$\{(1,1), (2,2), (3,3)\}$'
+  answer: 0
+  explanation:
+    en: |-
+      List every two-step path $a \to b \to c$:
+      $$1 \to 2 \to 3,\quad 1 \to 3 \to 1,\quad 2 \to 3 \to 1,\quad 3 \to 1 \to 2,\quad 3 \to 1 \to 3.$$
+      So $R \circ R = \{(1,3), (1,1), (2,1), (3,2), (3,3)\}$.
+
+      $\{(1,3), (2,1), (3,2)\}$ forgets the paths through the extra pair $(1, 3)$. Note that $(2, 1) \in R \circ R$ but $(2,1) \notin R$, so $R \circ R \not\subseteq R$ and $R$ is not transitive.
+  status: ai-generated
+- id: q0012
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - relation-properties
+  stem:
+    en: 'The number of reflexive relations on a set with $4$ elements is'
+  options:
+  - en: '$65536$'
+  - en: '$4096$'
+  - en: '$1024$'
+  - en: '$16$'
+  answer: 1
+  explanation:
+    en: |-
+      A reflexive relation must contain all $4$ diagonal pairs. Each of the other $16 - 4 = 12$ ordered pairs is free, so there are
+      $$2^{n(n-1)} = 2^{12} = 4096$$
+      reflexive relations.
+
+      $65536 = 2^{16}$ counts all relations. $1024 = 2^{10}$ counts the symmetric ones.
+  status: ai-generated
+- id: q0013
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - relation-properties
+  stem:
+    en: 'On $\Z$, define $a \,R\, b \iff \lvert a - b\rvert \le 1$. Then $R$ is'
+  options:
+  - en: an equivalence relation
+  - en: reflexive and transitive but not symmetric
+  - en: symmetric and transitive but not reflexive
+  - en: reflexive and symmetric but not transitive
+  answer: 3
+  explanation:
+    en: |-
+      - Reflexive: $|a - a| = 0 \le 1$.
+      - Symmetric: $|a - b| = |b - a|$.
+      - **Not transitive:** $0 \,R\, 1$ and $1 \,R\, 2$, but $|0 - 2| = 2 > 1$.
+
+      So it is not an equivalence relation: "closeness" relations are the standard non-transitive example.
+  status: ai-generated
+- id: q0014
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - relation-properties
+  assertion:
+    en: Every symmetric and transitive relation on a non-empty set is reflexive.
+  reason:
+    en: 'If $R$ is symmetric and transitive and $a \,R\, b$, then $b \,R\, a$, and hence $a \,R\, a$.'
+  answer: 3
+  explanation:
+    en: |-
+      **R is true:** from $a \,R\, b$ and $b \,R\, a$, transitivity gives $a \,R\, a$.
+
+      **A is false:** the argument needs, for each $a$, some $b$ with $a \,R\, b$. The empty relation on $\{1\}$ is symmetric and transitive (vacuously), but $(1, 1) \notin R$. Likewise, $\{(1,1)\}$ on $\{1, 2\}$ is not reflexive.
+
+      So A is false and R is true.
+  status: ai-generated
+- id: q0015
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - relation-properties
+  stem:
+    en: 'The number of antisymmetric relations on a set with $3$ elements is'
+  options:
+  - en: '$64$'
+  - en: '$216$'
+  - en: '$27$'
+  - en: '$512$'
+  answer: 1
+  explanation:
+    en: |-
+      The $3$ diagonal pairs are free: $2^3$ ways. For each of the $3$ unordered pairs $\{a, b\}$ with $a \ne b$ there are $3$ allowed choices: neither, $(a, b)$ only, or $(b, a)$ only. So
+      $$2^3 \cdot 3^3 = 216.$$
+      $27 = 3^3$ forbids the diagonal, which counts the asymmetric relations. $64 = 2^3 \cdot 2^3$ wrongly allows only two choices per pair.
+  status: ai-generated
+- id: q0016
+  type: match
+  difficulty: 3
+  exams: *id001
+  refs:
+  - relation-properties
+  - equivalence
+  - partial-order
+  stem:
+    en: 'Let $A = \{1, 2, 3\}$. Match each kind of relation on $A$ with the number of such relations.'
+  left:
+  - en: 'A. all relations on $A$'
+  - en: B. relations that are reflexive and symmetric
+  - en: C. equivalence relations
+  - en: D. partial orders
+  right:
+  - en: '1. $19$'
+  - en: '2. $512$'
+  - en: '3. $5$'
+  - en: '4. $8$'
+  options:
+  - en: 'A-2, B-3, C-4, D-1'
+  - en: 'A-2, B-4, C-3, D-1'
+  - en: 'A-1, B-4, C-3, D-2'
+  - en: 'A-2, B-4, C-1, D-3'
+  answer: 1
+  explanation:
+    en: |-
+      - **A:** $2^{9} = 512$.
+      - **B:** the diagonal is forced, and each of the $3$ off-diagonal pairs $\{(a,b), (b,a)\}$ is in or out together: $2^3 = 8$.
+      - **C:** equivalence relations correspond to partitions of $A$: $\{123\}$, $\{1\}\{23\}$, $\{2\}\{13\}$, $\{3\}\{12\}$, $\{1\}\{2\}\{3\}$. That is $B_3 = 5$.
+      - **D:** $1$ (the diagonal) $+\ 6$ (one comparable pair) $+\ 6$ (total orders) $+\ 3$ (one element below both others) $+\ 3$ (one element above both others) $= 19$.
+
+      Key: A-2, B-4, C-3, D-1.
+  status: ai-generated
+- id: q0017
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - equivalence
+  stem:
+    en: 'The number of equivalence relations on the set $\{1, 2, 3, 4\}$ is'
+  options:
+  - en: '$16$'
+  - en: '$15$'
+  - en: '$14$'
+  - en: '$52$'
+  answer: 1
+  explanation:
+    en: |-
+      Equivalence relations correspond to partitions, so we count partitions of a 4-set by block sizes:
+      $$\underbrace{1}_{4} + \underbrace{4}_{3+1} + \underbrace{3}_{2+2} + \underbrace{6}_{2+1+1} + \underbrace{1}_{1+1+1+1} = 15 = B_4.$$
+      $52 = B_5$ is for a 5-element set. $14$ usually comes from forgetting one of the extreme partitions.
+  status: ai-generated
+- id: q0018
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - equivalence
+  stem:
+    en: 'An equivalence relation on $\{1, 2, 3, 4, 5, 6\}$ has the classes $\{1, 2, 3\}$, $\{4, 5\}$ and $\{6\}$. The number of ordered pairs in the relation is'
+  options:
+  - en: '$14$'
+  - en: '$10$'
+  - en: '$8$'
+  - en: '$36$'
+  answer: 0
+  explanation:
+    en: |-
+      Inside a class of size $k$, every ordered pair is related, which gives $k^2$ pairs. So
+      $$3^2 + 2^2 + 1^2 = 14.$$
+      $10$ counts unordered pairs including the diagonal. $8$ counts only the off-diagonal ordered pairs. $36$ is all of $A \times A$.
+  status: ai-generated
+- id: q0019
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - equivalence
+  stem:
+    en: 'The smallest equivalence relation on $\{1, 2, 3, 4, 5\}$ containing $(1, 2)$ and $(2, 3)$ has how many ordered pairs?'
+  options:
+  - en: '$9$'
+  - en: '$7$'
+  - en: '$11$'
+  - en: '$13$'
+  answer: 2
+  explanation:
+    en: |-
+      Transitivity forces $1, 2, 3$ into a single block. The partition is $\{1, 2, 3\}, \{4\}, \{5\}$, so the number of pairs is
+      $$3^2 + 1 + 1 = 11.$$
+      $9$ is the reflexive–symmetric closure: $5$ diagonal pairs plus $(1,2), (2,1), (2,3), (3,2)$. It lacks $(1,3)$ and $(3,1)$, so it is not transitive.
+  status: ai-generated
+- id: q0020
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - equivalence
+  stem:
+    en: 'The number of equivalence relations on a $5$-element set having **exactly two** equivalence classes is'
+  options:
+  - en: '$15$'
+  - en: '$30$'
+  - en: '$16$'
+  - en: '$10$'
+  answer: 0
+  explanation:
+    en: |-
+      This is the number of partitions into $2$ blocks, $S(5, 2) = 2^{5-1} - 1 = 15$. By block sizes:
+      $$\binom51 + \binom52 = 5 + 10 = 15 \quad (\text{sizes } 4{+}1 \text{ and } 3{+}2).$$
+      $30 = 2^5 - 2$ counts **ordered** pairs of blocks, so each partition is counted twice. $10 = \binom52$ misses the $4 + 1$ splits.
+  status: ai-generated
+- id: q0021
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - equivalence
+  assertion:
+    en: 'The intersection of two equivalence relations on a set $A$ is an equivalence relation on $A$.'
+  reason:
+    en: 'The union of two equivalence relations on a set $A$ is an equivalence relation on $A$.'
+  answer: 2
+  explanation:
+    en: |-
+      **A is true:** the diagonal lies in both relations, so it lies in the intersection. Symmetry and transitivity are checked inside each relation separately.
+
+      **R is false:** on $\{1, 2, 3\}$, take the equivalence relations with partitions $\{1,2\}\{3\}$ and $\{1\}\{2,3\}$. Their union contains $(1, 2)$ and $(2, 3)$ but not $(1, 3)$, so it is not transitive.
+  status: ai-generated
+- id: q0022
+  type: assertion-reason
+  difficulty: 1
+  exams: *id001
+  refs:
+  - equivalence
+  - congruence
+  assertion:
+    en: 'The relation $a \,R\, b \iff 5 \mid (a - b)$ is an equivalence relation on $\Z$.'
+  reason:
+    en: Every equivalence relation on a set partitions it into pairwise disjoint classes.
+  answer: 1
+  explanation:
+    en: |-
+      **A is true:**
+      - $5 \mid 0$ (reflexive);
+      - $5 \mid (a - b) \Rightarrow 5 \mid (b - a)$ (symmetric);
+      - $a - c = (a - b) + (b - c)$ (transitive).
+
+      **R is true:** it is the fundamental theorem on equivalence classes.
+
+      But R does not explain A. R is a **consequence** of being an equivalence relation; A is proved by checking the three properties. So the answer is: both true, R not the explanation.
+  status: ai-generated
+- id: q0023
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - congruence
+  stem:
+    en: 'Modulo $7$, which of the following integers lies in the same congruence class as $-23$?'
+  options:
+  - en: '$23$'
+  - en: '$47$'
+  - en: '$2$'
+  - en: '$16$'
+  answer: 1
+  explanation:
+    en: |-
+      By the division algorithm, $-23 = 7(-4) + 5$, so $-23 \in [5]$. Also $47 = 7 \cdot 6 + 5 \in [5]$. Check:
+      $$47 - (-23) = 70 = 7 \cdot 10.$$
+      $2$ is the sign slip: $-23 \equiv -2 \equiv 5$, not $2$. $23$ and $16$ are both in $[2]$.
+  status: ai-generated
+- id: q0024
+  type: single
+  difficulty: 1
+  exams: *id001
+  refs:
+  - congruence
+  stem:
+    en: 'How many integers in $\{1, 2, \ldots, 100\}$ belong to the congruence class $[3]$ modulo $7$?'
+  options:
+  - en: '$14$'
+  - en: '$15$'
+  - en: '$13$'
+  - en: '$7$'
+  answer: 0
+  explanation:
+    en: |-
+      The members are $3, 10, 17, \ldots$, i.e. $3 + 7k$. The largest one $\le 100$ is $94$ (since $101 > 100$). So the count is
+      $$\frac{94 - 3}{7} + 1 = 14.$$
+      $13$ is the off-by-one error of forgetting the "$+1$". $15$ wrongly includes $101$.
+  status: ai-generated
+- id: q0025
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - congruence
+  stem:
+    en: 'On $\Z$, define $a \,R\, b \iff 3 \mid (a + 2b)$. Then $R$ is'
+  options:
+  - en: symmetric but not reflexive
+  - en: reflexive and symmetric but not transitive
+  - en: an equivalence relation with infinitely many equivalence classes
+  - en: 'an equivalence relation with exactly $3$ equivalence classes'
+  answer: 3
+  explanation:
+    en: |-
+      Rewrite the condition:
+      $$a + 2b = (a - b) + 3b,$$
+      so $3 \mid (a + 2b) \iff 3 \mid (a - b) \iff a \equiv b \pmod 3$.
+
+      So $R$ **is** congruence modulo $3$: an equivalence relation with classes $[0], [1], [2]$.
+
+      "Symmetric but not reflexive" is true of $3 \mid (a + b)$, which fails at $a = b = 1$. Here $a + 2a = 3a$ is always divisible by $3$.
+  status: ai-generated
+- id: q0026
+  type: assertion-reason
+  difficulty: 2
+  exams: *id001
+  refs:
+  - congruence
+  assertion:
+    en: 'If $2a \equiv 2b \pmod 6$, then $a \equiv b \pmod 6$.'
+  reason:
+    en: 'If $a \equiv b \pmod n$ and $c \equiv d \pmod n$, then $ac \equiv bd \pmod n$.'
+  answer: 3
+  explanation:
+    en: |-
+      **A is false:** $a = 0$, $b = 3$ gives $2a = 0 \equiv 6 = 2b \pmod 6$, but $0 \not\equiv 3 \pmod 6$. Cancelling $2$ is allowed only modulo $6/\gcd(2, 6) = 3$.
+
+      **R is true:** congruence is compatible with multiplication, since $ac - bd = a(c - d) + d(a - b)$.
+
+      Multiplying congruences is always valid; cancelling is not. So A is false and R is true.
+  status: ai-generated
+- id: q0027
+  type: statements
+  difficulty: 2
+  exams: *id001
+  refs:
+  - congruence
+  stem:
+    en: 'Let $n \ge 2$. Consider the following statements:'
+  statements:
+  - en: 'The congruence classes modulo $n$ form a partition of $\Z$ into exactly $n$ classes.'
+  - en: 'If $a \equiv b \pmod n$ and $c \equiv d \pmod n$, then $a + c \equiv b + d \pmod n$.'
+  - en: 'If $ac \equiv bc \pmod n$ and $c \not\equiv 0 \pmod n$, then $a \equiv b \pmod n$.'
+  question:
+    en: Which of the statements given above is/are correct?
+  options:
+  - en: '1, 2 and 3'
+  - en: 2 and 3 only
+  - en: 1 and 3 only
+  - en: 1 and 2 only
+  answer: 3
+  explanation:
+    en: |-
+      1. **True:** by the division algorithm, every integer is in exactly one of $[0], [1], \ldots, [n-1]$.
+
+      2. **True:** $(a + c) - (b + d) = (a - b) + (c - d)$.
+
+      3. **False** in general: $3 \cdot 2 \equiv 1 \cdot 2 \pmod 4$ (since $6 - 2 = 4$), yet $3 \not\equiv 1 \pmod 4$. Cancellation needs $\gcd(c, n) = 1$.
+  status: ai-generated
+- id: q0028
+  type: single
+  difficulty: 2
+  exams: *id001
+  refs:
+  - partial-order
+  stem:
+    en: Which of the following relations is a partial order?
+  options:
+  - en: 'divisibility $a \mid b$ on $\Z \setminus \{0\}$'
+  - en: '$a < b$ on $\R$'
+  - en: 'divisibility $a \mid b$ on $\N = \{1, 2, 3, \ldots\}$'
+  - en: '$a \,R\, b \iff a \le b + 1$ on $\Z$'
+  answer: 2
+  explanation:
+    en: |-
+      A partial order must be reflexive, antisymmetric and transitive.
+
+      - $\mid$ on $\N$: $a \mid a$; $a \mid b$ and $b \mid a$ give $a = b$ for positive integers; and $\mid$ is transitive. **A partial order.**
+      - $\mid$ on $\Z \setminus \{0\}$: $2 \mid -2$ and $-2 \mid 2$, but $2 \ne -2$. Not antisymmetric.
+      - $<$ on $\R$: not reflexive (it is a strict order).
+      - $a \le b + 1$: $1 \,R\, 2$ and $2 \,R\, 1$. Not antisymmetric (and not transitive: $2 \,R\, 1$, $1 \,R\, 0$, but not $2 \,R\, 0$).
+  status: ai-generated
+- id: q0029
+  type: single
+  difficulty: 3
+  exams: *id001
+  refs:
+  - partial-order
+  stem:
+    en: 'Consider $S = \{2, 3, 4, 6, 8, 12\}$ partially ordered by divisibility. Which statement is true?'
+  options:
+  - en: '$8$ and $12$ are maximal elements, and $S$ has no greatest element'
+  - en: '$12$ is the greatest element of $S$'
+  - en: '$2$ is the least element of $S$'
+  - en: '$S$ has exactly one maximal element and exactly one minimal element'
+  answer: 0
+  explanation:
+    en: |-
+      - **Maximal:** nothing in $S$ is a proper multiple of $8$ or of $12$, so both are maximal. Since $8 \nmid 12$, $12$ is not greatest, and there is **no greatest element**.
+      - **Minimal:** $2$ and $3$ (nothing else in $S$ divides them). Since $2 \nmid 3$, there is no least element.
+
+      "$12$ is greatest" is the trap of taking the largest number. A greatest element must lie above **every** element.
+  status: ai-generated
+- id: q0030
+  type: match
+  difficulty: 3
+  exams: *id001
+  refs:
+  - partial-order
+  stem:
+    en: 'Match each poset with its description. ($\N = \{1, 2, 3, \ldots\}$.)'
+  left:
+  - en: 'A. $(\N, \mid)$'
+  - en: 'B. $(\mathcal P(\{1, 2, 3\}), \subseteq)$'
+  - en: 'C. $(\Z, \le)$'
+  - en: 'D. $(\{2, 3, 4, 5, 6\}, \mid)$'
+  right:
+  - en: 1. a total order with no least element
+  - en: 2. not total; has a least and a greatest element
+  - en: 3. not total; has a least element but no greatest element
+  - en: 4. not total; has neither a least nor a greatest element
+  options:
+  - en: 'A-2, B-3, C-1, D-4'
+  - en: 'A-3, B-2, C-4, D-1'
+  - en: 'A-3, B-2, C-1, D-4'
+  - en: 'A-1, B-2, C-3, D-4'
+  answer: 2
+  explanation:
+    en: |-
+      - **A:** $2$ and $3$ are incomparable, so the order is not total. $1$ divides everything, so $1$ is least. No $n$ is divisible by $2n$, so there is no greatest element. **3.**
+      - **B:** $\{1\}$ and $\{2\}$ are incomparable. $\varnothing$ is least and $\{1, 2, 3\}$ is greatest. **2.**
+      - **C:** any two integers are comparable, and there is no smallest integer. **1.**
+      - **D:** $2$ and $3$ are incomparable. Nothing divides all of $2, 3, 5$, and nothing is a multiple of all of $4, 5, 6$ in the set. **4.**
+
+      Key: A-3, B-2, C-1, D-4.
+  status: ai-generated

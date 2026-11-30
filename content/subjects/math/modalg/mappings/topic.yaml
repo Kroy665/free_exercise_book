@@ -1,0 +1,18 @@
+id: math.modalg.mappings
+title:
+  en: Mappings
+summary:
+  en: Maps between sets, domain, codomain, range, images and pre-images; injective, surjective and bijective maps; composition and associativity; identity and inverse maps, left and right inverses; how injectivity and surjectivity pass through compositions; counting maps between finite sets with Stirling numbers; and self-maps of finite sets.
+order: 2
+exams: [slst-0910, slst-1112]
+prerequisites: [math.modalg.sets-relations]
+estimated_minutes: 60
+version: 0.1.0
+status: ai-generated
+reviewers: []
+sources:
+  - S. K. Mapa, Higher Algebra (Abstract and Linear), ch. on mappings
+  - "J. A. Gallian, Contemporary Abstract Algebra, ch. 0 (functions)"
+  - P. R. Halmos, Naive Set Theory, sections on functions, inverses and composites
+  - WBSSC 2nd SLST syllabus, Mathematics (GRAD) B.1 and (PG) B.1
+retired: []
