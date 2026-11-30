@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "generated_at": 1795791583,
+  "voice": "Chatterbox",
+  "topics": [
+    {
+      "id": "math.algebra.complex-functions",
+      "file": "math.algebra.complex-functions@b6d0a68c9522.audio",
+      "size": 6279260,
+      "sha256": "b6d0a68c9522d961f92c33d87ea9514f2aa09668a3392281d056432789bb10a5",
+      "clips": 41
+    },
+    {
+      "id": "math.algebra.complex-numbers",
+      "file": "math.algebra.complex-numbers@5af8e981d9a3.audio",
+      "size": 5717083,
+      "sha256": "5af8e981d9a34b3a597d5376eca78b62422876235d0a3c98860451b9292f6a64",
+      "clips": 39
+    },
+    {
+      "id": "math.algebra.cubic-biquadratic",
+      "file": "math.algebra.cubic-biquadratic@877bfc7653e6.audio",
+      "size": 5363563,
+      "sha256": "877bfc7653e60cc53ee55609cce52f8b5fa88f1efb4db84ebc2d0b014b60d07c",
+      "clips": 39
+    },
+    {
+      "id": "math.algebra.inequalities",
+      "file": "math.algebra.inequalities@2467ba1c3f3f.audio",
+      "size": 4996071,
+      "sha256": "2467ba1c3f3fcf0f5bc74f8cc86ee91a8ad79795e889f43471c47ee9cec44a42",
+      "clips": 38
+    },
+    {
+      "id": "math.algebra.number-theory",
+      "file": "math.algebra.number-theory@15cb42ca04f2.audio",
+      "size": 6443707,
+      "sha256": "15cb42ca04f23af2e352d24b91da45cb9db1bd65b9944cb0493ea042d6ed1465",
+      "clips": 43
+    },
+    {
+      "id": "math.algebra.polynomials",
+      "file": "math.algebra.polynomials@b12f9e39441c.audio",
+      "size": 5368887,
+      "sha256": "b12f9e39441c77c4ab3d0e0a5c1ddbdf813028c01bd198dce628f15a2c63313d",
+      "clips": 40
+    },
+    {
+      "id": "math.algebra.roots-coefficients",
+      "file": "math.algebra.roots-coefficients@1688044bee23.audio",
+      "size": 6170395,
+      "sha256": "1688044bee235f29986705680ccadc68a95ad1888b8aa05f20b03486050cffac",
+      "clips": 42
+    },
+    {
+      "id": "math.analysis.curves",
+      "file": "math.analysis.curves@8c37c3e48230.audio",
+      "size": 6128635,
+      "sha256": "8c37c3e48230237b82d6ff30d0b31cdb67b30907a16a13fef34bf7b4236a9d63",
+      "clips": 42
+    },
+    {
+      "id": "math.analysis.indeterminate-extrema",
+      "file": "math.analysis.indeterminate-extrema@832cff4e6ffb.audio",
+      "size": 5727739,
+      "sha256": "832cff4e6ffb3c7d254aef00c88f139df79ed6647bce492190a610b092074c83",
+      "clips": 40
+    },
+    {
+      "id": "math.analysis.limits-continuity",
+      "file": "math.analysis.limits-continuity@d88ef8ed76c0.audio",
+      "size": 6181339,
+      "sha256": "d88ef8ed76c0b2bff1da64b03d9f9d241d56dc2e1c342a6375f84953b27b603b",
+      "clips": 44
+    },
+    {
+      "id": "math.analysis.mean-value-theorems",
+      "file": "math.analysis.mean-value-theorems@224c3b4a3234.audio",
+      "size": 5264919,
+      "sha256": "224c3b4a3234e0957def02949f5ea49242e72dbf6294a1a03f56685ecc72f2b1",
+      "clips": 41
+    },
+    {
+      "id": "math.analysis.real-numbers",
+      "file": "math.analysis.real-numbers@0caaeced9818.audio",
+      "size": 5734649,
+      "sha256": "0caaeced981893850a4a2ec73918f6e4bcdcd10bf862c67cb575349bb0b8e55d",
+      "clips": 40
+    },
+    {
+      "id": "math.analysis.sequences",
+      "file": "math.analysis.sequences@16a592d033af.audio",
+      "size": 5731194,
+      "sha256": "16a592d033af9d45525403f2b7c6478e2912f681f3fd9f985500c121ef0e1f58",
+      "clips": 40
+    },
+    {
+      "id": "math.analysis.series-arbitrary",
+      "file": "math.analysis.series-arbitrary@50e2b36b575d.audio",
+      "size": 6976071,
+      "sha256": "50e2b36b575de16365ce42903de13c57922a076daeb29cfdd56f6f6e22a51b20",
+      "clips": 46
+    },
+    {
+      "id": "math.analysis.series-positive",
+      "file": "math.analysis.series-positive@97b5f9ce614b.audio",
+      "size": 6050587,
+      "sha256": "97b5f9ce614bf06053f548f2d3231197d4a22be0fd1a09438ebe8b5b5752875d",
+      "clips": 40
+    },
+    {
+      "id": "math.analysis.taylor-series",
+      "file": "math.analysis.taylor-series@2acfb8b4e728.audio",
+      "size": 5618300,
+      "sha256": "2acfb8b4e728d63f28b67b33bda831ff0a2efe2369a696148445943c8fc8f460",
+      "clips": 38
+    },
+    {
+      "id": "math.analysis.two-variables",
+      "file": "math.analysis.two-variables@3fdfe8e6a169.audio",
+      "size": 6364219,
+      "sha256": "3fdfe8e6a169aa49ec1e6eb70314a8e8ac47589a485e173595f75e4fdaba791a",
+      "clips": 43
+    },
+    {
+      "id": "math.geometry.axes-conics",
+      "file": "math.geometry.axes-conics@9ded4d2676ad.audio",
+      "size": 6248586,
+      "sha256": "9ded4d2676ad9d174c22ed936212222671baf85a7a50252ef6fac3fe9af7fa2d",
+      "clips": 41
+    },
+    {
+      "id": "math.geometry.lines-3d",
+      "file": "math.geometry.lines-3d@4be1e20031d9.audio",
+      "size": 5800459,
+      "sha256": "4be1e20031d98a293a06b2bb33031633ef5b98ebce205bd33abe786e5b4c1a51",
+      "clips": 41
+    },
+    {
+      "id": "math.geometry.pair-of-lines",
+      "file": "math.geometry.pair-of-lines@dbafd62d5bf8.audio",
+      "size": 5635867,
+      "sha256": "dbafd62d5bf844e1cbe41ade15b95319a26829e1cee72c3584f1c778c1eb5760",
+      "clips": 38
+    },
+    {
+      "id": "math.geometry.planes",
+      "file": "math.geometry.planes@12322a496dd3.audio",
+      "size": 6519305,
+      "sha256": "12322a496dd31bebadbe9d293e8b87c2bf9aec581b485fb3845112e69e3bf2d2",
+      "clips": 44
+    },
+    {
+      "id": "math.geometry.polar-equations",
+      "file": "math.geometry.polar-equations@4168cd1cf701.audio",
+      "size": 5965337,
+      "sha256": "4168cd1cf701ab90a08b125616187e4fce4f3d538c3b5f80be4065342a13e8a4",
+      "clips": 41
+    },
+    {
+      "id": "math.geometry.quadrics",
+      "file": "math.geometry.quadrics@0978e5c01338.audio",
+      "size": 5749626,
+      "sha256": "0978e5c013386627a712475791157375920898d02966801baacd3e9f3b339c26",
+      "clips": 40
+    },
+    {
+      "id": "math.geometry.sphere",
+      "file": "math.geometry.sphere@e8588ecda31c.audio",
+      "size": 5473863,
+      "sha256": "e8588ecda31cfe480e902c307197bbec254c84d1c786e22ead8bee1902062769",
+      "clips": 39
+    },
+    {
+      "id": "math.geometry.tangents-polars",
+      "file": "math.geometry.tangents-polars@45dab739229d.audio",
+      "size": 5896503,
+      "sha256": "45dab739229de342e8fa3966f3b7d8f51ceb28dff76372f726add300a4f00215",
+      "clips": 39
+    },
+    {
+      "id": "math.integral.area-length-volume",
+      "file": "math.integral.area-length-volume@1c839a1e14c8.audio",
+      "size": 5722698,
+      "sha256": "1c839a1e14c83979002b10eb7fad263c12396f458e5ec3dccb5c4b48adcd7cdc",
+      "clips": 36
+    },
+    {
+      "id": "math.integral.definite-integrals",
+      "file": "math.integral.definite-integrals@ba5dedc4ff17.audio",
+      "size": 5890748,
+      "sha256": "ba5dedc4ff17a3c20c5319cc2237f5229ec03e98b66d86a671073ecdd3fe3edb",
+      "clips": 38
+    },
+    {
+      "id": "math.integral.integration-methods",
+      "file": "math.integral.integration-methods@c10515dac235.audio",
+      "size": 6367242,
+      "sha256": "c10515dac2357e7e945532d7b1b03b377fabe5822b36739d23bc346bb1a19cd2",
+      "clips": 41
+    },
+    {
+      "id": "math.integral.reduction-formulae",
+      "file": "math.integral.reduction-formulae@1c291ca17c54.audio",
+      "size": 5362412,
+      "sha256": "1c291ca17c5488f86c2c4a95567920f1dc58469007040ea20c58fd94d06775fb",
+      "clips": 34
+    },
+    {
+      "id": "math.linalg.determinants",
+      "file": "math.linalg.determinants@658c9ac4a4c9.audio",
+      "size": 4921768,
+      "sha256": "658c9ac4a4c9f788895216e3ddb5cb299c99ad449cf1bb5c7f077f484e6eec55",
+      "clips": 37
+    },
+    {
+      "id": "math.linalg.eigen-cayley-hamilton",
+      "file": "math.linalg.eigen-cayley-hamilton@13cbe74c7f4c.audio",
+      "size": 6777498,
+      "sha256": "13cbe74c7f4c9a490717f014386d65709a55445504e0bf88323573c81eadd173",
+      "clips": 43
+    },
+    {
+      "id": "math.linalg.inner-product-spaces",
+      "file": "math.linalg.inner-product-spaces@0b955c2e77f1.audio",
+      "size": 5849563,
+      "sha256": "0b955c2e77f1d4e76fd92acdcf257af1b19e297d6f9846dab1a400e46bb7c64b",
+      "clips": 40
+    },
+    {
+      "id": "math.linalg.linear-systems",
+      "file": "math.linalg.linear-systems@e71033c9f30d.audio",
+      "size": 6074345,
+      "sha256": "e71033c9f30dae0348b50f2533c1d0ab5df6c3382e039e073459c530fa74b991",
+      "clips": 40
+    },
+    {
+      "id": "math.linalg.linear-transformations",
+      "file": "math.linalg.linear-transformations@d7105da4bfeb.audio",
+      "size": 5846251,
+      "sha256": "d7105da4bfeba3954eeff7ddbbb100e17b765a9bce0fcabf2e228eeb34a7b14b",
+      "clips": 41
+    },
+    {
+      "id": "math.linalg.matrices-rank",
+      "file": "math.linalg.matrices-rank@41ad53b6a225.audio",
+      "size": 4946393,
+      "sha256": "41ad53b6a225bfbe5967ff3a78ea4dd35c27e84135e367471450fbf2367d098a",
+      "clips": 37
+    },
+    {
+      "id": "math.linalg.quadratic-forms",
+      "file": "math.linalg.quadratic-forms@c54b5ad58552.audio",
+      "size": 6111786,
+      "sha256": "c54b5ad58552d81be9d7acfec400f411d0a550b6f3008995a8887b8c27f8fa27",
+      "clips": 40
+    },
+    {
+      "id": "math.linalg.vector-spaces",
+      "file": "math.linalg.vector-spaces@82ea1b38d1f8.audio",
+      "size": 5696921,
+      "sha256": "82ea1b38d1f85d41a4636ebe6f1b3af536dbee7141208153b14167195927260c",
+      "clips": 40
+    },
+    {
+      "id": "math.ode.ode-first-order",
+      "file": "math.ode.ode-first-order@95d661de68a0.audio",
+      "size": 5360106,
+      "sha256": "95d661de68a03435c4d208c69f7974c77570f13e0efa6a6e1a23a85039b56857",
+      "clips": 33
+    },
+    {
+      "id": "math.ode.ode-higher-order",
+      "file": "math.ode.ode-higher-order@0bf7a06a4e37.audio",
+      "size": 6417355,
+      "sha256": "0bf7a06a4e37a91cb6cc93ec6a2e588eb9caf5202bc3279c2ebb9325b44a3099",
+      "clips": 41
+    },
+    {
+      "id": "math.ode.ode-linear-clairaut",
+      "file": "math.ode.ode-linear-clairaut@ac187634791c.audio",
+      "size": 5530173,
+      "sha256": "ac187634791c5fcc28ac034d3d3751160aa2346c597c183af3623d70fbf44d0d",
+      "clips": 35
+    },
+    {
+      "id": "math.vectors.vector-algebra",
+      "file": "math.vectors.vector-algebra@29ba88f6e70c.audio",
+      "size": 5318779,
+      "sha256": "29ba88f6e70cbe1f67c99957e3b92d2821ada7701e1be4e303df174a201733da",
+      "clips": 38
+    },
+    {
+      "id": "math.vectors.vector-applications",
+      "file": "math.vectors.vector-applications@755f7ff88ebc.audio",
+      "size": 5231367,
+      "sha256": "755f7ff88ebc96d1f3c56186081b1ff09d00a6a5aa644d08a031da6f36b666a6",
+      "clips": 37
+    }
+  ]
+}

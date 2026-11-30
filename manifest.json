@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated_at": 1795586590,
+  "generated_at": 1795791583,
   "min_app_version": "0.1.0",
   "packs": [
     {
       "id": "math.algebra.complex-numbers",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Complex Numbers and De Moivre's Theorem"
       },
@@ -36,13 +36,13 @@
         "sections": 7,
         "questions": 30
       },
-      "file": "math.algebra.complex-numbers@0.1.0.pack",
-      "size": 10994,
-      "sha256": "5f6279c10fb856b5db21fd5ab5c9edd3b09f4449631607bab5a0b3509da5ab56"
+      "file": "math.algebra.complex-numbers@0.2.0.pack",
+      "size": 15498,
+      "sha256": "16b9ecb0662324edb65c7e837e63a059bf88a1b8ecbbcb0468613aec37d4b046"
     },
     {
       "id": "math.algebra.complex-functions",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Functions of a Complex Variable"
       },
@@ -73,13 +73,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.algebra.complex-functions@0.1.0.pack",
-      "size": 13552,
-      "sha256": "ba1df35608db3ce48a6a21a135ea698ef705ef082c39596c9db7f8c74b3ff95b"
+      "file": "math.algebra.complex-functions@0.2.0.pack",
+      "size": 17939,
+      "sha256": "80fd1744282500efa1db06fc1199b91e17687fd87206c2e89e77071cc3743e81"
     },
     {
       "id": "math.algebra.polynomials",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Polynomials and Nature of Roots"
       },
@@ -110,13 +110,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.algebra.polynomials@0.1.0.pack",
-      "size": 14103,
-      "sha256": "34bf31fcacc0c7243fb16a02ddfab0f85891270ae95088063088bdf787b1e39b"
+      "file": "math.algebra.polynomials@0.2.0.pack",
+      "size": 17805,
+      "sha256": "e8e34ff8da0c9e85968e2f19836bd9cc5e4b759f7a0e0375b8a56bf3beaf4f9a"
     },
     {
       "id": "math.algebra.roots-coefficients",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Roots, Coefficients and Transformations"
       },
@@ -147,13 +147,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.algebra.roots-coefficients@0.1.0.pack",
-      "size": 13809,
-      "sha256": "b86a3553964de7890c4c8031c1d7732c4821738e5b98694c9ca628f49db86241"
+      "file": "math.algebra.roots-coefficients@0.2.0.pack",
+      "size": 17967,
+      "sha256": "9bfece06e221d105db613567fc35f5314bd0401b1f86d4127e4ea093224823d2"
     },
     {
       "id": "math.algebra.cubic-biquadratic",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Cubic and Biquadratic Equations"
       },
@@ -184,13 +184,13 @@
         "sections": 7,
         "questions": 30
       },
-      "file": "math.algebra.cubic-biquadratic@0.1.0.pack",
-      "size": 12742,
-      "sha256": "e483f04d44a0f4b4ad309e7b9d44e78daa2ddc13abedde8c1353fb51b4238d95"
+      "file": "math.algebra.cubic-biquadratic@0.2.0.pack",
+      "size": 16487,
+      "sha256": "703926a1af68926b8a44ca8d200fc9f4fcefb44c6fdf651821b20ec8e0a697f8"
     },
     {
       "id": "math.algebra.inequalities",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Inequalities"
       },
@@ -221,13 +221,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.algebra.inequalities@0.1.0.pack",
-      "size": 12849,
-      "sha256": "c96ba2c9d6b7b035c2f050dc956fb5af2f5e82f00846d265f3eeb1bdad988049"
+      "file": "math.algebra.inequalities@0.2.0.pack",
+      "size": 16518,
+      "sha256": "3a5370900b9f5f4223c6b2fc415ec1a809ac301273095ba3018e74bf1b6d2198"
     },
     {
       "id": "math.algebra.number-theory",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Integers and Divisibility"
       },
@@ -258,13 +258,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.algebra.number-theory@0.1.0.pack",
-      "size": 13617,
-      "sha256": "458aba1ae26ed1e95bf639562502885cefecf38b0027004354d593d32435e696"
+      "file": "math.algebra.number-theory@0.2.0.pack",
+      "size": 18257,
+      "sha256": "1a10b0f77fd287645c6f79ca42c9985efa129e30ea59b68697d56e89d012519a"
     },
     {
       "id": "math.linalg.determinants",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Determinants"
       },
@@ -295,13 +295,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.linalg.determinants@0.1.0.pack",
-      "size": 13562,
-      "sha256": "69716bb8876d8ee84219d5ae35399ee2c1b3fb473ac3dce9843efd2fbfcbea2a"
+      "file": "math.linalg.determinants@0.2.0.pack",
+      "size": 16991,
+      "sha256": "3c0572e3391bfad7f2f78dae3570550b203dcbce2d49b1e5e336736af936c523"
     },
     {
       "id": "math.linalg.matrices-rank",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Matrices, Inverse and Rank"
       },
@@ -332,13 +332,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.linalg.matrices-rank@0.1.0.pack",
-      "size": 13575,
-      "sha256": "6dc0de7064ed6416ef41f594005644423dcef6fc1b69040f8e3b140137c1527b"
+      "file": "math.linalg.matrices-rank@0.2.0.pack",
+      "size": 17245,
+      "sha256": "2088d746469adcbd27f79f59bccdf588fc601f91e776aabc0b8bf376b8979a88"
     },
     {
       "id": "math.linalg.linear-systems",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Systems of Linear Equations"
       },
@@ -369,13 +369,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.linalg.linear-systems@0.1.0.pack",
-      "size": 13766,
-      "sha256": "0eed4efa5f520df42d9dfbb0965d9d220a45efa42caad209f92d13db833e60d9"
+      "file": "math.linalg.linear-systems@0.2.0.pack",
+      "size": 17644,
+      "sha256": "843771eb25ef8c6921d0175f9aefd98e70f52f87ac3f6f542b24b62c28bab061"
     },
     {
       "id": "math.linalg.eigen-cayley-hamilton",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Eigenvalues and Cayley–Hamilton"
       },
@@ -406,13 +406,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.linalg.eigen-cayley-hamilton@0.1.0.pack",
-      "size": 13730,
-      "sha256": "9b97cb6e8db1cc8990f67d526ed384e556b21ba191c41b6531258c40753981c2"
+      "file": "math.linalg.eigen-cayley-hamilton@0.2.0.pack",
+      "size": 18338,
+      "sha256": "952372d9d48c3197d6fbef5e9bb7c4f583dc0a866a8d427e268965f99e80cf1c"
     },
     {
       "id": "math.linalg.quadratic-forms",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Real Quadratic Forms"
       },
@@ -443,13 +443,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.linalg.quadratic-forms@0.1.0.pack",
-      "size": 13905,
-      "sha256": "d8eebe89e7241fc1ef5d292834bdc93f312765bfc134a055b0c329a875d4b59a"
+      "file": "math.linalg.quadratic-forms@0.2.0.pack",
+      "size": 17864,
+      "sha256": "1bc8597a39470807b5bb3cca9d6a6252755e064430d19caedf22bcabffff7f93"
     },
     {
       "id": "math.linalg.vector-spaces",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Vector Spaces"
       },
@@ -480,13 +480,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.linalg.vector-spaces@0.1.0.pack",
-      "size": 13765,
-      "sha256": "e71789aa1eafa5af73248450018c5078a15479abda10572ac639bd1d7ffc14cd"
+      "file": "math.linalg.vector-spaces@0.2.0.pack",
+      "size": 17878,
+      "sha256": "fa0bba0a435b592faccecd37f437b412cc4ad06b3a36a7395e81f887519eff2e"
     },
     {
       "id": "math.linalg.linear-transformations",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Linear Transformations"
       },
@@ -517,13 +517,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.linalg.linear-transformations@0.1.0.pack",
-      "size": 14136,
-      "sha256": "911461641c145fa6676515d2a2ae25e16a2c49cfddf5eafb548d6a5caed1ff89"
+      "file": "math.linalg.linear-transformations@0.2.0.pack",
+      "size": 18327,
+      "sha256": "e9a15b0c94b56503186ed78b3c3dda817b525698f90db37cedf94068d10ce424"
     },
     {
       "id": "math.linalg.inner-product-spaces",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Inner Product Spaces"
       },
@@ -554,13 +554,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.linalg.inner-product-spaces@0.1.0.pack",
-      "size": 13869,
-      "sha256": "f5e153a0cc70202d181eec3bfe7fe0b07013f6494ce201b7fc8ac7728c46f76b"
+      "file": "math.linalg.inner-product-spaces@0.2.0.pack",
+      "size": 18065,
+      "sha256": "d19c222985e45940debbb11f241f8eea1fe280a73ae78c77ec07ad5c3c4406b7"
     },
     {
       "id": "math.analysis.real-numbers",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "The Real Number System"
       },
@@ -591,13 +591,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.analysis.real-numbers@0.1.0.pack",
-      "size": 14524,
-      "sha256": "8cb7fc065b277a205043939778a6db76716cd11aeb9bb82cbdb4c1a471bbaeb2"
+      "file": "math.analysis.real-numbers@0.2.0.pack",
+      "size": 18635,
+      "sha256": "6363f02d7fc1940b667e1dff25ad386d05475e0973b7aadcd1b0789272e56473"
     },
     {
       "id": "math.analysis.sequences",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Sequences"
       },
@@ -628,13 +628,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.analysis.sequences@0.1.0.pack",
-      "size": 13536,
-      "sha256": "e6f8391fe09a2b5095cc92106bb6d4ff7fe58c8c60d6cbf50da96f35030e333b"
+      "file": "math.analysis.sequences@0.2.0.pack",
+      "size": 17683,
+      "sha256": "af36936e3842efbc9ecb2333152b9b4bd8f3dabb22070311425d1efdf7b793e5"
     },
     {
       "id": "math.analysis.series-positive",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Series of Positive Terms"
       },
@@ -665,13 +665,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.analysis.series-positive@0.1.0.pack",
-      "size": 13745,
-      "sha256": "41f5f22a2aaa752f29899ef93922f054331a22bac82948efb514fd56c5585439"
+      "file": "math.analysis.series-positive@0.2.0.pack",
+      "size": 17666,
+      "sha256": "37a766401f00fbd94f362186d7ff04543e09f806f3c0bb2e9efe6f1b559e628a"
     },
     {
       "id": "math.analysis.series-arbitrary",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Alternating and Arbitrary Series"
       },
@@ -702,13 +702,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.analysis.series-arbitrary@0.1.0.pack",
-      "size": 14074,
-      "sha256": "8432db2074aa7ecef18cada4ad0fda352245265133e911788e33c021d131803d"
+      "file": "math.analysis.series-arbitrary@0.2.0.pack",
+      "size": 18778,
+      "sha256": "5ea0617e115a7ba6e2a4cafeaaccea4af5c82eeb433e1c07b5531f604efd8b7c"
     },
     {
       "id": "math.analysis.limits-continuity",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Limits and Continuity"
       },
@@ -739,13 +739,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.analysis.limits-continuity@0.1.0.pack",
-      "size": 13451,
-      "sha256": "4b301313c802d5aeef113c10a0e79a77a49bd38c4e9dffbb0a92e0a8547cd79c"
+      "file": "math.analysis.limits-continuity@0.2.0.pack",
+      "size": 17724,
+      "sha256": "cc162ade608f07882c944d56103c0033d85a47e9b86d6b1dcb45934309230b4d"
     },
     {
       "id": "math.analysis.mean-value-theorems",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Derivatives and Mean Value Theorems"
       },
@@ -776,13 +776,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.analysis.mean-value-theorems@0.1.0.pack",
-      "size": 14021,
-      "sha256": "41d70e1f48789ce0bdb6b7c63f1639d070a06175f07572e3f0261c85bb00ae27"
+      "file": "math.analysis.mean-value-theorems@0.2.0.pack",
+      "size": 18190,
+      "sha256": "2e9f5c31a1e59b1f68c52a8aab39189d9107fe1b6d5ecb0637c0f72ff5337da8"
     },
     {
       "id": "math.analysis.taylor-series",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Taylor's Theorem and Expansions"
       },
@@ -813,13 +813,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.analysis.taylor-series@0.1.0.pack",
-      "size": 13978,
-      "sha256": "a676d4df4569624eabb8c59f36679d4fd47a16c04c5865c430ad1b1786d95d3e"
+      "file": "math.analysis.taylor-series@0.2.0.pack",
+      "size": 17860,
+      "sha256": "2734cd32784fef8b381206b84b35f7f0a06892029b548b11a80204268639b228"
     },
     {
       "id": "math.analysis.indeterminate-extrema",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Indeterminate Forms, Maxima and Minima"
       },
@@ -850,13 +850,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.analysis.indeterminate-extrema@0.1.0.pack",
-      "size": 13791,
-      "sha256": "43569c0bacf0ea769c2ec1a71d52d8629c5c2c78de240bf7c30bf67df9829d9f"
+      "file": "math.analysis.indeterminate-extrema@0.2.0.pack",
+      "size": 17679,
+      "sha256": "f302b2376b851e7f879939269e673b0fc26e91a5b4125e2deb46921fae3af936"
     },
     {
       "id": "math.analysis.two-variables",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Functions of Two Variables"
       },
@@ -887,13 +887,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.analysis.two-variables@0.1.0.pack",
-      "size": 14368,
-      "sha256": "4b765b82733659ee545db1fb8e60f1947c10a5ba14b975652569257bb3b6c75f"
+      "file": "math.analysis.two-variables@0.2.0.pack",
+      "size": 18476,
+      "sha256": "358adb4432df641b0e1204cec535cb6ada11ba0b4c5f8835881e59ff48927354"
     },
     {
       "id": "math.analysis.curves",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Tangents, Normals, Asymptotes and Curvature"
       },
@@ -924,13 +924,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.analysis.curves@0.1.0.pack",
-      "size": 15056,
-      "sha256": "f8b55154d712c983aae80ff76f36b6ac89dbc4ba9ea0e9a78ad22f5695ece03d"
+      "file": "math.analysis.curves@0.2.0.pack",
+      "size": 19077,
+      "sha256": "2522be6696edbb2462e2a74f972daaf09d3d732a61ceebe2c3fafb73ca372aaf"
     },
     {
       "id": "math.integral.integration-methods",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Methods of Integration"
       },
@@ -961,13 +961,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.integral.integration-methods@0.1.0.pack",
-      "size": 12990,
-      "sha256": "f14b4f3aad6992783db95e44cd6d36a3e0033c7c52f9e3db5980bda44a9207b8"
+      "file": "math.integral.integration-methods@0.2.0.pack",
+      "size": 17478,
+      "sha256": "02ffecde8627ccffbfdd4356fe4976edbefc3d4676637391c04ed87556b024c7"
     },
     {
       "id": "math.integral.reduction-formulae",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Reduction Formulae"
       },
@@ -998,13 +998,13 @@
         "sections": 7,
         "questions": 30
       },
-      "file": "math.integral.reduction-formulae@0.1.0.pack",
-      "size": 12276,
-      "sha256": "4ea3fbad51e25e783f4527297aaed5d9d1bee4ff646698bcc6e810b1d6b426ca"
+      "file": "math.integral.reduction-formulae@0.2.0.pack",
+      "size": 15953,
+      "sha256": "d7dfc73e5ada56767d851730ad19e080379ced6b662d3370fc02c00f1b844381"
     },
     {
       "id": "math.integral.definite-integrals",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Definite Integrals"
       },
@@ -1035,13 +1035,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.integral.definite-integrals@0.1.0.pack",
-      "size": 13216,
-      "sha256": "8fd04013deaf0fc7c6f218156cb589ba47450bff30e5486480237ec1df7933ed"
+      "file": "math.integral.definite-integrals@0.2.0.pack",
+      "size": 17349,
+      "sha256": "4f5d328b93b173cbc54fa435b7d4fc59bada6a6bd6915d8a39eee1f97122232a"
     },
     {
       "id": "math.integral.area-length-volume",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Areas, Lengths and Volumes"
       },
@@ -1072,13 +1072,13 @@
         "sections": 7,
         "questions": 30
       },
-      "file": "math.integral.area-length-volume@0.1.0.pack",
-      "size": 13254,
-      "sha256": "aa80c9306b14041278a975acd5ba00030008b2dc7080e7fb258a2193515f3812"
+      "file": "math.integral.area-length-volume@0.2.0.pack",
+      "size": 17081,
+      "sha256": "11756bd20ba2b35cabebaec1a68815276645b5350e8d2f096594385c76d0c32a"
     },
     {
       "id": "math.ode.ode-first-order",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "First-Order Equations"
       },
@@ -1109,13 +1109,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.ode.ode-first-order@0.1.0.pack",
-      "size": 13873,
-      "sha256": "f0a182159280d242140db3f7a82066f1551e888398020eb0e1919ac6a6f89f61"
+      "file": "math.ode.ode-first-order@0.2.0.pack",
+      "size": 17509,
+      "sha256": "1339dbf49cf71b8fbb7c826d0073c5a4c255e0695f50e464e6908f5e4123e058"
     },
     {
       "id": "math.ode.ode-linear-clairaut",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Linear, Bernoulli and Clairaut Equations"
       },
@@ -1146,13 +1146,13 @@
         "sections": 7,
         "questions": 30
       },
-      "file": "math.ode.ode-linear-clairaut@0.1.0.pack",
-      "size": 13006,
-      "sha256": "59c3de82de1cccab423a542432acc9ed59ddd66968d3c80e49af8446664545e3"
+      "file": "math.ode.ode-linear-clairaut@0.2.0.pack",
+      "size": 16464,
+      "sha256": "dffb658d2624432ae4c8d5f43713fbc2f5af03651874b8159a28c472e5e38e8b"
     },
     {
       "id": "math.ode.ode-higher-order",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Higher-Order Linear Equations"
       },
@@ -1183,13 +1183,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.ode.ode-higher-order@0.1.0.pack",
-      "size": 14101,
-      "sha256": "c0da3a001f7d4b502567cc68c0c85764db528b4da2ad3251371317bbb63d9eee"
+      "file": "math.ode.ode-higher-order@0.2.0.pack",
+      "size": 18360,
+      "sha256": "9864a44af3091efcd828eb56adbfa4dbd123027dd9b0c269165f2f91d9246871"
     },
     {
       "id": "math.geometry.axes-conics",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Transformation of Axes and General Conics"
       },
@@ -1220,13 +1220,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.geometry.axes-conics@0.1.0.pack",
-      "size": 13864,
-      "sha256": "bb700299617ab6a8b03a96e86dc6e47edd710d8cf7a379d28cccb5c19d1d4604"
+      "file": "math.geometry.axes-conics@0.2.0.pack",
+      "size": 18034,
+      "sha256": "06450d8d07948c64c4a160c2a98230228e3b1cafa6f58bcbfded3f5ab67fd19b"
     },
     {
       "id": "math.geometry.pair-of-lines",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Pair of Straight Lines"
       },
@@ -1257,13 +1257,13 @@
         "sections": 7,
         "questions": 30
       },
-      "file": "math.geometry.pair-of-lines@0.1.0.pack",
-      "size": 12696,
-      "sha256": "5fa23d91986a461d791166f9918505cd3dfe3696fc569c0a52a1ba94e7d67f5c"
+      "file": "math.geometry.pair-of-lines@0.2.0.pack",
+      "size": 16289,
+      "sha256": "fc5d151bbed06e2482cfd9f1825574763f05f407a6e36cab274e79cdf3511597"
     },
     {
       "id": "math.geometry.tangents-polars",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Tangents, Poles and Polars"
       },
@@ -1294,13 +1294,13 @@
         "sections": 7,
         "questions": 30
       },
-      "file": "math.geometry.tangents-polars@0.1.0.pack",
-      "size": 13719,
-      "sha256": "fbc582eb18fa565f23e0d8481a2275f84d4bba2d60ae19e0128650bb4f04ef84"
+      "file": "math.geometry.tangents-polars@0.2.0.pack",
+      "size": 17486,
+      "sha256": "a9e38a06cff5eff2a1a7ac2cbde6171c41c2864d595c7c5ed6bf3edea59b9e7f"
     },
     {
       "id": "math.geometry.polar-equations",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Polar Equations"
       },
@@ -1331,13 +1331,13 @@
         "sections": 7,
         "questions": 30
       },
-      "file": "math.geometry.polar-equations@0.1.0.pack",
-      "size": 12660,
-      "sha256": "c4689e46eca31d5c7df408679a1142f8ded98bbde725ffd8f6bb1c9fcc6ac40a"
+      "file": "math.geometry.polar-equations@0.2.0.pack",
+      "size": 16445,
+      "sha256": "d383a46bed492dc62c1f6d7f95f72aea513cb2ffdeeba3457b111d4ce2696457"
     },
     {
       "id": "math.geometry.planes",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "3D Coordinates and Planes"
       },
@@ -1368,13 +1368,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.geometry.planes@0.1.0.pack",
-      "size": 14776,
-      "sha256": "46da58fa05fae97b03e19d32cb666503d1035c47b811025469d967a0ef3d44c0"
+      "file": "math.geometry.planes@0.2.0.pack",
+      "size": 18971,
+      "sha256": "a6cd9e7e2a4a0ab913bcd1fa30847a053a08beb2276662fe6a940ac39b816d37"
     },
     {
       "id": "math.geometry.lines-3d",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Straight Lines in Space"
       },
@@ -1405,13 +1405,13 @@
         "sections": 7,
         "questions": 30
       },
-      "file": "math.geometry.lines-3d@0.1.0.pack",
-      "size": 14007,
-      "sha256": "979988cb7967818ae55cbfb6f9b0f7b3f68885cf10e4c3cb780c61b9ce55948e"
+      "file": "math.geometry.lines-3d@0.2.0.pack",
+      "size": 18218,
+      "sha256": "0ff764549c36f6c6864271e3debdc94ccebd92608e3a0642ac914a46fcccdc3d"
     },
     {
       "id": "math.geometry.sphere",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "The Sphere"
       },
@@ -1441,13 +1441,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.geometry.sphere@0.1.0.pack",
-      "size": 13766,
-      "sha256": "dbba3a6b12f9f8ad00d1e682558f400391ea329b8838372e69654feca1694efe"
+      "file": "math.geometry.sphere@0.2.0.pack",
+      "size": 17607,
+      "sha256": "51b1d02e4d1ed5d897d08af0e584f154270aa0b643f8e06402f722eb3491f9ec"
     },
     {
       "id": "math.geometry.quadrics",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Quadrics"
       },
@@ -1477,13 +1477,13 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.geometry.quadrics@0.1.0.pack",
-      "size": 15525,
-      "sha256": "2bb5bf71604ccd350d097e1db6a937a3bfc6ecd04470585e0d1bf571cb0c2495"
+      "file": "math.geometry.quadrics@0.2.0.pack",
+      "size": 19657,
+      "sha256": "176439e6b9b33e8127b381f50aa6f6f1768e7532c229d4deb30e99a443a86d16"
     },
     {
       "id": "math.vectors.vector-algebra",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Vector Algebra"
       },
@@ -1514,13 +1514,13 @@
         "sections": 7,
         "questions": 30
       },
-      "file": "math.vectors.vector-algebra@0.1.0.pack",
-      "size": 14314,
-      "sha256": "c4ead4cb45725fece0e2b2c527ebdf22ef37cfa30f842f8a3045eebc237290f2"
+      "file": "math.vectors.vector-algebra@0.2.0.pack",
+      "size": 18345,
+      "sha256": "469287e4751c23d68cf9821292467417b242ef394102d98deea540b622c89e48"
     },
     {
       "id": "math.vectors.vector-applications",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": {
         "en": "Vector Applications and Calculus"
       },
@@ -1550,9 +1550,9 @@
         "sections": 8,
         "questions": 30
       },
-      "file": "math.vectors.vector-applications@0.1.0.pack",
-      "size": 14968,
-      "sha256": "f8f2905519e78a8a8066eb400fba3a94dd974630ad7c2d6255ba42be02c51d4f"
+      "file": "math.vectors.vector-applications@0.2.0.pack",
+      "size": 18884,
+      "sha256": "f1d5547f20799aa21378386d2d1f8598029b858e0b226fa370a596c39a94cf8e"
     }
   ],
   "exams": [
