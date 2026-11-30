@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": 1795791583,
+  "generated_at": 1796061050,
   "min_app_version": "0.1.0",
   "packs": [
     {
@@ -1553,6 +1553,265 @@
       "file": "math.vectors.vector-applications@0.2.0.pack",
       "size": 18884,
       "sha256": "f1d5547f20799aa21378386d2d1f8598029b858e0b226fa370a596c39a94cf8e"
+    },
+    {
+      "id": "math.modalg.sets-relations",
+      "version": "0.1.0",
+      "title": {
+        "en": "Sets and Relations"
+      },
+      "summary": {
+        "en": "Algebra of sets, De Morgan's laws, symmetric difference, Cartesian product, relations with their domain, range, inverse and composition, properties of relations and how to count them, equivalence relations and partitions, congruence modulo n and its classes, and partial orders."
+      },
+      "subject": "math",
+      "subject_title": {
+        "en": "Mathematics"
+      },
+      "subject_order": 1,
+      "unit": "math.modalg",
+      "unit_title": {
+        "en": "Modern Algebra"
+      },
+      "unit_order": 8,
+      "order": 1,
+      "langs": [
+        "en"
+      ],
+      "exams": [
+        "slst-0910",
+        "slst-1112"
+      ],
+      "status": "ai-generated",
+      "estimated_minutes": 60,
+      "counts": {
+        "sections": 8,
+        "questions": 30
+      },
+      "file": "math.modalg.sets-relations@0.1.0.pack",
+      "size": 19760,
+      "sha256": "1ccc08ea1ac359418fb4273c3ac6b93da463bd72df2bb848eedb4c1876d74f46"
+    },
+    {
+      "id": "math.modalg.mappings",
+      "version": "0.1.0",
+      "title": {
+        "en": "Mappings"
+      },
+      "summary": {
+        "en": "Maps between sets, domain, codomain, range, images and pre-images; injective, surjective and bijective maps; composition and associativity; identity and inverse maps, left and right inverses; how injectivity and surjectivity pass through compositions; counting maps between finite sets with Stirling numbers; and self-maps of finite sets."
+      },
+      "subject": "math",
+      "subject_title": {
+        "en": "Mathematics"
+      },
+      "subject_order": 1,
+      "unit": "math.modalg",
+      "unit_title": {
+        "en": "Modern Algebra"
+      },
+      "unit_order": 8,
+      "order": 2,
+      "langs": [
+        "en"
+      ],
+      "exams": [
+        "slst-0910",
+        "slst-1112"
+      ],
+      "status": "ai-generated",
+      "estimated_minutes": 60,
+      "counts": {
+        "sections": 8,
+        "questions": 30
+      },
+      "file": "math.modalg.mappings@0.1.0.pack",
+      "size": 17882,
+      "sha256": "7b4c28b5db8b6c3877e77ec519cc069c1ece0acb4e355d1b4e55ef2342f70df3"
+    },
+    {
+      "id": "math.modalg.groups",
+      "version": "0.1.0",
+      "title": {
+        "en": "Groups"
+      },
+      "summary": {
+        "en": "Binary operations and how many there are, groupoid, semigroup, monoid and group, standard examples (number systems, roots of unity, ℤₙ, ℤₙ*, matrix groups), elementary properties, Cayley tables, and the order of a group and of an element."
+      },
+      "subject": "math",
+      "subject_title": {
+        "en": "Mathematics"
+      },
+      "subject_order": 1,
+      "unit": "math.modalg",
+      "unit_title": {
+        "en": "Modern Algebra"
+      },
+      "unit_order": 8,
+      "order": 3,
+      "langs": [
+        "en"
+      ],
+      "exams": [
+        "slst-0910",
+        "slst-1112"
+      ],
+      "status": "ai-generated",
+      "estimated_minutes": 60,
+      "counts": {
+        "sections": 8,
+        "questions": 30
+      },
+      "file": "math.modalg.groups@0.1.0.pack",
+      "size": 17788,
+      "sha256": "9ad1ee38af0cb0a5e64428b26b91dde3e1cf2c7729643a840640eaddc6b0883e"
+    },
+    {
+      "id": "math.modalg.subgroups-lagrange",
+      "version": "0.1.0",
+      "title": {
+        "en": "Subgroups, Cosets and Lagrange's Theorem"
+      },
+      "summary": {
+        "en": "Subgroups and the subgroup tests, intersection, union and the product HK, centre, centraliser and normaliser, cosets and index, Lagrange's theorem with Fermat's and Euler's theorems, and the subgroups of Z and Zn."
+      },
+      "subject": "math",
+      "subject_title": {
+        "en": "Mathematics"
+      },
+      "subject_order": 1,
+      "unit": "math.modalg",
+      "unit_title": {
+        "en": "Modern Algebra"
+      },
+      "unit_order": 8,
+      "order": 4,
+      "langs": [
+        "en"
+      ],
+      "exams": [
+        "slst-0910",
+        "slst-1112"
+      ],
+      "status": "ai-generated",
+      "estimated_minutes": 60,
+      "counts": {
+        "sections": 8,
+        "questions": 30
+      },
+      "file": "math.modalg.subgroups-lagrange@0.1.0.pack",
+      "size": 18291,
+      "sha256": "3ea713bd73f143de9c15a768474cac9321277d2080c11a341928aad0fb7c2725"
+    },
+    {
+      "id": "math.modalg.cyclic-permutation-groups",
+      "version": "0.1.0",
+      "title": {
+        "en": "Cyclic and Permutation Groups"
+      },
+      "summary": {
+        "en": "Cyclic groups and their generators, the order of a power, subgroups of a cyclic group, Klein's four-group, permutations in two-line and cycle notation, order and cycle type, transpositions and parity, and the symmetric and alternating groups."
+      },
+      "subject": "math",
+      "subject_title": {
+        "en": "Mathematics"
+      },
+      "subject_order": 1,
+      "unit": "math.modalg",
+      "unit_title": {
+        "en": "Modern Algebra"
+      },
+      "unit_order": 8,
+      "order": 5,
+      "langs": [
+        "en"
+      ],
+      "exams": [
+        "slst-0910",
+        "slst-1112"
+      ],
+      "status": "ai-generated",
+      "estimated_minutes": 70,
+      "counts": {
+        "sections": 8,
+        "questions": 30
+      },
+      "file": "math.modalg.cyclic-permutation-groups@0.1.0.pack",
+      "size": 18450,
+      "sha256": "a1e61f682774848108c6b26c0eea7f98feb74d96ba1aa11f8ec070f935cece9b"
+    },
+    {
+      "id": "math.modalg.normal-homomorphism",
+      "version": "0.1.0",
+      "title": {
+        "en": "Normal Subgroups and Homomorphisms"
+      },
+      "summary": {
+        "en": "Normal subgroups and their equivalent conditions, quotient groups, homomorphisms and kernels, the first isomorphism theorem, classification of cyclic groups, counting homomorphisms between cyclic groups and Aut(ℤₙ)."
+      },
+      "subject": "math",
+      "subject_title": {
+        "en": "Mathematics"
+      },
+      "subject_order": 1,
+      "unit": "math.modalg",
+      "unit_title": {
+        "en": "Modern Algebra"
+      },
+      "unit_order": 8,
+      "order": 6,
+      "langs": [
+        "en"
+      ],
+      "exams": [
+        "slst-0910",
+        "slst-1112"
+      ],
+      "status": "ai-generated",
+      "estimated_minutes": 70,
+      "counts": {
+        "sections": 8,
+        "questions": 30
+      },
+      "file": "math.modalg.normal-homomorphism@0.1.0.pack",
+      "size": 18503,
+      "sha256": "29d0b363daa62f0039fc300da56306ae31196d11daa52f31ffe898e47f5a6b52"
+    },
+    {
+      "id": "math.modalg.rings-fields",
+      "version": "0.1.0",
+      "title": {
+        "en": "Rings, Integral Domains and Fields"
+      },
+      "summary": {
+        "en": "Rings and the unity convention, standard examples (Z, Zn, 2Z, M2(R), Z[i], rings of functions), elementary properties, zero divisors, units, nilpotent and idempotent elements with their counts in Zn, integral domains, fields, finite integral domains, sub-rings and sub-fields with their tests, and the characteristic of a ring."
+      },
+      "subject": "math",
+      "subject_title": {
+        "en": "Mathematics"
+      },
+      "subject_order": 1,
+      "unit": "math.modalg",
+      "unit_title": {
+        "en": "Modern Algebra"
+      },
+      "unit_order": 8,
+      "order": 7,
+      "langs": [
+        "en"
+      ],
+      "exams": [
+        "slst-0910",
+        "slst-1112"
+      ],
+      "status": "ai-generated",
+      "estimated_minutes": 70,
+      "counts": {
+        "sections": 8,
+        "questions": 30
+      },
+      "file": "math.modalg.rings-fields@0.1.0.pack",
+      "size": 18432,
+      "sha256": "c37f711853ed98cdebb29fde4ef904e614e90aac685581d4b79041307686ed62"
     }
   ],
   "exams": [
