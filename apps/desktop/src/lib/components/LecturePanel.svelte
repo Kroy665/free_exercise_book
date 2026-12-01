@@ -4,9 +4,9 @@
   import { tick } from "svelte";
   import { api, errorMessage, type AttemptResult, type QuestionView } from "$lib/api";
   import { renderRich } from "$lib/markdown/render";
-  import { settings } from "$lib/stores/settings.svelte";
+  import { settings, setSetting } from "$lib/stores/settings.svelte";
   import { askAbout } from "$lib/stores/assistant.svelte";
-  import { lecture, playFrom, pause, resume, stopLecture, go, answerGiven } from "$lib/lecture/lecture.svelte";
+  import { lecture, playFrom, pause, resume, stopLecture, go, answerGiven, applySpeed } from "$lib/lecture/lecture.svelte";
   import QuestionCard from "./QuestionCard.svelte";
   import VoiceStatus from "./VoiceStatus.svelte";
   import Play from "@lucide/svelte/icons/play";
@@ -76,6 +76,15 @@
     tick().then(() => list?.querySelector(".step.now")?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   });
 
+  // Voice speed (the same setting as Settings → Listen); applies at once.
+  const SPEEDS = [0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
+  const speed = $derived(Number(settings.tts_speed) || 1);
+  const speeds = $derived(SPEEDS.includes(speed) ? SPEEDS : [...SPEEDS, speed].sort((a, b) => a - b));
+  async function setSpeed(v: string) {
+    await setSetting("tts_speed", v);
+    applySpeed();
+  }
+
   const playing = $derived(lecture.phase === "playing" || lecture.phase === "preparing" || lecture.phase === "answer");
 
   function toggle() {
@@ -128,6 +137,9 @@
     <button class="btn btn-ghost icon" aria-label="Next step" title="Next step (Shift+→)" onclick={() => go(lecture.index + 1)} disabled={lecture.index >= total - 1}>
       <SkipForward size={18} aria-hidden="true" />
     </button>
+    <select class="speed" aria-label="Voice speed" title="Voice speed" value={String(speed)} onchange={(e) => setSpeed(e.currentTarget.value)}>
+      {#each speeds as v (v)}<option value={String(v)}>{v}×</option>{/each}
+    </select>
     <button class="btn btn-ghost ask" onclick={askTeacher} title="Pause and ask about this step">
       <MessageCircleQuestion size={16} aria-hidden="true" /> Ask
     </button>
@@ -211,6 +223,11 @@
   }
   .ask {
     gap: var(--space-1);
+  }
+  .speed {
+    width: auto;
+    padding: 4px 6px;
+    font-size: 0.8125rem;
   }
   progress {
     width: 100%;

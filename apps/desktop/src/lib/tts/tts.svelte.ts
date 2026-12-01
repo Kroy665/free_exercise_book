@@ -58,6 +58,8 @@ const RATE = 24_000;
 
 type Job = {
   text: string;
+  /** Kokoro's own speed; the setting when not given. */
+  speed?: number;
   background: boolean;
   live: () => boolean;
   resolve: (a: Float32Array) => void;
@@ -82,7 +84,7 @@ async function pump() {
       const bytes = await invoke<ArrayBuffer>("tts_synth", {
         voice,
         phonemes,
-        speed: Number(settings.tts_speed) || 1,
+        speed: job.speed ?? (Number(settings.tts_speed) || 1),
         prefetch: job.background,
       });
       job.resolve(new Float32Array(bytes));
@@ -100,9 +102,12 @@ async function pump() {
  * the audio in a disk cache). `background`: only fill the cache (resolves with no samples),
  * after any audio that is waited for. `live`: checked when the job's turn comes.
  */
-export function synth(text: string, opts: { background?: boolean; live?: () => boolean } = {}): Promise<Float32Array> {
+export function synth(
+  text: string,
+  opts: { background?: boolean; live?: () => boolean; speed?: number } = {},
+): Promise<Float32Array> {
   return new Promise((resolve, reject) => {
-    const job: Job = { text, background: !!opts.background, live: opts.live ?? (() => true), resolve, reject };
+    const job: Job = { text, speed: opts.speed, background: !!opts.background, live: opts.live ?? (() => true), resolve, reject };
     if (job.background) jobs.push(job);
     else {
       const at = jobs.findIndex((j) => j.background);

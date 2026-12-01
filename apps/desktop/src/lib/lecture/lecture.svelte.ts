@@ -4,7 +4,7 @@
 import { api, assistantApi, type Lecture } from "$lib/api";
 import { chunks } from "$lib/tts/speech";
 import { settings } from "$lib/stores/settings.svelte";
-import { audioContext, onSpeak, stop as stopTts, synth, voiceReady } from "$lib/tts/tts.svelte";
+import { onSpeak, stop as stopTts, synth, voiceReady } from "$lib/tts/tts.svelte";
 
 export type LecturePhase = "idle" | "preparing" | "playing" | "paused" | "question" | "answer" | "done";
 
@@ -22,13 +22,68 @@ export const lecture = $state({
 });
 
 let run = 0;
+// Kokoro makes lecture audio at its normal speed; the speed setting is applied on playback,
+// to ready-made clips and Kokoro alike, so a change takes effect at once and the audio
+// already made stays usable.
+const KOKORO_SPEED = 1;
 // Jumping to another step drops synthesis queued for the old one.
 let gen = 0;
 function queued(text: string): Promise<Float32Array> {
   const mine = gen;
-  return synth(text, { live: () => mine === gen });
+  return synth(text, { live: () => mine === gen, speed: KOKORO_SPEED });
 }
-let sources: AudioBufferSourceNode[] = [];
+// The piece of audio playing now (or loaded and waiting while paused), and how to end the
+// wait for it when the lecture is stopped or moved.
+let current: HTMLAudioElement | null = null;
+let release: (() => void) | null = null;
+
+/** Playback speed from the settings (the same one the Kokoro voice uses elsewhere). */
+function rate(): number {
+  const n = Number(settings.tts_speed);
+  return Number.isFinite(n) && n >= 0.5 && n <= 2 ? n : 1;
+}
+
+/** Apply a changed speed to the audio that is playing now. */
+export function applySpeed() {
+  if (current) current.playbackRate = rate();
+}
+
+/** 24 kHz mono samples as a 16-bit WAV file. */
+function wav(samples: Float32Array): Blob {
+  const n = samples.length;
+  const view = new DataView(new ArrayBuffer(44 + n * 2));
+  const text = (at: number, s: string) => { for (let i = 0; i < s.length; i++) view.setUint8(at + i, s.charCodeAt(i)); };
+  text(0, "RIFF"); view.setUint32(4, 36 + n * 2, true); text(8, "WAVE");
+  text(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, 24_000, true); view.setUint32(28, 48_000, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  text(36, "data"); view.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i])) * 0x7fff, true);
+  return new Blob([view.buffer], { type: "audio/wav" });
+}
+
+/** Play samples to the end at the set speed, pitch unchanged (resolves early on halt()). */
+async function play(samples: Float32Array): Promise<void> {
+  const url = URL.createObjectURL(wav(samples));
+  const el = new Audio(url);
+  el.preservesPitch = true;
+  (el as HTMLAudioElement & { webkitPreservesPitch?: boolean }).webkitPreservesPitch = true;
+  el.playbackRate = rate();
+  current = el;
+  try {
+    await new Promise<void>((resolve, reject) => {
+      release = resolve;
+      el.onended = () => resolve();
+      el.onerror = () => reject(new Error("could not play the audio"));
+      // Paused while this piece was being made: it starts on resume().
+      if (lecture.phase !== "paused") el.play().catch(reject);
+    });
+  } finally {
+    el.pause();
+    if (current === el) current = null;
+    release = null;
+    URL.revokeObjectURL(url);
+  }
+}
 // Synthesised audio per text, so the next step is ready before it is needed.
 const cache = new Map<string, Promise<Float32Array>[]>();
 const ready = new Set<string>();
@@ -88,7 +143,7 @@ async function prepare(data: Lecture, topicId: string) {
   }
   const live = () => mine === prep;
   for (const p of rest) {
-    synth(p, { background: true, live }).then(
+    synth(p, { background: true, live, speed: KOKORO_SPEED }).then(
       () => { if (live()) lecture.prepared++; },
       () => {},
     );
@@ -128,24 +183,12 @@ function clip(text: string): Promise<Float32Array>[] {
 
 /** Play `text` to the end (resolves early if the lecture is stopped or moved). */
 async function say(text: string, mine: number): Promise<boolean> {
-  const ctx = audioContext();
-  if (ctx.state === "suspended" && lecture.phase !== "paused") await ctx.resume();
   for (const part of clip(text)) {
     const samples = await part;
     if (mine !== run) return false;
     if (!samples.length) continue;
-    const buf = ctx.createBuffer(1, samples.length, 24_000);
-    buf.copyToChannel(new Float32Array(samples), 0);
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    src.connect(ctx.destination);
-    sources.push(src);
     if (lecture.phase === "preparing") lecture.phase = "playing";
-    await new Promise<void>((resolve) => {
-      src.onended = () => resolve();
-      src.start();
-    });
-    sources = sources.filter((s) => s !== src);
+    await play(samples);
     if (mine !== run) return false;
   }
   // A breath between steps.
@@ -161,14 +204,12 @@ function halt(drop = true) {
     // Queued chunks are now cancelled: forget texts that were not finished.
     for (const t of [...cache.keys()]) if (!ready.has(t)) cache.delete(t);
   }
-  for (const s of sources) {
-    try { s.stop(); } catch { /* already stopped */ }
-  }
-  sources = [];
+  current?.pause();
+  current = null;
+  release?.();
 }
 
-// "Listen" elsewhere in the app: stop the lecture's audio (paused, not suspended on the
-// shared AudioContext, which "Listen" resumes) so the two voices never overlap.
+// "Listen" elsewhere in the app: stop the lecture's audio so the two voices never overlap.
 onSpeak(() => {
   if (["preparing", "playing", "answer", "paused"].includes(lecture.phase)) {
     halt();
@@ -213,8 +254,6 @@ export async function playFrom(i: number, drop = true) {
     if (mine !== run) return;
     prepareAgain();
   }
-  const ctx = audioContext();
-  if (ctx.state === "suspended") await ctx.resume();
   for (let k = Math.max(0, i); k < data.segments.length; k++) {
     const seg = data.segments[k];
     lecture.index = k;
@@ -262,15 +301,16 @@ export async function answerGiven() {
 
 export async function pause() {
   if (lecture.phase !== "playing" && lecture.phase !== "preparing" && lecture.phase !== "answer") return;
-  await audioContext().suspend();
+  current?.pause();
   lecture.phase = "paused";
 }
 
 export async function resume() {
   if (lecture.phase !== "paused") return;
-  if (sources.length) {
+  if (current) {
     lecture.phase = lecture.answered ? "answer" : "playing";
-    await audioContext().resume();
+    current.playbackRate = rate();
+    await current.play().catch(() => playFrom(lecture.index));
   } else {
     playFrom(lecture.index);
   }
@@ -278,7 +318,6 @@ export async function resume() {
 
 export function stopLecture() {
   halt();
-  audioContext().resume().catch(() => {});
   lecture.phase = "idle";
 }
 

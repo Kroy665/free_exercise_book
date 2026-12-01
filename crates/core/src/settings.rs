@@ -29,7 +29,7 @@ const DEFAULTS: &[(&str, &str)] = &[
     ("ollama_model", "qwen2.5:3b"),              // any model the user has pulled
     ("claude_model", "claude-opus-5-5"),         // Claude API model id
     ("tts_voice", "af_heart"),                   // Kokoro voice
-    ("tts_speed", "1"),                          // 0.7..=1.5
+    ("tts_speed", "1"),                          // 0.5..=2.0: lecture audio and Kokoro
 ];
 
 /// Kokoro voices the app offers (files are downloaded on first use).
@@ -69,7 +69,7 @@ fn validate(key: &str, value: &str) -> Result<()> {
         }
         "ollama_model" | "claude_model" => model_name(value),
         "tts_voice" => TTS_VOICES.contains(&value),
-        "tts_speed" => value.parse::<f32>().is_ok_and(|n| (0.7..=1.5).contains(&n)),
+        "tts_speed" => value.parse::<f32>().is_ok_and(|n| (0.5..=2.0).contains(&n)),
         "exams" => value.is_empty() || value.split(',').all(|e| EXAM_TAGS.contains(&e)),
         _ => return Err(CoreError::Invalid(format!("unknown setting '{key}'"))),
     };

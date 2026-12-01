@@ -213,8 +213,8 @@
     <select id="voice-sel" value={settings.tts_voice} onchange={(e) => setSetting("tts_voice", e.currentTarget.value)}>
       {#each TTS_VOICES as v (v.id)}<option value={v.id}>{v.label}</option>{/each}
     </select>
-    <label for="speed" class="small">Speed · {Number(settings.tts_speed).toFixed(1)}×</label>
-    <input id="speed" type="range" min="0.7" max="1.5" step="0.1" value={settings.tts_speed} onchange={(e) => setSetting("tts_speed", e.currentTarget.value)} />
+    <label for="speed" class="small">Speed · {+Number(settings.tts_speed).toFixed(2)}× (also the lecture speed)</label>
+    <input id="speed" type="range" min="0.5" max="2" step="0.05" value={settings.tts_speed} onchange={(e) => setSetting("tts_speed", e.currentTarget.value)} />
     <div class="row">
       <button class="btn" onclick={() => speak("settings-test", "A sequence is Cauchy if, for every $\\varepsilon > 0$, there is an $N$ with $|a_m - a_n| < \\varepsilon$ for all $m, n \\ge N$.")}>
         {tts.key === "settings-test" && tts.phase === "speaking" ? "Stop" : "Test voice"}
