@@ -263,6 +263,55 @@
       "clips": 40
     },
     {
+      "id": "math.modalg.cyclic-permutation-groups",
+      "file": "math.modalg.cyclic-permutation-groups@9105ca8ddc76.audio",
+      "size": 6084571,
+      "sha256": "9105ca8ddc768e61a8c1267d53cdd04838001d8b3afdc96e50165ca7dfd79f11",
+      "clips": 42
+    },
+    {
+      "id": "math.modalg.groups",
+      "file": "math.modalg.groups@e61469eb6e14.audio",
+      "size": 6116969,
+      "sha256": "e61469eb6e14ce72cc51e04c55bf017c9460386142cd57f780d061fecbb0c4c8",
+      "clips": 42
+    },
+    {
+      "id": "math.modalg.mappings",
+      "file": "math.modalg.mappings@a4100f45025a.audio",
+      "size": 6288043,
+      "sha256": "a4100f45025a2e4fdecbf4e2af8dc488854645e879bc7561ae48477d370d4f3e",
+      "clips": 39
+    },
+    {
+      "id": "math.modalg.normal-homomorphism",
+      "file": "math.modalg.normal-homomorphism@f45dde95928a.audio",
+      "size": 6487628,
+      "sha256": "f45dde95928afc13e29b00d59493e9fad4c057b6d746489dc44f1ee423902c2b",
+      "clips": 45
+    },
+    {
+      "id": "math.modalg.rings-fields",
+      "file": "math.modalg.rings-fields@768c3f735895.audio",
+      "size": 6299562,
+      "sha256": "768c3f735895421b84a20cf657cc7bebe1233f907349bf57df3e3b0d645592c2",
+      "clips": 42
+    },
+    {
+      "id": "math.modalg.sets-relations",
+      "file": "math.modalg.sets-relations@5a2a33e50227.audio",
+      "size": 6524490,
+      "sha256": "5a2a33e502273cbb14e031b664188704d62b4c8683909dcb0df361ba2c52faf6",
+      "clips": 45
+    },
+    {
+      "id": "math.modalg.subgroups-lagrange",
+      "file": "math.modalg.subgroups-lagrange@e16b43b13170.audio",
+      "size": 6442844,
+      "sha256": "e16b43b1317052d00670b63b4929c735b9251ae3e74668a5b9f6e1adc3516314",
+      "clips": 42
+    },
+    {
       "id": "math.ode.ode-first-order",
       "file": "math.ode.ode-first-order@95d661de68a0.audio",
       "size": 5360106,
